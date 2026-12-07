@@ -1,0 +1,33 @@
+flowchart LR
+    subgraph S["Sources réelles"]
+        A1["Fichier<br/>CSV Centre antifraude<br/>350 361 signalements"]
+        A2["API<br/>Statistique Canada<br/>tableau 35-10-0177"]
+        A3["API<br/>Catalogue des fuites<br/>de données"]
+        A4["Scraping<br/>Site du Centre antifraude<br/>index A-Z et nouvelles"]
+    end
+    subgraph C["Collecte Python"]
+        B1["Vérif. robots.txt<br/>délai entre requêtes"]
+        B2["Copies brutes<br/>data/brut"]
+        B3["Nettoyage<br/>et enrichissement"]
+        B4[("DataFrames<br/>Parquet")]
+    end
+    subgraph K["Flux Kafka (Docker)"]
+        K1["Producteur"] --> K2{{"Broker<br/>fraude.signalements<br/>fraude.fuites"}} --> K3["Consommateur<br/>triage en direct"]
+        K3 --> K4{{"fraude.alertes"}}
+    end
+    subgraph W["AWS"]
+        W1[("S3<br/>raw / curated / flux")] --> W2["Glue<br/>crawler planifié"] --> W3["Athena<br/>SQL"]
+    end
+    subgraph M["Modèles prédictifs"]
+        M1["Classification<br/>triage, perte"]
+        M2["Série temporelle<br/>prévision hebdo"]
+        M3["K-means<br/>profils de fraude"]
+    end
+    A1 & A2 & A3 & A4 --> B1 --> B2 --> B3 --> B4
+    B4 --> K1
+    B4 --> W1
+    K3 --> W1
+    B4 --> M1 & M2 & M3
+    M1 -- "modèle .joblib" --> K3
+    G["GitHub Actions<br/>collecte hebdo + CML"] -.-> C
+    G -.-> M
