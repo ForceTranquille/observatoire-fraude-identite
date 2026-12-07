@@ -13,11 +13,11 @@
     "part_victimes_avec_perte": 0.3819,
     "signalements_quebec": 71813,
     "lignes_retirees": 0,
-    "origine": "fichier_local"
+    "origine": "telechargement"
   },
   "statcan": {
     "valeurs": 660,
-    "origine": "instantane",
+    "origine": "api",
     "annees": [
       2011,
       2025
@@ -25,15 +25,15 @@
   },
   "fuites": {
     "fuites": 1000,
-    "origine": "copie_brute",
+    "origine": "api",
     "touchant_identite": 474,
     "comptes_exposes": 13226746230
   },
   "scraping": {
     "fiches": 81,
     "nouvelles": 57,
-    "origine": "copie_brute",
-    "fiches_identite": 5
+    "origine": "site",
+    "fiches_identite": 3
   },
   "sources_manquantes": []
 }
