@@ -1,0 +1,74 @@
+"""Paramètres communs du projet : sources, chemins et constantes."""
+
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parents[2]
+DONNEES = RACINE / "data"
+BRUT = DONNEES / "brut"
+TRAITE = DONNEES / "traite"
+REFERENCE = DONNEES / "reference"
+ECHANTILLON = DONNEES / "echantillon"
+RAPPORTS = RACINE / "rapports"
+FIGURES = RACINE / "docs" / "figures"
+
+# On s'identifie clairement auprès des serveurs qu'on interroge.
+USER_AGENT = "observatoire-fraude-identite/1.0 (projet etudiant 420-C71-BB, BdeB)"
+DELAI_ENTRE_REQUETES = 2.0  # secondes, par politesse envers les sites
+
+# --- Source 1 : fichier du Centre antifraude du Canada (portail ouvert) ---
+# On passe par l'API CKAN du portail pour trouver l'URL du CSV le plus récent,
+# au lieu de coder en dur un nom de fichier qui change à chaque trimestre.
+CKAN_PACKAGE_SHOW = "https://open.canada.ca/data/api/action/package_show"
+CAFC_DATASET_ID = "6a09c998-cddb-4a22-beff-4dca67ab892f"
+
+# --- Source 2 : API Web Data Service de Statistique Canada ---
+STATCAN_WDS = "https://www150.statcan.gc.ca/t1/wds/rest"
+STATCAN_TABLE = 35100177  # Statistiques des crimes fondés sur l'affaire
+STATCAN_INFRACTIONS = {223: "Vol d'identité", 224: "Fraude à l'identité"}
+STATCAN_STATISTIQUES = {1: "nombre_affaires", 2: "taux_100k"}
+STATCAN_GEOS = {
+    1: "Canada",
+    9: "Québec",
+    14: "Montréal",
+    11: "Québec (RMR)",
+    12: "Sherbrooke",
+    13: "Trois-Rivières",
+    10: "Saguenay",
+    2: "Terre-Neuve-et-Labrador",
+    4: "Île-du-Prince-Édouard",
+    5: "Nouvelle-Écosse",
+    7: "Nouveau-Brunswick",
+}
+
+# --- Source 3 : catalogue public des fuites de données (Have I Been Pwned) ---
+# Ce point d'accès ne demande pas de clé et ne contient aucune adresse courriel :
+# seulement la date, la taille et les types de données exposées par fuite.
+HIBP_BREACHES = "https://haveibeenpwned.com/api/v3/breaches"
+HIBP_DERNIERE = "https://haveibeenpwned.com/api/v3/latestbreach"
+
+# --- Source 4 : pages publiques du Centre antifraude (scraping) ---
+CAFC_SITE = "https://antifraudcentre-centreantifraude.ca"
+CAFC_PAGE_AZ = CAFC_SITE + "/scams-fraudes/azindex-fra.htm"
+CAFC_PAGE_NOUVELLES = CAFC_SITE + "/scams-fraudes/fraud-features-rubrique-fraude-fra.htm"
+
+# Catégories du Centre antifraude qu'on regroupe sous « atteinte à l'identité » :
+# usage frauduleux d'une identité, vol de renseignements personnels et
+# hameçonnage (le moyen le plus courant pour les obtenir).
+CATEGORIES_IDENTITE = {"Identity Fraud", "Personal Info", "Phishing", "Spear Phishing"}
+
+PROVINCES_CANADA = {
+    "Ontario", "Quebec", "British Columbia", "Alberta", "Manitoba", "Saskatchewan",
+    "Nova Scotia", "New Brunswick", "Newfoundland And Labrador",
+    "Prince Edward Island", "Yukon", "North West Territories", "Nunavut",
+}
+
+# Kafka
+KAFKA_BOOTSTRAP = "localhost:9092"
+TOPIC_SIGNALEMENTS = "fraude.signalements"
+TOPIC_FUITES = "fraude.fuites"
+TOPIC_ALERTES = "fraude.alertes"
+
+
+def preparer_dossiers() -> None:
+    for dossier in (BRUT, TRAITE, RAPPORTS, FIGURES):
+        dossier.mkdir(parents=True, exist_ok=True)

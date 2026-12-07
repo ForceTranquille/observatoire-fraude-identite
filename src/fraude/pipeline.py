@@ -1,0 +1,107 @@
+"""Pipeline de collecte complet : sources -> nettoyage -> DataFrames -> fichiers.
+
+Utilisation :
+    python -m fraude.pipeline                 # collecte tout depuis Internet
+    python -m fraude.pipeline --cafc FICHIER  # utilise un CSV du CAFC déjà téléchargé
+    python -m fraude.pipeline --hors-ligne    # relit les copies brutes de data/brut
+    python -m fraude.pipeline --echantillon   # mode démo avec l'échantillon du dépôt
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+from pathlib import Path
+
+import pandas as pd
+
+from fraude import config, nettoyage
+from fraude.collecte import api_fuites, api_statcan, fichier_cafc, scraping_cafc
+
+log = logging.getLogger("fraude.pipeline")
+
+
+def _enregistrer(table: pd.DataFrame, nom: str) -> None:
+    chemin = config.TRAITE / f"{nom}.parquet"
+    table.to_parquet(chemin, index=False)
+    log.info("  -> %s (%d lignes)", chemin.relative_to(config.RACINE), len(table))
+
+
+def _etape(nom: str, fonction, *args):
+    """Exécute une étape sans faire tomber tout le pipeline si une source flanche."""
+    try:
+        return fonction(*args)
+    except Exception as erreur:  # noqa: BLE001
+        log.error("Étape « %s » en échec : %s", nom, erreur)
+        return None
+
+
+def executer(cafc: Path | None = None, echantillon: bool = False, hors_ligne: bool = False) -> dict:
+    config.preparer_dossiers()
+    bilan: dict = {}
+
+    # 1. Fichier : signalements du Centre antifraude
+    if echantillon:
+        chemin = config.ECHANTILLON / "cafc_echantillon.csv"
+    elif cafc:
+        chemin = cafc
+    elif hors_ligne:
+        chemin = sorted(config.BRUT.glob("cafc-open-gouv-database-*.csv"))[-1]
+    else:
+        chemin = fichier_cafc.telecharger()
+    log.info("1/4 Fichier CAFC : %s", chemin.name)
+    signalements = nettoyage.nettoyer(fichier_cafc.lire(chemin))
+    _enregistrer(signalements, "signalements")
+    bilan["cafc"] = nettoyage.resume(signalements)
+
+    # 2. API : statistiques policières de Statistique Canada
+    log.info("2/4 API Statistique Canada")
+    police = _etape("statcan", api_statcan.collecter)
+    if police is not None:
+        _enregistrer(police, "police_identite")
+        bilan["statcan"] = {"valeurs": int(len(police)),
+                            "annees": [int(police.annee.min()), int(police.annee.max())]}
+
+    # 3. API : catalogue des fuites de données
+    log.info("3/4 API fuites de données")
+    if echantillon:
+        fuites = pd.read_csv(config.ECHANTILLON / "fuites_echantillon.csv")
+    else:
+        fuites = _etape("fuites", api_fuites.collecter, hors_ligne)
+    if fuites is not None:
+        _enregistrer(fuites, "fuites")
+        bilan["fuites"] = {"fuites": int(len(fuites)),
+                           "touchant_identite": int(fuites["expose_identite"].sum()),
+                           "comptes_exposes": int(fuites["comptes_exposes"].sum())}
+
+    # 4. Scraping : pages du Centre antifraude
+    log.info("4/4 Scraping du site du Centre antifraude")
+    if not echantillon:
+        resultat = _etape("scraping", scraping_cafc.collecter, hors_ligne)
+        if resultat is not None:
+            fiches, nouvelles = resultat
+            _enregistrer(fiches, "fiches_fraudes")
+            _enregistrer(nouvelles, "nouvelles_cafc")
+            bilan["scraping"] = {"fiches": int(len(fiches)), "nouvelles": int(len(nouvelles)),
+                                 "fiches_identite": int(fiches["lie_identite"].sum())}
+
+    (config.RAPPORTS / "bilan_collecte.json").write_text(
+        json.dumps(bilan, ensure_ascii=False, indent=2), encoding="utf-8")
+    log.info("Collecte terminée")
+    return bilan
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
+    parseur = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parseur.add_argument("--cafc", type=Path, help="CSV du CAFC déjà téléchargé")
+    parseur.add_argument("--hors-ligne", action="store_true", help="relit les copies brutes de data/brut")
+    parseur.add_argument("--echantillon", action="store_true", help="mode démo avec l'échantillon du dépôt")
+    args = parseur.parse_args()
+    bilan = executer(cafc=args.cafc, echantillon=args.echantillon, hors_ligne=args.hors_ligne)
+    print(json.dumps(bilan, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

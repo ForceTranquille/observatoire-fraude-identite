@@ -1,0 +1,21 @@
+# Données volumineuses : elles se retéléchargent avec le pipeline
+data/brut/
+data/traite/
+data/flux/
+
+# Environnement Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Identifiants AWS et secrets
+.env
+*.pem
+.aws/
+
+# Système
+.DS_Store
+Thumbs.db

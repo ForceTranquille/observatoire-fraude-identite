@@ -1,0 +1,1001 @@
+nom,date_fuite,date_ajout,comptes_exposes,types_donnees,verifiee,expose_identite
+000webhost,2015-03-01,2015-10-26,14936670,Email addresses;IP addresses;Names;Passwords,True,False
+123RF,2020-03-22,2020-11-15,8661578,Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+17Media,2016-04-19,2016-07-08,4009640,Device information;Email addresses;IP addresses;Passwords;Usernames,True,False
+1win,2024-11-02,2025-02-03,96166543,Dates of birth;Email addresses;Geographic locations;IP addresses;Passwords;Phone numbers,True,True
+2fast4u,2017-12-20,2018-01-07,17706,Email addresses;Passwords;Usernames,True,False
+500px,2018-07-05,2019-03-25,14867999,Dates of birth;Email addresses;Genders;Geographic locations;Names;Passwords;Usernames,True,True
+7-Eleven,2026-04-08,2026-05-24,185256,Dates of birth;Email addresses;Names;Phone numbers;Physical addresses,True,True
+8fit,2018-07-01,2019-03-21,15025407,Email addresses;Genders;Geographic locations;IP addresses;Names;Passwords,True,False
+8tracks,2017-06-27,2018-02-16,17979961,Email addresses;Passwords,True,False
+9Lives,2014-10-01,2025-02-02,109515,Email addresses;Passwords;Usernames,True,False
+Abandonia,2015-11-01,2017-06-05,776125,Email addresses;IP addresses;Passwords;Usernames,True,False
+Abandonia2022,2022-11-15,2022-12-07,919790,Email addresses;IP addresses;Passwords;Usernames,True,False
+Abrigo,2026-04-14,2026-05-14,711099,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses,True,True
+AbuseWithUs,2016-07-01,2017-10-09,1372550,Email addresses;IP addresses;Passwords;Usernames,True,False
+AcneOrg,2014-11-25,2016-03-06,432943,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+Activision,2022-12-04,2023-10-03,16006,Email addresses;Geographic locations;Job titles;Names;Phone numbers,True,False
+Adapt,2018-11-05,2018-11-22,9363740,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses;Social media profiles,True,True
+ADDA,2025-03-24,2025-11-23,1829314,Email addresses;Names;Passwords;Phone numbers,True,False
+ADDI,2026-03-25,2026-05-18,34532941,Age groups;Credit scores;Device information;Email addresses;Government issued IDs;Income levels;IP addresses;Latitude and longitude pairs;Names;Phone numbers;Physical addresses;Purchases;Socioeconomic levels,True,True
+Adecco,2021-01-03,2022-05-31,4284538,Email addresses;Genders;Geographic locations;Marital statuses;Names;Passwords;Phone numbers,True,False
+ABFRL,2021-12-01,2022-01-15,5470063,Email addresses;Genders;Income levels;Job titles;Marital statuses;Names;Passwords;Phone numbers;Physical addresses;Purchases;Religions;Salutations,True,True
+Adobe,2013-10-04,2013-12-04,152445165,Email addresses;Password hints;Passwords;Usernames,True,False
+AdoptMeTradingValues,2022-07-01,2025-02-10,86136,Email addresses;IP addresses;Passwords;Usernames,True,False
+Adpost,2025-02-14,2025-10-07,3339512,Email addresses;Names;Usernames,True,False
+ADT,2026-04-20,2026-04-27,5488888,Dates of birth;Email addresses;Names;Partial government issued IDs;Phone numbers;Physical addresses,True,True
+AdultFriendFinder,2015-05-21,2015-05-22,3867997,Dates of birth;Email addresses;Genders;Geographic locations;IP addresses;Races;Relationship statuses;Sexual orientations;Spoken languages;Usernames,True,True
+AdultFriendFinder2016,2016-10-16,2020-02-06,169746810,Email addresses;Passwords;Spoken languages;Usernames,True,False
+AdultFanFiction,2018-05-30,2018-08-06,186082,Dates of birth;Email addresses;Names;Passwords,True,True
+AdvanceAutoParts,2024-06-05,2024-06-24,79243727,Email addresses;Names;Phone numbers;Physical addresses,True,True
+AerServ,2018-04-01,2018-12-06,66308,Email addresses;Employers;Job titles;Names;Passwords;Phone numbers;Physical addresses,True,True
+AfD,2026-09-09,2026-10-27,345439,Email addresses;Email messages,True,False
+AgusiQTorrents,2019-09-24,2019-12-04,90478,Email addresses;IP addresses;Passwords;Usernames,True,False
+AhaShare,2013-05-30,2014-11-06,180468,Email addresses;Genders;Geographic locations;IP addresses;Partial dates of birth;Passwords;Usernames;Website activity,True,True
+AIType,2017-12-05,2017-12-08,20580060,Address book contacts;Apps installed on devices;Cellular network names;Dates of birth;Device information;Email addresses;Genders;Geographic locations;IMEI numbers;IMSI numbers;IP addresses;Names;Phone numbers;Profile photos;Social media profiles,True,True
+Aimware,2019-04-28,2022-05-02,305470,Email addresses;IP addresses;Passwords;Private messages;Usernames;Website activity,True,False
+Ajarn,2018-12-13,2021-09-26,266399,Dates of birth;Education levels;Email addresses;Genders;Geographic locations;Job applications;Marital statuses;Names;Nationalities;Passwords;Phone numbers;Profile photos,True,True
+AKP,2016-07-19,2017-10-01,917461,Email addresses;Email messages,True,False
+Alcon,2026-08-01,2026-08-09,218395,Email addresses;Names;Phone numbers;Physical addresses,True,True
+AlienStealerLogs,2025-02-15,2025-02-25,284132969,Email addresses;Passwords,True,False
+AllianzLife,2025-07-16,2025-08-18,1115061,Dates of birth;Email addresses;Genders;Names;Phone numbers;Physical addresses,True,True
+AlpineReplay,2019-08-27,2024-10-17,898681,Dates of birth;Email addresses;Genders;Names;Passwords;Physical attributes;Usernames,True,True
+Altenen,2022-06-24,2024-11-05,1267701,Cryptocurrency wallet addresses;Email addresses;Passwords;Usernames,True,False
+Aman,2026-04-20,2026-05-01,215563,Dates of birth;Email addresses;Genders;Language preferences;Names;Nationalities;Phone numbers;Physical addresses;Spouses names;VIP statuses,True,True
+AmartFurniture,2022-05-16,2022-05-25,108940,Email addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+AmericanTower,2026-06-12,2026-06-26,216601,Email addresses;Job titles;Names;Phone numbers;Physical addresses,True,True
+Ameriprise,2026-03-02,2026-05-26,502597,Email addresses;Employers;Financial transactions;Job titles;Names;Phone numbers;Physical addresses,True,True
+Amtrak,2026-04-03,2026-04-17,2147679,Email addresses;Names;Physical addresses;Support tickets,True,True
+Ancestry,2015-11-07,2017-12-24,297806,Email addresses;Passwords,True,False
+AndroidForums,2011-10-30,2015-12-20,745355,Dates of birth;Email addresses;Homepage URLs;Instant messenger identities;IP addresses;Passwords,True,True
+AndroidLista,2021-07-28,2023-10-17,6640643,Email addresses;Names;Passwords;Usernames,True,False
+AngelOne,2023-04-01,2026-10-07,6765054,Bank account numbers;Dates of birth;Email addresses;Financial investments;Government issued IDs;Names;Phone numbers;Physical addresses,True,True
+AnimalJam,2020-10-12,2020-11-12,7104998,Dates of birth;Email addresses;Genders;IP addresses;Names;Passwords;Physical addresses;Usernames,True,True
+AnimeGame,2020-02-27,2020-03-09,1431378,Email addresses;Passwords;Usernames,True,False
+Animeify,2021-10-14,2025-09-21,808034,Email addresses;Genders;Names;Passwords;Usernames,True,False
+AnimeLeague,2024-07-04,2024-07-31,192134,Dates of birth;Email addresses;IP addresses;Passwords;Phone numbers;Private messages;Purchases;Usernames,True,True
+AnimePlanet,2016-01-01,2019-07-28,368507,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+Animoto,2018-07-10,2019-07-18,22437749,Dates of birth;Email addresses;Geographic locations;Names;Passwords,True,True
+APKTW,2022-09-03,2024-03-09,2451197,Email addresses;IP addresses;Passwords;Usernames,True,False
+APOIAse,2025-12-16,2026-02-16,450764,Email addresses;Names;Physical addresses,True,True
+Apollo,2018-07-23,2018-10-05,125929660,Email addresses;Employers;Geographic locations;Job titles;Names;Phone numbers;Salutations;Social media profiles,True,False
+Appartoo,2017-03-25,2019-05-02,49681,Ages;Auth tokens;Email addresses;Employment statuses;Genders;IP addresses;Marital statuses;Names;Passwords;Physical addresses;Private messages;Social media profiles,True,True
+Appen,2020-06-22,2020-07-30,5888405,Email addresses;Employers;IP addresses;Names;Passwords;Phone numbers,True,False
+Aptoide,2020-04-13,2020-04-19,20012235,Browser user agent details;Email addresses;IP addresses;Names;Passwords,True,False
+ArmorGames,2019-01-01,2019-07-20,10604307,Bios;Dates of birth;Email addresses;Genders;Geographic locations;IP addresses;Passwords;Usernames,True,True
+ArmyForceOnline,2016-05-18,2016-11-10,1531235,Avatars;Email addresses;Geographic locations;IP addresses;Names;Passwords;Usernames;Website activity,True,False
+ARTE,2026-11-11,2026-12-02,576724,Email addresses;Names,True,False
+ArtistsNClients,2025-08-31,2025-10-04,95351,Email addresses;IP addresses;Passwords;Usernames,True,False
+Artsy,2018-04-01,2020-05-25,1079970,Email addresses;IP addresses;Names;Passwords,True,False
+Artvalue,2019-06-19,2019-07-19,157692,Email addresses;Names;Passwords;Salutations;Usernames,True,False
+AshleyMadison,2015-07-19,2015-08-18,30811934,Dates of birth;Email addresses;Ethnicities;Genders;Names;Passwords;Payment histories;Phone numbers;Physical addresses;Security questions and answers;Sexual orientations;Usernames;Website activity,True,True
+ANPS,2026-01-30,2026-02-10,5600,Dates of birth;Email addresses;Names;Places of birth;Salutations,True,True
+AssuranceRetraite,2024-09-01,2026-10-20,70372,Dates of birth;Email addresses;Family members' names;Government issued IDs;Income levels;Marital statuses;Names;Phone numbers;Physical addresses,True,True
+AstroPID,2013-12-19,2014-07-06,5788,Email addresses;Instant messenger identities;IP addresses;Names;Passwords;Private messages;Usernames;Website activity,True,False
+AllegedATT,2021-08-20,2024-03-19,49102176,Dates of birth;Email addresses;Government issued IDs;Names;Phone numbers;Physical addresses,True,True
+Aternos,2015-12-06,2016-10-01,1436486,Email addresses;IP addresses;Passwords;Usernames;Website activity,True,False
+AtlasMenu,2026-05-30,2026-05-30,63926,Email addresses;IP addresses;Passwords;Support tickets;Usernames,True,False
+AtlasQuantum,2018-08-25,2018-08-27,261463,Account balances;Email addresses;Names;Phone numbers,True,False
+Atmeltomo,2021-04-16,2023-08-22,580177,Email addresses;IP addresses;Passwords;Usernames,True,False
+Audi,2019-08-14,2021-07-23,2743539,Dates of birth;Driver's licenses;Email addresses;Names;Phone numbers;Physical addresses;Social security numbers;Vehicle details,True,True
+Aura,2026-03-06,2026-03-18,903080,Customer service records;Email addresses;IP addresses;Names;Phone numbers;Physical addresses,True,True
+Autocentrum,2018-02-04,2018-02-09,143717,Email addresses;Passwords,True,False
+AUTOSUR,2025-03-16,2025-12-18,487226,Email addresses;Names;Phone numbers;Physical addresses;Vehicle details;Vehicle identification numbers (VINs);Vehicle registration plates,True,True
+Autotrader,2023-01-06,2023-01-23,20032,Email addresses;Phone numbers;Physical addresses;Vehicle details;Vehicle identification numbers (VINs),True,True
+Avast,2014-05-26,2016-03-12,422959,Email addresses;Passwords;Usernames,True,False
+Avito,2022-11-18,2023-11-14,2721835,Email addresses;Geographic locations;IP addresses;Names;Phone numbers,True,False
+Avvo,2019-12-17,2022-04-15,4101101,Email addresses;Passwords,True,False
+BabyNames,2008-10-24,2018-10-24,846742,Email addresses;Passwords,True,False
+BakerDistributing,2026-05-23,2026-06-07,102935,Email addresses;Names;Phone numbers;Physical addresses;Support tickets,True,True
+BannerBit,2018-12-29,2019-01-08,213415,Email addresses;Passwords,True,False
+Banorte,2014-08-18,2022-08-18,2107000,Account balances;Email addresses;Genders;Government issued IDs;Names;Phone numbers;Physical addresses,True,True
+BattlefieldHeroes,2011-06-26,2014-01-23,530270,Passwords;Usernames,True,False
+Battlefy,2016-01-11,2022-07-29,83610,Email addresses;Passwords;Usernames,True,False
+Baydoner,2026-03-08,2026-03-15,1266822,Dates of birth;Email addresses;Genders;Geographic locations;Government issued IDs;Names;Passwords;Phone numbers;Purchases,True,True
+BCDTravel,2026-05-29,2026-06-05,396313,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses;Support tickets,True,True
+BeautifulPeople,2015-11-11,2016-04-25,1100089,Beauty ratings;Car ownership statuses;Dates of birth;Drinking habits;Education levels;Email addresses;Genders;Geographic locations;Home ownership statuses;Income levels;IP addresses;Job titles;Names;Passwords;Personal descriptions;Personal interests;Physical attributes;Sexual orientations;Smoking habits;Website activity,True,True
+Beckett,2025-11-09,2025-11-20,1041238,Email addresses;Names;Phone numbers;Physical addresses;Usernames,True,True
+Bell,2014-02-01,2014-02-01,20902,Credit cards;Genders;Passwords;Usernames,True,True
+Bell2017,2017-05-15,2017-05-16,2231256,Email addresses;Geographic locations;IP addresses;Job titles;Names;Passwords;Phone numbers;Spoken languages;Survey results;Usernames,True,False
+Benchmark,2019-11-01,2023-01-01,93343,Email addresses;IP addresses;Passwords;Usernames,True,False
+Berkadia,2026-03-19,2026-06-15,305216,Email addresses;Employers;Names;Phone numbers;Physical addresses,True,True
+Bestialitysextaboo,2018-03-19,2018-03-29,3204,Dates of birth;Email addresses;Genders;Geographic locations;IP addresses;Passwords;Private messages;Usernames,True,True
+Betterment,2026-01-09,2026-02-05,1435174,Dates of birth;Device information;Email addresses;Employers;Geographic locations;Job titles;Names;Phone numbers;Physical addresses,True,True
+Bhinneka,2020-01-27,2022-10-06,1274340,Dates of birth;Email addresses;Genders;Names;Passwords;Phone numbers;Physical addresses,True,True
+bigbasket,2020-10-14,2021-04-26,24500011,Dates of birth;Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+BigMoneyJobs,2014-04-03,2014-04-08,36789,Career levels;Education levels;Email addresses;Names;Passwords;Phone numbers;Physical addresses;Salutations;User website URLs;Website activity,True,True
+BinWeevils,2014-09-01,2017-08-18,1287073,Ages;Email addresses;Genders;IP addresses;Passwords;Usernames,True,False
+BiohackMe,2016-12-02,2017-08-23,3402,Email addresses;Passwords;Private messages;Usernames,True,False
+BTSec,2014-01-09,2014-09-10,4789599,Email addresses;Passwords,True,False
+BitcoinTalk,2015-05-22,2017-03-27,501407,Dates of birth;Email addresses;Genders;IP addresses;Passwords;Security questions and answers;Usernames;Website activity,True,True
+Bitly,2014-05-08,2017-10-06,9313136,Email addresses;Passwords;Usernames,True,False
+BitTorrent,2016-01-01,2016-06-08,34235,Email addresses;IP addresses;Passwords;Usernames,True,False
+BitView,2024-12-14,2024-12-19,63127,Bios;Comments;Dates of birth;Email addresses;Genders;Geographic locations;IP addresses;Passwords;Private messages;Usernames,True,True
+BlackHatWorld,2014-06-23,2015-11-03,777387,Dates of birth;Email addresses;Instant messenger identities;IP addresses;Passwords;Usernames;Website activity,True,True
+BlackBerryFans,2022-05-06,2022-05-16,174168,Email addresses;IP addresses;Passwords;Usernames,True,False
+BlackSpigotMC,2019-07-14,2019-07-17,140029,Device information;Email addresses;Genders;Geographic locations;IP addresses;Passwords;Usernames,True,False
+BlankMediaGames,2018-12-28,2019-01-02,7633234,Browser user agent details;Email addresses;IP addresses;Passwords;Purchases;Usernames;Website activity,True,False
+BleachAnime,2015-01-01,2023-11-29,143711,Email addresses;Passwords;Usernames,True,False
+BloomsToday,2023-11-11,2024-09-03,3184010,Email addresses;Names;Partial credit card data;Phone numbers;Physical addresses,True,True
+boAt,2024-03-25,2024-04-08,7528985,Email addresses;Names;Phone numbers;Physical addresses,True,True
+Bolt,2017-03-01,2017-11-24,995274,Email addresses;IP addresses;Passwords;Usernames,True,False
+BombujEu,2018-12-07,2018-12-10,575437,Email addresses;Passwords,True,False
+Bonobos,2020-08-14,2021-01-31,2811929,Email addresses;Historical passwords;IP addresses;Names;Partial credit card data;Passwords;Phone numbers;Physical addresses;Purchases,True,True
+Bookchor,2021-01-28,2022-07-03,498297,Dates of birth;Email addresses;Genders;IP addresses;Names;Passwords;Phone numbers;Social media profiles,True,True
+BookCrossing,2012-11-05,2023-07-25,1582323,Dates of birth;Email addresses;Geographic locations;IP addresses;Names;Passwords;Usernames,True,True
+Bookmate,2018-07-08,2019-03-22,3830916,Dates of birth;Email addresses;Genders;Geographic locations;Names;Passwords;Usernames,True,True
+BotOfLegends,2014-11-13,2016-12-27,238373,Email addresses;IP addresses;Passwords;Usernames;Website activity,True,False
+Boulanger,2024-09-06,2025-04-08,2077078,Email addresses;Geographic locations;Latitude and longitude pairs;Names;Phone numbers;Physical addresses,True,True
+BourseDesVols,2021-01-12,2022-07-03,1460130,Dates of birth;Email addresses;Flights taken;IP addresses;Names;Phone numbers;Physical addresses;Purchases,True,True
+BouyguesTelecom,2025-08-04,2025-09-24,5685771,Bank account numbers;Dates of birth;Email addresses;Names;Phone numbers;Physical addresses,True,True
+Boxee,2014-03-29,2014-03-30,158093,Dates of birth;Email addresses;Geographic locations;Historical passwords;Instant messenger identities;IP addresses;Passwords;Private messages;User website URLs;Usernames,True,True
+BrandNewTube,2022-08-14,2022-09-08,349627,Email addresses;Genders;IP addresses;Passwords;Private messages;Usernames,True,False
+Brazzers,2013-04-01,2016-09-05,790724,Email addresses;Passwords;Usernames,True,False
+BreachForums,2022-11-29,2023-07-26,212156,Email addresses;IP addresses;Passwords;Private messages;Usernames,True,False
+BreachForums2025,2025-08-11,2026-01-10,672247,Email addresses;Forum posts;Passwords;Private messages;Usernames,True,False
+BreachForums2026,2026-12-01,2026-12-02,711462,Email addresses;Forum posts;Passwords;Private messages;Usernames,True,False
+BreachForumsClone,2023-06-17,2023-06-25,4204,Email addresses;IP addresses;Passwords;Usernames,True,False
+BreachForumsV5,2026-03-26,2026-03-27,339778,Email addresses;Passwords;Usernames,True,False
+BrinksHome,2026-07-13,2026-08-08,732162,Dates of birth;Email addresses;Names;Partial credit card data;Phone numbers;Physical addresses;Purchases,True,True
+Bromcom,2026-09-06,2026-11-23,355051,Email addresses,True,False
+BTCAlpha,2021-11-02,2022-01-27,362426,Email addresses;IP addresses;Passwords;Usernames,True,False
+BTCE,2014-10-01,2017-03-12,568340,Account balances;Email addresses;IP addresses;Passwords;Usernames;Website activity,True,False
+BtoBet,2019-12-26,2020-01-11,444241,Dates of birth;Email addresses;Financial transactions;Geographic locations;IP addresses;Names;Usernames,True,True
+BudTrader,2024-06-27,2024-10-01,2721185,Email addresses;Passwords;Usernames,True,False
+Bukalapak,2017-10-23,2019-04-18,13369666,Email addresses;IP addresses;Names;Passwords;Usernames,True,False
+BulgarianNationalRevenueAgency,2019-07-15,2019-07-18,471167,Email addresses;Names;Phone numbers;Physical addresses;Taxation records,True,True
+BurgerKingRussia,2024-08-25,2026-09-21,3155792,Dates of birth;Email addresses;Genders;Geographic locations;Names;Phone numbers,True,True
+BusinessAcumen,2014-04-25,2014-05-11,26596,Email addresses;Names;Passwords;Usernames;Website activity,True,False
+CafeMom,2014-04-10,2017-11-09,2628148,Email addresses;Passwords,True,False
+CafePress,2019-02-20,2019-08-05,23205290,Email addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+CanadaGoose,2025-07-04,2026-02-17,581877,Device information;Email addresses;IP addresses;Names;Partial credit card data;Phone numbers;Physical addresses;Purchases,True,True
+CanadaLife,2026-04-20,2026-05-13,237810,Email addresses;Job titles;Names;Phone numbers;Physical addresses;Salutations;Support tickets,True,True
+CanadianTire,2025-10-02,2026-02-25,38306562,Dates of birth;Email addresses;Genders;Names;Partial credit card data;Passwords;Phone numbers;Physical addresses,True,True
+CannabisForum,2014-02-05,2014-06-01,227746,Dates of birth;Email addresses;Geographic locations;Historical passwords;Instant messenger identities;IP addresses;Passwords;Private messages;Usernames;Website activity,True,True
+Canva,2019-05-24,2019-08-09,137272116,Email addresses;Geographic locations;Names;Passwords;Usernames,True,False
+CapialEconomics,2020-12-12,2022-07-04,263829,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses,True,True
+CardingMafiaDec2021,2021-12-28,2022-01-16,303877,Email addresses;IP addresses;Passwords;Usernames,True,False
+CardingMafia,2021-03-18,2021-03-23,297744,Email addresses;IP addresses;Passwords;Usernames,True,False
+Careers360,2026-11-14,2026-11-20,3609421,Academic records;Castes;Email addresses;Genders;Names;Phone numbers,True,False
+CarGurus,2026-02-14,2026-02-22,12461887,Email addresses;IP addresses;Names;Phone numbers;Physical addresses,True,True
+Carhartt,2026-08-13,2026-08-25,12933413,Email addresses;Names;Phone numbers;Physical addresses,True,True
+CarMax,2026-01-24,2026-02-20,431371,Email addresses;Names;Phone numbers;Physical addresses,True,True
+Carnival,2026-04-18,2026-04-24,7531359,Dates of birth;Email addresses;Genders;Geographic locations;Loyalty program details;Names;Salutations,True,True
+CashCrate,2016-11-17,2018-04-20,6844490,Email addresses;Names;Passwords;Physical addresses,True,True
+CastleRAT,2026-11-12,2026-11-13,430557,Email addresses;Passwords,True,False
+Catho,2020-03-01,2020-08-18,1173012,Email addresses;Names;Passwords;Usernames,True,False
+Catwatchful,2025-06-09,2025-07-03,61641,Email addresses;Passwords,True,False
+CDProjektRed,2016-03-01,2017-01-31,1871373,Email addresses;Passwords;Usernames,True,False
+CentralTickets,2024-07-01,2024-09-30,722860,Device information;Email addresses;IP addresses;Names;Passwords;Phone numbers;Purchases,True,False
+CFGI,2026-03-06,2026-06-18,248235,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses,True,True
+Charter,2026-05-23,2026-05-28,4851517,Email addresses;Job titles;Names;Phone numbers;Physical addresses,True,True
+Chatbooks,2020-03-26,2020-07-29,2520441,Email addresses;Names;Passwords;Phone numbers;Social media profiles,True,False
+CheapAssGamer,2015-07-01,2016-11-08,444767,Email addresses;IP addresses;Passwords;Usernames,True,False
+Chegg,2018-04-28,2019-08-16,39721127,Email addresses;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+Chess,2023-11-08,2023-11-10,1274077,Email addresses;Geographic locations;Names;Usernames,True,False
+Chess2026,2026-08-03,2026-09-13,4653212,Email addresses;Geographic locations;Names;Usernames,True,False
+CSDN,2011-12-21,2025-11-27,6414990,Email addresses;Passwords;Usernames,True,False
+Chowbus,2020-10-05,2020-10-06,444224,Email addresses;Names;Phone numbers;Physical addresses,True,True
+ChrisLeong,2024-08-10,2024-08-13,27096,Dates of birth;Email addresses;Genders;Names;Nationalities;Phone numbers;Physical addresses;Purchases;Social media profiles,True,True
+CityBee,2021-02-05,2021-02-17,110156,Email addresses;Government issued IDs;Names;Passwords,True,True
+CityJerks,2023-02-27,2023-04-27,177554,Bios;Dates of birth;Email addresses;Geographic locations;IP addresses;Passwords;Private messages;Profile photos;Sexual orientations;Usernames,True,True
+ClashOfKings,2016-07-14,2019-07-27,1604957,Email addresses;IP addresses;Passwords;Usernames,True,False
+ClearVoiceSurveys,2015-08-23,2021-04-23,15074786,Dates of birth;Email addresses;Genders;IP addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+ClickASnap,2022-09-24,2024-03-13,3262980,Email addresses;Names;Passwords;Physical addresses;Purchases;Social media profiles;Usernames,True,True
+ClixSense,2016-09-04,2016-09-11,2424784,Account balances;Dates of birth;Email addresses;Genders;IP addresses;Names;Passwords;Payment histories;Payment methods;Physical addresses;Usernames;Website activity,True,True
+CloudPets,2017-01-01,2017-02-27,583503,Email addresses;Family members' names;Passwords,True,False
+ClubPenguinRewritten,2018-01-21,2019-04-23,1688176,Email addresses;IP addresses;Passwords;Usernames,True,False
+ClubPenguinRewrittenJul2019,2019-07-27,2019-07-30,4007909,Email addresses;IP addresses;Passwords;Usernames,True,False
+Coachella,2017-02-22,2017-06-27,599802,Email addresses;IP addresses;Passwords;Usernames,True,False
+Cocospy,2025-02-14,2025-02-20,1798059,Email addresses,True,False
+CodeStepByStep,2025-11-15,2025-11-23,103077,Email addresses;Names;Usernames,True,False
+Coinmama,2017-08-03,2019-08-30,478824,Email addresses;Passwords;Usernames,True,False
+CoinMarketCap,2021-10-12,2021-10-22,3117548,Email addresses,True,False
+CoinTracker,2022-12-01,2022-12-12,1557153,Email addresses;Partial phone numbers,True,False
+ColoCrossing,2025-05-24,2025-06-03,7183,Email addresses;Names;Passwords,True,False
+ColorDating,2018-09-05,2025-03-03,220503,Bios;Dates of birth;Email addresses;Geographic locations;Names;Passwords;Profile photos,True,True
+TelegramCombolists,2024-05-28,2024-06-03,361468099,Email addresses;Passwords;Usernames,True,False
+Comcast,2015-11-08,2016-02-08,616882,Email addresses;Passwords;Physical addresses,True,True
+COMELEC,2016-03-27,2016-04-14,228605,Biometric data;Dates of birth;Email addresses;Family members' names;Genders;Job titles;Marital statuses;Names;Passport numbers;Phone numbers;Physical addresses;Physical attributes,True,True
+CondoCom,2019-06-01,2024-07-25,1481555,Email addresses;Names;Phone numbers;Physical addresses,True,True
+Convex,2023-02-01,2023-02-26,150129,Email addresses;IP addresses;Names;Phone numbers,True,False
+db8151dd,2020-02-20,2020-05-15,22802117,Email addresses;Job titles;Names;Phone numbers;Physical addresses;Social media profiles,True,True
+CrackCommunity,2013-09-09,2015-02-03,19210,Email addresses;IP addresses;Passwords;Usernames;Website activity,True,False
+CrackedTO,2019-07-21,2019-08-12,749161,Email addresses;IP addresses;Passwords;Private messages;Usernames,True,False
+CrackingForum,2016-07-01,2017-12-10,660305,Email addresses;IP addresses;Passwords;Usernames,True,False
+CraftRise,2022-03-05,2023-08-08,2532527,Email addresses;Geographic locations;Passwords;Usernames,True,False
+CreamsCafe,2025-05-01,2025-07-23,159652,Email addresses;Names;Phone numbers;Physical addresses,True,True
+Creative,2018-05-01,2018-06-07,483015,Email addresses;IP addresses;Passwords;Usernames,True,False
+CrimeAgencyVBulletin,2017-01-19,2017-03-21,942044,Email addresses;Passwords;Usernames,True,False
+CrossFire,2016-08-08,2016-12-28,12865609,Email addresses;Passwords;Usernames,True,False
+Crunchbase,2026-01-22,2026-10-14,559908,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses;Social media profiles,True,True
+Crunchyroll,2026-03-12,2026-04-04,1195684,Email addresses,True,False
+CTARS,2021-05-21,2022-05-31,12314,Dates of birth;Email addresses;Genders;Names;Passwords;Personal health data;Phone numbers;Physical addresses;Salutations;Usernames,True,True
+CTT,2026-04-26,2026-05-19,468124,Email addresses;Names;Phone numbers,True,False
+Cultura,2024-09-06,2025-09-25,1462025,Email addresses;Names;Phone numbers;Physical addresses;Purchases,True,True
+CushmanWakefield,2026-05-05,2026-05-12,310431,Email addresses;Job titles;Names;Phone numbers;Physical addresses;Salutations,True,True
+CutiesAI,2025-03-21,2026-03-31,144250,Avatars;Display names;Email addresses,True,False
+CutoutPro,2024-02-26,2024-02-28,19972829,Email addresses;IP addresses;Names;Passwords,True,False
+CyberServe,2021-10-29,2021-11-04,1107034,Dates of birth;Drinking habits;Email addresses;Family structure;Genders;Geographic locations;HIV statuses;IP addresses;Names;Passwords;Personal health data;Phone numbers;Physical attributes;Private messages;Profile photos;Religions;Sexual orientations;Smoking habits;Usernames,True,True
+CyrusOne,2026-08-05,2026-10-07,373460,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses;Support tickets,True,True
+D3scene,2016-01-01,2019-06-15,568827,Email addresses;IP addresses;Passwords;Usernames,True,False
+DaFont,2017-05-16,2017-05-18,637340,Email addresses;Passwords;Usernames,True,False
+DailyQuiz,2021-01-13,2021-05-21,8032404,Email addresses;IP addresses;Passwords;Usernames,True,False
+Dailymotion,2016-10-20,2017-08-07,85176234,Email addresses;Passwords;Usernames,True,False
+DailyObjects,2018-01-01,2020-01-28,464260,Email addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+Dangdang,2011-06-01,2019-01-10,4848734,Email addresses,True,False
+DaniWeb,2015-12-01,2016-12-28,1131636,Email addresses;IP addresses;Passwords,True,False
+DataAndLeads,2018-11-14,2018-11-28,44320330,Email addresses;Employers;IP addresses;Job titles;Names;Phone numbers;Physical addresses,True,True
+PDL,2019-10-16,2019-11-22,622161052,Email addresses;Employers;Geographic locations;Job titles;Names;Phone numbers;Social media profiles,True,False
+DataTrollStealerLogs,2025-06-20,2025-08-13,109532219,Email addresses;Passwords,True,False
+DataCamp,2017-01-30,2019-04-09,760561,Email addresses;Geographic locations;IP addresses;Names;Passwords,True,False
+DateHotBrunettes,2021-01-12,2024-07-04,1494078,Bios;Email addresses;IP addresses;Passwords;Usernames,True,False
+DatPiff,2021-08-25,2022-01-04,7476940,Email addresses;Passwords;Security questions and answers;Usernames,True,True
+Dave,2020-06-28,2020-07-27,2964182,Dates of birth;Email addresses;Names;Passwords;Phone numbers;Physical addresses;Social security numbers,True,True
+dBforums,2016-07-04,2023-09-20,363468,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+DCHealth,2023-03-06,2023-12-14,48145,Citizenship statuses;Dates of birth;Email addresses;Employers;Ethnicities;Genders;Names;Phone numbers;Physical addresses;Purchases;Social security numbers,True,True
+Decathlon,2026-11-22,2026-11-29,137535,Email addresses;Names;Phone numbers;Physical addresses;Purchases,True,True
+Deezer,2019-04-22,2023-01-02,229037936,Dates of birth;Email addresses;Genders;Geographic locations;IP addresses;Names;Spoken languages;Usernames,True,True
+DemandScience,2024-02-28,2024-11-13,121796165,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses;Social media profiles,True,True
+DemonForums,2019-02-20,2019-04-04,52623,Email addresses;Passwords;Usernames,True,False
+DennisKirk,2021-09-04,2024-11-05,1356026,Email addresses;Geographic locations;Names;Phone numbers;Purchases,True,False
+DentaQuest,2026-05-23,2026-06-03,2553599,Dates of birth;Email addresses;Genders;Government issued IDs;Health insurance information;Names;Phone numbers;Physical addresses,True,True
+Descomplica,2021-03-14,2021-04-28,4845378,Email addresses;Names;Partial credit card data;Passwords;Purchases,True,True
+DevilTorrents,2021-01-04,2022-05-01,63451,Email addresses;Passwords,True,False
+devkitPro,2019-02-03,2019-02-11,1508,Email addresses;Passwords;Private messages,True,False
+DietCom,2014-08-10,2017-10-13,1383759,Dates of birth;Eating habits;Email addresses;IP addresses;Names;Passwords;Physical attributes;Usernames,True,True
+digiDirect,2024-09-29,2024-10-25,304337,Dates of birth;Email addresses;Names;Phone numbers;Physical addresses,True,True
+DiskUnion,2022-06-24,2025-06-07,690667,Email addresses;Geographic locations;Names;Passwords;Phone numbers;Usernames,True,False
+Disqus,2012-07-01,2017-10-06,17551044,Email addresses;Passwords;Usernames,True,False
+DivineSkins,2026-03-13,2026-03-15,105814,Email addresses;Purchases;Usernames,True,False
+DivXSubTitles,2010-01-01,2022-06-14,783058,Email addresses;Passwords;Usernames,True,False
+DLH,2016-07-31,2016-09-07,3264710,Dates of birth;Email addresses;Names;Passwords;Usernames;Website activity,True,True
+Dominos,2014-06-13,2015-01-04,648231,Email addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+DominosIndia,2021-03-24,2021-06-03,22527655,Email addresses;Names;Phone numbers;Physical addresses;Purchases,True,True
+Doomworld,2022-10-12,2022-10-24,34478,Email addresses;IP addresses;Passwords;Usernames,True,False
+DoorDash,2022-08-02,2023-01-07,367476,Email addresses;Geographic locations;Names;Partial credit card data,True,True
+Dota2,2016-07-10,2024-05-23,1907205,Email addresses;IP addresses;Passwords;Usernames,True,False
+DoubleCounter,2026-10-04,2026-10-07,274922,Email addresses;Geographic locations;Names;Usernames,True,False
+Doxbin,2022-01-05,2022-01-08,370794,Browser user agent details;Email addresses;Passwords;Usernames,True,False
+DoxbinTOoDA,2024-02-12,2025-02-13,136461,Email addresses;Usernames,True,False
+DoxbinScrape,2025-01-24,2025-01-28,435784,Email addresses,True,False
+Dragonica,2025-12-06,2026-05-21,126293,Dates of birth;Email addresses;Names;Passwords;Spoken languages;Usernames,True,True
+DragonNest,2013-08-23,2025-02-03,511290,Email addresses;IP addresses;Passwords;Usernames,True,False
+DriveSure,2020-12-19,2021-05-10,3675099,Email addresses;Names;Passwords;Phone numbers;Physical addresses;Vehicle details,True,True
+Drizly,2020-07-02,2020-07-28,2479044,Dates of birth;Device information;Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+Dropbox,2012-07-01,2016-08-31,68648009,Email addresses;Passwords,True,False
+Dubsmash,2018-12-01,2019-02-25,161749950,Email addresses;Geographic locations;Names;Passwords;Phone numbers;Spoken languages;Usernames,True,False
+DucksUnlimited,2021-01-29,2021-11-16,1324364,Dates of birth;Email addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+DuelingNetwork,2017-03-29,2020-03-30,6486626,Email addresses;IP addresses;Passwords;Usernames,True,False
+DDO,2013-04-02,2016-03-12,1580933,Dates of birth;Email addresses;IP addresses;Passwords;Usernames;Website activity,True,True
+Dunzo,2020-06-19,2020-07-29,3465259,Device information;Email addresses;Geographic locations;IP addresses;Names;Phone numbers,True,False
+Duolingo,2023-01-24,2023-08-23,2676696,Email addresses;Names;Spoken languages;Usernames,True,False
+DVDShopCH,2017-12-05,2017-12-10,67973,Email addresses;Passwords,True,False
+Dymocks,2023-06-20,2023-09-08,836120,Dates of birth;Email addresses;Genders;Names;Phone numbers;Physical addresses,True,True
+Earth2,2024-10-16,2024-11-07,420961,Email addresses;Usernames,True,False
+Eatigo,2018-10-16,2021-08-25,2789609,Email addresses;Genders;Names;Passwords;Phone numbers;Social media profiles,True,False
+EatStreet,2019-05-03,2019-07-19,6353564,Dates of birth;Email addresses;Genders;Names;Partial credit card data;Passwords;Phone numbers;Physical addresses;Social media profiles,True,True
+ECCIE,2021-07-01,2023-08-21,536923,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+Edmodo,2017-05-11,2017-06-01,43423561,Email addresses;Passwords;Usernames,True,False
+Edmunds,2026-01-24,2026-06-01,177860,Device information;Email addresses;IP addresses;Passwords;Phone numbers;Usernames,True,False
+Elance,2009-01-01,2017-02-18,1291178,Email addresses;Employers;Geographic locations;Passwords;Phone numbers;Usernames,True,False
+Elanic,2018-01-01,2020-05-04,2325283,Email addresses;Geographic locations;Usernames,True,False
+ElasticsearchSalesLeads,2018-10-29,2018-11-17,5788169,Email addresses;Employers;Names;Physical addresses,True,True
+Emotet,2021-01-27,2021-04-26,4324770,Email addresses;Passwords,True,False
+Emuparadise,2018-04-01,2019-06-09,1131229,Email addresses;IP addresses;Passwords;Usernames,True,False
+ECB,2024-03-23,2024-03-29,43299,Email addresses;Passwords,True,False
+EPal,2022-04-15,2022-10-24,108887,Email addresses;Purchases;Usernames,True,False
+EpicGames,2016-08-11,2016-11-07,251661,Email addresses;Passwords;Usernames,True,False
+EpicBot,2019-09-01,2019-11-19,816662,Email addresses;IP addresses;Passwords;Usernames,True,False
+EpicNPC,2016-01-02,2019-07-27,408795,Email addresses;IP addresses;Passwords;Usernames,True,False
+Epik,2021-09-13,2021-09-19,15003961,Email addresses;Names;Phone numbers;Physical addresses;Purchases,True,True
+Eskimi,2020-09-25,2022-07-16,1197620,Dates of birth;Email addresses;Genders;Geographic locations;Passwords;Usernames,True,True
+EstanteVirtual,2019-02-28,2023-11-29,5412603,Dates of birth;Email addresses;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+Estonia,2018-06-07,2018-06-11,655161,Email addresses;Passwords,True,False
+eThekwiniMunicipality,2016-09-07,2016-09-15,81830,Dates of birth;Deceased date;Email addresses;Genders;Government issued IDs;Names;Passport numbers;Passwords;Phone numbers;Physical addresses;Utility bills,True,True
+Ethereum,2016-12-16,2016-12-20,16431,Email addresses;IP addresses;Passwords;Private messages;Usernames;Website activity,True,False
+Eurofiber,2025-11-13,2025-11-20,10003,Email addresses;Names;Phone numbers,True,False
+EuropaJobs,2019-08-11,2020-01-15,226095,Dates of birth;Email addresses;Geographic locations;Job applications;Names;Passwords;Phone numbers;Spoken languages,True,True
+Evermotion,2015-05-07,2017-07-02,435510,Dates of birth;Email addresses;Passwords;Usernames,True,True
+EverybodyEdits,2019-03-23,2019-04-03,871190,Email addresses;IP addresses;Usernames,True,False
+Evite,2013-08-11,2019-07-14,100985047,Dates of birth;Email addresses;Genders;Names;Passwords;Phone numbers;Physical addresses,True,True
+Evony,2016-06-01,2017-03-25,29396116,Email addresses;IP addresses;Passwords;Usernames,True,False
+ExactSciences,2026-07-15,2026-08-07,10869543,Dates of birth;Email addresses;Genders;Names;Personal health data;Phone numbers;Physical addresses,True,True
+Exactis,2018-06-01,2018-07-25,131577763,Credit status information;Dates of birth;Education levels;Email addresses;Ethnicities;Family structure;Financial investments;Genders;Home ownership statuses;Income levels;IP addresses;Marital statuses;Names;Net worths;Occupations;Personal interests;Phone numbers;Physical addresses;Religions;Spoken languages,True,True
+Experian2020,2020-08-19,2020-09-01,1284637,Email addresses;Employers;Government issued IDs;Names;Occupations;Phone numbers,True,True
+ExploreTalentAug2024,2024-08-15,2024-08-19,8929384,Email addresses,True,False
+ExploreTalent,2022-02-28,2024-07-25,5371574,Email addresses;Names;Phone numbers;Physical addresses,True,True
+Exvagos,2022-07-21,2024-03-28,2121789,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+Eye4Fraud,2023-01-25,2023-03-06,16000591,Email addresses;IP addresses;Names;Partial credit card data;Passwords;Phone numbers;Physical addresses,True,True
+EyeEm,2018-02-28,2019-02-16,19611022,Bios;Email addresses;Names;Passwords;Usernames,True,False
+Facebook,2019-08-01,2021-04-04,509458528,Dates of birth;Email addresses;Employers;Genders;Geographic locations;Names;Phone numbers;Relationship statuses,True,True
+FacebookMarketplace,2023-10-01,2024-02-22,77267,Email addresses;Geographic locations;Names;Passwords;Phone numbers;Social media profiles,True,False
+Facepunch,2016-06-03,2018-10-17,342913,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+FaceUP,2013-01-01,2019-01-13,87633,Dates of birth;Email addresses;Genders;Names;Passwords;Phone numbers;Usernames,True,True
+Factual,2017-03-22,2019-12-24,2461696,Email addresses;Employers;Phone numbers;Physical addresses,True,True
+FairVoteCanada,2024-03-02,2024-10-21,134336,Email addresses;Names;Phone numbers;Physical addresses;Political donations,True,True
+Famm,2020-10-08,2022-07-16,535240,Dates of birth;Email addresses;Genders;Names;Passwords,True,True
+Fanlore,2026-08-06,2026-08-19,144520,Email addresses;Names;Passwords;Usernames,True,False
+Fanpass,2022-04-30,2022-05-24,112251,Email addresses;Genders;Names;Partial dates of birth;Passwords;Phone numbers;Physical addresses;Purchases;Social media profiles,True,True
+FantasyFootballHub,2021-10-02,2021-10-07,66479,Email addresses;IP addresses;Names;Passwords;Purchases;Usernames,True,False
+WhiteRoom,2018-07-09,2018-07-31,1279263,Browser user agent details;Dates of birth;Email addresses;Genders;IP addresses;Names;Passwords;Phone numbers;Physical addresses;Purchases,True,True
+FashionFantasyGame,2016-12-01,2017-04-20,2357872,Email addresses;Passwords,True,False
+FFR,2023-07-06,2025-05-22,281977,Dates of birth;Email addresses;Names;Phone numbers,True,True
+Figure,2026-01-28,2026-02-18,967178,Dates of birth;Email addresses;Names;Phone numbers;Physical addresses,True,True
+FilmaiIn,2020-01-01,2021-02-23,645786,Email addresses;Passwords;Usernames,True,False
+FFShrine,2015-09-18,2015-10-31,620677,Email addresses;Passwords;Usernames;Website activity,True,False
+Finsure,2024-10-15,2024-11-19,296124,Email addresses;Names;Phone numbers;Physical addresses,True,True
+Fitmart,2021-10-01,2023-11-03,214492,Email addresses;Passwords,True,False
+FlashFlashRevolution,2016-02-01,2016-09-06,1771845,Email addresses;Passwords;Usernames,True,False
+FlashFlashRevolution2019,2019-07-16,2019-07-21,1858124,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+Flashback,2015-02-11,2015-02-12,40256,Email addresses;Government issued IDs;Physical addresses,True,True
+FlatEarthDave,2024-10-15,2025-03-02,33294,Dates of birth;Email addresses;Genders;Geographic locations;Latitude and longitude pairs;Names;Passwords;Usernames,True,True
+FlexBooker,2021-12-23,2022-01-06,3756794,Email addresses;Names;Partial credit card data;Passwords;Phone numbers,True,True
+Fling,2011-03-10,2016-05-28,40767652,Dates of birth;Email addresses;Genders;Geographic locations;IP addresses;Passwords;Phone numbers;Sexual fetishes;Sexual orientations;Usernames;Website activity,True,True
+FlipaClip,2024-11-18,2024-11-20,892854,Dates of birth;Email addresses;Geographic locations;Names,True,True
+FLVS,2018-02-12,2018-03-18,542902,Dates of birth;Email addresses;Names;Passwords;School grades (class levels);Usernames,True,True
+Fluke,2026-07-01,2026-07-15,821100,Email addresses;Employers;Job titles;Names;Physical addresses;Support tickets,True,True
+RobloxDeveloperConference2024,2024-07-04,2024-07-06,10386,Email addresses;IP addresses;Names,True,False
+Foodora,2016-04-22,2020-06-16,582578,Email addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+Forbes,2014-02-15,2014-02-15,1057819,Email addresses;Passwords;User website URLs;Usernames,True,False
+ForumCommunity,2016-06-01,2018-12-05,776648,Email addresses;Passwords;Usernames,True,False
+Fotolog,2018-12-01,2021-06-15,16717854,Email addresses;Passwords;Usernames,True,False
+FoxyBingo,2008-04-04,2015-11-22,252216,Account balances;Browser user agent details;Dates of birth;Email addresses;Genders;Names;Passwords;Phone numbers;Physical addresses;Usernames;Website activity,True,True
+FrameAndOptic,2025-01-16,2025-01-22,15678,Email addresses;Geographic locations;Names;Phone numbers,True,False
+FreeMobile,2024-10-17,2025-05-27,13926173,Bank account numbers;Dates of birth;Genders;Names;Phone numbers;Physical addresses,True,True
+FreedomHostingII,2017-01-31,2017-02-05,380830,Email addresses;Passwords;Usernames,True,False
+FreeOnes,2017-02-16,2025-09-18,960213,Email addresses;IP addresses;Passwords;Usernames,True,False
+FrenchCitizens,2024-09-25,2024-12-20,28445106,Device information;Email addresses;IP addresses;Names;Partial credit card data;Phone numbers;Physical addresses,True,True
+FreshMenu,2016-07-01,2018-09-10,110355,Device information;Email addresses;Names;Phone numbers;Physical addresses;Purchases,True,True
+Fridae,2014-05-02,2014-05-06,35368,Email addresses;Passwords;Usernames;Website activity,True,False
+Funimation,2016-07-01,2017-02-20,2491103,Dates of birth;Email addresses;Passwords;Usernames,True,True
+FunnyGames,2018-04-28,2018-07-24,764357,Email addresses;IP addresses;Passwords;Usernames,True,False
+FurAffinity,2016-05-17,2016-05-27,1270564,Email addresses;Passwords;Usernames,True,False
+Gaadi,2015-05-14,2018-07-01,4261179,Email addresses;Genders;Geographic locations;IP addresses;Names;Passwords;Phone numbers;Usernames,True,False
+Gab,2021-02-26,2021-03-03,66521,Avatars;Email addresses;Names;Passwords;Private messages;Usernames,True,False
+GamerzPlanet,2015-10-23,2016-02-05,1217166,Email addresses;IP addresses;Passwords;Usernames,True,False
+GamesBox,2020-09-21,2024-09-15,1439354,Ages;Email addresses;Genders;Passwords;Usernames,True,False
+GameSalad,2019-02-24,2019-07-21,1506242,Email addresses;IP addresses;Passwords;Usernames,True,False
+GameSprite,2019-12-17,2023-10-30,6164643,Email addresses;IP addresses;Passwords;Usernames,True,False
+GameTuts,2015-03-01,2016-09-23,2064274,Email addresses;IP addresses;Passwords;Usernames,True,False
+GameVN,2016-05-01,2024-09-23,1369485,Email addresses;IP addresses;Passwords;Usernames,True,False
+Gamigo,2012-03-01,2016-01-18,8243604,Email addresses;Passwords,True,False
+GamingMonk,2020-12-02,2023-11-05,654510,Dates of birth;Email addresses;Names;Passwords;Phone numbers;Usernames,True,True
+GateHub,2019-06-04,2019-11-20,1408078,Email addresses;Encrypted keys;Mnemonic phrases;Passwords,True,False
+Gawker,2010-12-11,2013-12-04,1247574,Email addresses;Passwords;Usernames,True,False
+Gett,2017-05-04,2021-02-16,2481121,Email addresses;Names;Passwords;Social media profiles,True,False
+GeekedIn,2016-08-15,2016-11-17,1073164,Email addresses;Geographic locations;Names;Professional skills;Usernames;Years of professional experience,True,False
+Gemini,2022-12-13,2022-12-16,5274214,Email addresses;Partial phone numbers,True,False
+Gemplex,2021-02-18,2023-12-09,4563166,Device information;Email addresses;Names;Passwords;Phone numbers,True,False
+GenesisMarket,2023-04-05,2023-04-05,8000000,Browser user agent details;Credit card CVV;Credit cards;Dates of birth;Email addresses;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+GeniusU,2020-10-02,2021-01-08,1301460,Email addresses;Genders;IP addresses;Names;Passwords;Social media profiles,True,False
+GermanDonerKebab,2025-03-27,2025-03-30,162373,Email addresses;Names;Phone numbers;Physical addresses,True,True
+GetRevengeOnYourEx,2022-09-09,2022-11-15,79195,Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses;Purchases,True,True
+GGCorp,2022-08-11,2022-11-08,2376330,Email addresses;IP addresses;Passwords;Usernames,True,False
+GiantTiger,2024-03-04,2024-04-12,2842669,Email addresses;Names;Phone numbers;Physical addresses,True,True
+Giglio,2025-08-09,2025-09-01,1026468,Email addresses;Names;Phone numbers;Physical addresses,True,True
+GitesDeFrance,2026-05-16,2026-10-18,117574,Booking details;Email addresses;Names;Phone numbers;Physical addresses,True,True
+GiveSendGo,2022-02-07,2022-02-15,89966,Email addresses;Geographic locations;Names;Purchases,True,False
+GLAMIRA,2023-12-16,2025-01-03,874594,Email addresses;Names;Phone numbers;Purchases,True,False
+GlendaleCommunityCollege,2026-06-15,2026-07-11,793925,Academic records;Dates of birth;Email addresses;Genders;Government issued IDs;Names;Phone numbers;Physical addresses,True,True
+Glofox,2020-03-27,2021-01-10,2330735,Dates of birth;Email addresses;Genders;Names;Passwords;Phone numbers,True,True
+GoGames,2015-10-24,2020-01-11,3430083,Email addresses;IP addresses;Passwords;Usernames,True,False
+GoNinja,2019-12-17,2023-11-30,4999001,Email addresses;IP addresses;Passwords;Usernames,True,False
+GoldSilver,2018-10-21,2018-12-27,242715,Bank account numbers;Email addresses;IP addresses;Names;Partial credit card data;Passport numbers;Phone numbers;Physical addresses;Purchases;Security questions and answers;Social security numbers,True,True
+GolfCanada,2026-05-14,2026-08-22,568972,Dates of birth;Email addresses;Genders;Geographic locations;Names;Usernames,True,True
+GooseCreek,2026-06-09,2026-07-15,6574121,Email addresses;Names;Phone numbers;Physical addresses;Purchases,True,True
+gPotato,2007-07-12,2016-09-24,2136520,Dates of birth;Email addresses;Genders;IP addresses;Names;Passwords;Physical addresses;Security questions and answers;Usernames;Website activity,True,True
+GPSUnderground,2016-07-01,2019-11-19,669584,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+Gravatar,2020-10-03,2021-12-05,113990759,Email addresses;Names;Usernames,True,False
+GSMHosting,2016-08-01,2024-03-27,2607440,Email addresses;IP addresses;Passwords;Usernames,True,False
+GTAGaming,2016-08-01,2016-08-23,197184,Dates of birth;Email addresses;IP addresses;Passwords;Usernames;Website activity,True,True
+GunAuction,2022-12-03,2023-03-02,565470,Browser user agent details;Email addresses;Genders;IP addresses;Partial credit card data;Partial dates of birth;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+Playgar,2016-04-01,2018-02-14,143569,Email addresses;IP addresses;Passwords;Usernames,True,False
+GunsDotCom,2021-01-12,2022-01-13,375928,Dates of birth;Email addresses;Names;Partial credit card data;Passwords;Phone numbers;Physical addresses;Purchases,True,True
+Guntrader,2021-07-17,2021-07-21,112031,Browser user agent details;Email addresses;Geographic locations;IP addresses;Names;Passwords;Phone numbers;Physical addresses;Salutations,True,True
+HackForums,2011-06-25,2014-05-11,191540,Dates of birth;Email addresses;Instant messenger identities;IP addresses;Passwords;Social connections;Spoken languages;Time zones;User website URLs;Usernames;Website activity,True,True
+HackingTeam,2015-07-06,2015-07-12,32310,Email addresses;Email messages,True,False
+Hakko,2019-03-28,2025-02-06,9665,Dates of birth;Email addresses;Genders;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+Hallmark,2026-03-31,2026-04-12,1736520,Email addresses;Names;Phone numbers;Physical addresses;Support tickets,True,True
+Harvard,2025-11-18,2026-11-03,850537,Charitable donations;Citizenship statuses;Dates of birth;Education levels;Email addresses;Employers;Ethnicities;Family members' names;Genders;Job titles;Marital statuses;Names;Occupations;Phone numbers;Physical addresses;Places of birth;Salutations;Social media profiles,True,True
+Hathway,2023-12-17,2024-01-12,4670080,Device information;Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses;Salutations;Support tickets,True,True
+HauteLook,2018-08-07,2019-03-21,28510459,Dates of birth;Email addresses;Genders;Geographic locations;Names;Passwords,True,True
+HaveFunTeaching,2021-08-15,2025-06-25,27126,Browser user agent details;Email addresses;IP addresses;Names;Payment methods;Physical addresses;Purchases,True,True
+Havenly,2020-06-25,2020-08-01,1369180,Email addresses;Geographic locations;Names;Passwords;Phone numbers,True,False
+HDBFinancialServices,2023-02-22,2023-03-11,1658750,Dates of birth;Email addresses;Genders;Geographic locations;Loan information;Names;Phone numbers,True,True
+HealthNowNetworks,2017-03-25,2017-04-07,321920,Dates of birth;Email addresses;Genders;Health insurance information;IP addresses;Names;Personal health data;Phone numbers;Physical addresses;Security questions and answers;Social connections,True,True
+HeatGames,2021-06-12,2025-01-28,647896,Email addresses;Geographic locations;IP addresses;Passwords,True,False
+HelloCake,2025-07-25,2025-10-15,22907,Dates of birth;Email addresses;Names;Phone numbers;Physical addresses;Purchases,True,True
+Hemmakvall,2015-07-08,2015-07-09,47297,Email addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+Hemmelig,2011-12-21,2014-03-25,28641,Email addresses;Genders;Nicknames;Partial dates of birth;Passwords;Usernames,True,True
+HeroesOfGaia,2013-01-04,2016-11-07,179967,Browser user agent details;Email addresses;IP addresses;Usernames;Website activity,True,False
+HeroesOfNewerth,2012-12-17,2016-01-24,8089103,Email addresses;Passwords;Usernames,True,False
+Hjedd,2022-07-18,2023-10-05,13204029,Email addresses;IP addresses;Passwords;Usernames,True,False
+HLTV,2016-06-19,2017-03-22,611070,Email addresses;Names;Passwords;Usernames;Website activity,True,False
+HomeChef,2020-02-10,2020-11-13,8815692,Email addresses;Geographic locations;IP addresses;Names;Partial credit card data;Passwords;Phone numbers,True,True
+HomeRefill,2020-04-02,2025-10-03,187457,Dates of birth;Email addresses;Names;Passwords;Phone numbers,True,True
+HongFire,2015-03-01,2017-02-05,999991,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+HookersNL,2019-10-10,2019-10-23,290955,Email addresses;IP addresses;Passwords;Usernames,True,False
+Hopamedia,2020-08-30,2024-12-16,23835870,Email addresses;Geographic locations;Names;Phone numbers;Telecommunications carrier,True,False
+HorseIsle,2020-09-19,2023-10-02,27786,Email addresses;Genders;IP addresses;Names;Passwords;Purchases;Usernames,True,False
+HotTopic,2024-10-19,2024-11-11,56904909,Dates of birth;Email addresses;Genders;Names;Partial credit card data;Phone numbers;Physical addresses;Purchases;Salutations,True,True
+HoundDawgs,2017-12-30,2018-01-03,45701,Email addresses;IP addresses;Passwords;Website activity,True,False
+HoustonCityCollege,2026-06-16,2026-07-28,831642,Academic records;Citizenship statuses;Dates of birth;Email addresses;Genders;Names;Phone numbers;Physical addresses,True,True
+Houzz,2018-05-23,2019-03-12,48881308,Email addresses;Geographic locations;IP addresses;Names;Passwords;Social media profiles;Usernames,True,False
+HTCMania,2020-01-04,2020-04-06,1488089,Dates of birth;Email addresses;Historical passwords;IP addresses;Passwords;Usernames,True,True
+HTHStudios,2018-08-24,2018-11-20,411755,Browser user agent details;Dates of birth;Email addresses;IP addresses;Names;Phone numbers;Physical addresses;Purchases;Usernames,True,True
+Hub4Tech,2017-01-01,2018-12-09,36916,Email addresses;Passwords,True,False
+HuntStand,2024-03-08,2024-09-19,2795947,Dates of birth;Email addresses;Geographic locations;Names,True,True
+Hurb,2019-03-14,2020-07-27,20727771,Dates of birth;Email addresses;IP addresses;Names;Passwords;Phone numbers;Social media profiles,True,True
+HuskyOwners,2024-07-04,2024-07-07,16502,Dates of birth;Email addresses;Time zones;Usernames,True,True
+iDTech,2023-01-03,2023-03-06,415121,Dates of birth;Email addresses;Names;Passwords,True,True
+IDCGames,2021-03-15,2021-11-17,3966871,Email addresses;Passwords;Usernames,True,False
+iDressup,2016-07-15,2016-09-26,2191565,Email addresses;Passwords,True,False
+IIMJobs,2018-12-31,2021-05-21,4216063,Dates of birth;Email addresses;Geographic locations;IP addresses;Job applications;Job titles;Names;Passwords;Phone numbers,True,True
+ILikeCheats,2014-10-18,2018-04-22,188847,Email addresses;IP addresses;Passwords;Usernames,True,False
+Imavex,2021-08-20,2021-08-26,878209,Email addresses;Genders;Names;Partial credit card data;Passwords;Phone numbers;Physical addresses;Purchases;Usernames,True,True
+iMenu360,2022-08-11,2023-08-17,3425860,Email addresses;Latitude and longitude pairs;Names;Phone numbers;Physical addresses,True,True
+iMesh,2013-09-22,2016-07-02,49467477,Email addresses;IP addresses;Passwords;Usernames,True,False
+imgur,2013-09-01,2017-11-25,1749806,Email addresses;Passwords,True,False
+IndiaMART,2021-05-23,2021-08-27,20154583,Email addresses;Names;Phone numbers;Physical addresses,True,True
+IndianRailways,2019-10-28,2020-01-10,583377,Email addresses;Passwords;Usernames,True,False
+IndiHome,2019-11-01,2023-11-27,12629245,Device information;Email addresses;Genders;Geographic locations;IP addresses;Names,True,False
+InfiniteCampus,2026-03-18,2026-06-15,137123,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses;Support tickets;Usernames,True,True
+InflateVids,2023-12-12,2023-12-12,13405,Email addresses;Genders;IP addresses;Passwords;Usernames,True,False
+Insanelyi,2014-07-22,2014-07-22,104097,Email addresses;Passwords;Usernames;Website activity,True,False
+Instagram,2026-01-07,2026-01-11,6215150,Display names;Email addresses;Geographic locations;Phone numbers;Usernames,True,False
+InstantCheckmate,2019-04-12,2023-02-04,11943887,Email addresses;Names;Passwords;Phone numbers,True,False
+InstitutoNacionalDeDeportesDeChile,2024-09-12,2024-09-16,319613,Dates of birth;Email addresses;Genders;Names;Passwords;Usernames,True,True
+InterConSecurity,2026-06-18,2026-08-05,276114,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses,True,True
+IKO,2025-11-11,2025-11-20,340349,Email addresses;Geographic locations;Names;Usernames,True,False
+InternetArchive,2024-09-28,2024-10-09,31081179,Email addresses;Passwords;Usernames,True,False
+Interpals,2015-11-04,2016-08-30,3439414,Dates of birth;Email addresses;Geographic locations;Names;Passwords;Usernames,True,True
+iPmart,2015-07-01,2016-02-23,2460787,Dates of birth;Email addresses;Passwords;Usernames,True,True
+ixigo,2019-01-03,2019-03-17,17204697,Auth tokens;Device information;Email addresses;Genders;Names;Passwords;Phone numbers;Salutations;Social media profiles;Usernames,True,False
+JamTangan,2021-07-06,2023-11-27,434784,Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+James,2020-03-25,2020-11-05,1541284,Email addresses;Geographic locations;Latitude and longitude pairs;Passwords,True,False
+JCPenney,2026-06-12,2026-06-20,368418,Dates of birth;Email addresses;Government issued IDs;Job titles;Names;Phone numbers;Physical addresses;Usernames,True,True
+JD,2013-01-01,2021-06-02,77449341,Email addresses;Passwords;Phone numbers;Usernames,True,False
+JDGroup,2023-05-31,2023-06-05,521878,Email addresses;Government issued IDs;Names;Phone numbers;Physical addresses,True,True
+Jefit,2020-08-11,2021-04-27,9052457,Email addresses;IP addresses;Passwords;Usernames,True,False
+JobAndTalent,2018-02-01,2021-01-17,10981207,Email addresses;IP addresses;Names;Passwords,True,False
+JobStreet,2012-03-07,2017-10-30,3883455,Dates of birth;Email addresses;Genders;Geographic locations;Government issued IDs;Marital statuses;Names;Nationalities;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+Jobzone,2023-04-15,2023-08-15,29708,Dates of birth;Email addresses;Family members' names;Genders;Government issued IDs;Names;Phone numbers;Physical addresses,True,True
+JoomlArt,2018-01-30,2018-11-01,22477,Email addresses;Names;Passwords;Payment histories;Usernames,True,False
+JoyGames,2019-12-14,2023-12-07,4461787,Email addresses;IP addresses;Passwords;Usernames,True,False
+JukinMedia,2021-10-28,2022-07-17,314290,Email addresses;Employers;IP addresses;Names;Occupations;Passwords;Phone numbers,True,False
+June2026StealerLogs,2026-06-15,2026-06-15,56278397,Email addresses;Passwords,True,False
+Kaneva,2016-07-01,2023-12-09,3901179,Dates of birth;Email addresses;Passwords;Usernames,True,True
+KasperskyClub,2024-03-24,2024-04-09,55971,Email addresses;IP addresses;Passwords;Usernames,True,False
+Kemper,2026-04-15,2026-05-28,269299,Email addresses;Names;Partial credit card data;Phone numbers;Physical addresses;Purchases,True,True
+Kickstarter,2014-02-16,2017-10-06,5176463,Email addresses;Passwords,True,False
+Kimsufi,2015-05-01,2016-12-27,504565,Email addresses;IP addresses;Passwords;Usernames,True,False
+KinoKong,2021-03-25,2025-12-06,817808,Email addresses;IP addresses;Names;Passwords;Usernames,True,False
+KitchenPal,2023-11-14,2023-11-24,98726,Dates of birth;Email addresses;Genders;Geographic locations;Names;Passwords;Physical attributes;Social media profiles,True,True
+KiwiFarms,2019-09-10,2019-09-17,4606,Avatars;Dates of birth;Email addresses;IP addresses;Website activity,True,True
+KMRU,2016-02-29,2016-03-03,1476783,Dates of birth;Email addresses;Genders;Geographic locations;Recovery email addresses;Security questions and answers;Usernames,True,True
+KnownCircle,2016-04-12,2018-11-17,1957600,Email addresses;Email messages;Genders;Names;Passwords;Phone numbers;Physical addresses,True,True
+Knuddels,2018-09-05,2019-04-08,808330,Email addresses;Geographic locations;Names;Passwords;Usernames,True,False
+KomikoAI,2026-02-25,2026-03-02,1060191,AI prompts;Email addresses;Forum posts;Names,True,False
+KomplettFritid,2021-02-01,2023-01-23,139401,Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+Kreditplus,2020-06-23,2020-08-03,768890,Dates of birth;Email addresses;Employers;Family structure;Genders;Income levels;Living costs;Marital statuses;Mothers maiden names;Names;Phone numbers;Physical addresses;Places of birth;Religions;Spouses names,True,True
+LaPosteMobile,2022-07-04,2022-07-14,533886,Bank account numbers;Dates of birth;Email addresses;Genders;Names;Phone numbers;Physical addresses,True,True
+Ladies,2024-07-03,2024-12-09,118809,Bios;Dates of birth;Drinking habits;Education levels;Email addresses;Family structure;Genders;Geographic locations;Latitude and longitude pairs;Photos;Profile photos;Relationship statuses;Sexual orientations;Smoking habits;Tattoo status;Usernames,True,True
+LandAirSea,2025-01-12,2025-02-11,337373,Email addresses;Names;Partial credit card data;Passwords;Physical addresses;Usernames,True,True
+Lanwar,2018-07-28,2018-08-08,45120,Email addresses;Names;Passwords;Physical addresses;Usernames,True,True
+Lastfm,2012-03-22,2016-09-20,37217682,Email addresses;Passwords;Usernames;Website activity,True,False
+LatestPilotJobs,2022-08-14,2025-10-03,118864,Email addresses;Names;Passwords;Usernames,True,False
+Lazada,2020-07-30,2020-11-10,1107789,Email addresses;Names;Partial credit card data;Passwords;Phone numbers;Physical addresses,True,True
+LBB,2019-02-14,2023-03-05,39288,Browser user agent details;Email addresses;IP addresses;Names;Physical addresses,True,True
+LDLC,2024-02-28,2024-08-13,1266026,Email addresses;Names;Phone numbers;Physical addresses;Salutations,True,True
+LeCoqSportif,2023-05-01,2025-01-16,79712,Dates of birth;Device information;Email addresses;Genders;IP addresses;Names;Passwords;Physical addresses;Purchases,True,True
+LeSlipFrancais,2024-04-13,2024-04-18,1495127,Email addresses;Names;Phone numbers;Physical addresses,True,True
+LeadHunter,2020-03-04,2020-06-03,68693853,Email addresses;Genders;IP addresses;Names;Phone numbers;Physical addresses,True,True
+LeagueOfLegends,2012-06-11,2018-07-28,339487,Email addresses;Passwords;Usernames,True,False
+LeakedReality,2022-01-31,2023-03-31,114907,Email addresses;IP addresses;Passwords;Usernames,True,False
+Ledger,2020-06-25,2020-12-20,1075241,Email addresses;Names;Phone numbers;Physical addresses,True,True
+Leet,2016-09-10,2016-09-30,5081689,Email addresses;IP addresses;Passwords;Usernames;Website activity,True,False
+LegendasTV,2017-10-01,2024-01-04,3869181,Email addresses;IP addresses;Names;Passwords;Usernames,True,False
+LegionProxy,2026-04-06,2026-05-06,10144,Email addresses;Names;Passwords;Purchases,True,False
+Lexipol,2025-02-11,2025-03-19,672546,Email addresses;Names;Passwords;Phone numbers;Usernames,True,False
+Life360,2024-03-01,2024-07-20,442519,Email addresses;Names;Phone numbers,True,False
+Lifebear,2019-02-28,2020-05-25,3670561,Email addresses;Passwords;Usernames,True,False
+Lifeboat,2016-01-01,2016-04-25,7089395,Email addresses;Passwords;Usernames,True,False
+LifeStance,2026-12-01,2026-12-02,1683676,Appointments;Customer feedback;Email addresses;Health insurance information;Names;Personal health data;Phone numbers;Support tickets;Survey results,True,False
+LightsHope,2018-06-25,2018-07-04,30484,Dates of birth;Email addresses;Geographic locations;IP addresses;Passwords;Private messages;Usernames,True,True
+Liker,2021-03-08,2021-03-13,465141,Auth tokens;Dates of birth;Education levels;Email addresses;Geographic locations;IP addresses;Names;Passwords;Phone numbers;Private messages;Security questions and answers;Social media profiles;Usernames,True,True
+LimeLeads,2019-08-01,2026-09-22,17838396,Email addresses;Employers;Geographic locations;Job titles;Phone numbers,True,False
+LimeVPN,2020-10-08,2023-02-06,23348,Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses;Purchases,True,True
+LinkedIn,2012-05-05,2016-05-21,164611595,Email addresses;Passwords,True,False
+LinkedInScrape,2021-04-08,2021-10-02,125698496,Education levels;Email addresses;Genders;Geographic locations;Job titles;Names;Social media profiles,True,False
+LinuxForums,2018-05-01,2018-06-07,275785,Email addresses;IP addresses;Passwords;Usernames,True,False
+LinuxMint,2016-02-21,2016-02-22,144989,Avatars;Dates of birth;Email addresses;Geographic locations;IP addresses;Passwords;Time zones;Website activity,True,True
+LittleMonsters,2017-01-01,2017-03-07,995698,Dates of birth;Email addresses;Passwords;Usernames,True,True
+LiveAuctioneers,2020-06-19,2020-08-22,3385862,Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+LiveJournal,2017-01-01,2020-05-26,26372781,Email addresses;Passwords;Usernames,True,False
+Livpure,2020-08-29,2021-05-22,269552,Email addresses;Names;Phone numbers;Physical addresses;Purchases;Salutations,True,True
+LizardSquad,2015-01-16,2015-01-18,13451,Email addresses;Passwords;Usernames,True,False
+Locally,2022-10-01,2023-07-10,362619,Email addresses;Partial credit card data;Passwords;Phone numbers;Physical addresses;Purchases,True,True
+Lolzteam,2018-05-13,2022-11-06,398011,Email addresses;Usernames,True,False
+Lookbook,2012-08-24,2016-11-08,1074948,Dates of birth;Email addresses;IP addresses;Names;Passwords;Usernames;Website activity,True,True
+Lookiero,2024-03-27,2024-08-30,4981760,Email addresses;Names;Phone numbers;Physical addresses,True,True
+LOTR,2013-08-01,2016-03-12,1141278,Dates of birth;Email addresses;IP addresses;Passwords;Usernames;Website activity,True,True
+LoungeBoard,2013-08-01,2014-07-06,45018,Email addresses;IP addresses;Names;Passwords;Private messages;Usernames;Website activity,True,False
+Lovora,2026-02-25,2026-03-02,495556,Display names;Email addresses;Profile photos,True,False
+LuLu,2024-07-06,2024-08-02,2796835,Email addresses;Names;Passwords;Phone numbers;Physical addresses;Purchases,True,True
+LuminPDF,2019-04-01,2019-09-18,15453048,Auth tokens;Email addresses;Genders;Names;Passwords;Spoken languages;Usernames,True,False
+Luxottica,2021-03-16,2023-05-19,77093812,Dates of birth;Email addresses;Genders;Names;Phone numbers;Physical addresses,True,True
+LyricsMania,2017-12-21,2018-01-15,109202,Email addresses;Passwords;Usernames,True,False
+MacForums,2016-07-03,2018-10-29,326714,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+MacGeneration,2022-01-29,2022-03-03,101004,Email addresses;Passwords;Usernames,True,False
+Mac-Torrents,2015-10-31,2015-10-31,93992,Email addresses;Passwords;Usernames,True,False
+MadisonSquareGardenSports,2026-06-05,2026-06-24,9796738,Customer service records;Email addresses;Names;Phone numbers;Physical addresses,True,True
+MagicDuel,2023-08-02,2023-08-02,138443,Email addresses;IP addresses;Nicknames;Passwords,True,False
+MajorGeeks,2015-11-15,2016-03-03,269548,Email addresses;IP addresses;Passwords;Usernames,True,False
+MalindoAir,2019-03-01,2023-09-14,4328232,Dates of birth;Email addresses;Genders;Loyalty program details;Names;Nationalities;Passport numbers;Phone numbers;Physical addresses;Salutations,True,True
+MallCZ,2017-07-27,2017-09-04,735405,Email addresses;Names;Passwords;Phone numbers,True,False
+Malwarebytes,2014-11-15,2016-03-09,111623,Dates of birth;Email addresses;IP addresses;Passwords;Usernames;Website activity,True,True
+ManchesterAirportsGroup,2026-08-27,2026-09-02,8849657,Browser user agent details;Email addresses;Geographic locations;IP addresses;Names;Phone numbers;Purchases;Vehicle registration plates,True,False
+MangaTraders,2014-06-09,2014-06-10,855249,Email addresses;Passwords,True,False
+MangaDex,2021-03-22,2021-04-25,2987329,Email addresses;IP addresses;Passwords;Usernames,True,False
+MangaFox,2016-06-01,2018-03-17,1311610,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+Mangatoon,2022-05-13,2022-07-06,23040238,Auth tokens;Avatars;Email addresses;Genders;Names;Passwords;Social media profiles;Usernames,True,False
+Mappery,2018-12-11,2018-12-18,205242,Email addresses;Geographic locations;Passwords;Usernames,True,False
+MarcusMillichap,2026-04-12,2026-05-03,1837078,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses,True,True
+MaReads,2025-06-22,2025-07-15,74453,Dates of birth;Email addresses;Phone numbers;Usernames,True,True
+MarketMoveis,2023-08-30,2024-09-01,28220,Email addresses;Names,True,False
+Mashable,2020-06-01,2020-11-10,1414677,Auth tokens;Email addresses;Genders;Geographic locations;IP addresses;Names;Partial dates of birth;Social media profiles,True,True
+MasterDeeds,2017-03-14,2017-10-18,2257930,Dates of birth;Deceased statuses;Email addresses;Employers;Ethnicities;Genders;Government issued IDs;Home ownership statuses;Job titles;Names;Nationalities;Phone numbers;Physical addresses,True,True
+MastercardPricelessSpecials,2019-08-20,2019-09-01,89388,Email addresses;IP addresses;Names;Partial credit card data;Phone numbers;Salutations,True,True
+Mate1,2016-02-29,2016-04-14,27393015,Astrological signs;Dates of birth;Drinking habits;Drug habits;Education levels;Email addresses;Ethnicities;Fitness levels;Genders;Geographic locations;Income levels;Job titles;Names;Parenting plans;Passwords;Personal descriptions;Physical attributes;Political views;Relationship statuses;Religions;Sexual fetishes;Travel habits;Usernames;Website activity;Work habits,True,True
+Mathway,2020-01-13,2020-06-05,25692862,Device information;Email addresses;Names;Passwords;Social media profiles,True,False
+MC2Data,2024-08-18,2024-12-15,2122280,Email addresses;Names;Passwords,True,False
+MCBans,2016-10-27,2017-07-23,119948,Email addresses;IP addresses;Passwords;Usernames;Website activity,True,False
+McGrawHill,2026-04-10,2026-04-16,13500136,Email addresses;Names;Phone numbers;Physical addresses,True,True
+McKesson,2026-08-21,2026-09-10,6404340,Dates of birth;Email addresses;Employers;Genders;Names;Personal health data;Phone numbers;Physical addresses,True,True
+MDPI,2016-08-30,2018-03-25,845012,Email addresses;Email messages;IP addresses;Names,True,False
+MechoDownload,2013-10-31,2022-08-02,437928,Email addresses;IP addresses;Passwords;Usernames,True,False
+Medela,2026-09-07,2026-09-30,423947,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses;Salutations;Support tickets,True,True
+MediaWorks,2023-03-15,2024-03-22,162710,Dates of birth;Email addresses;Genders;Phone numbers;Physical addresses,True,True
+MeetMindful,2020-01-26,2021-01-31,1422717,Dates of birth;Drinking habits;Drug habits;Email addresses;Genders;Geographic locations;IP addresses;Marital statuses;Names;Passwords;Physical attributes;Religions;Sexual orientations;Smoking habits;Social media profiles;Usernames,True,True
+MemeChat,2022-06-01,2023-10-29,4348570,Email addresses;Usernames,True,False
+MEO,2020-12-24,2023-04-24,8227,Email addresses;Names;Passwords;Phone numbers;Physical addresses;Purchases;Usernames,True,True
+MGM,2019-07-25,2020-02-20,3081321,Dates of birth;Email addresses;Names;Phone numbers;Physical addresses,True,True
+MGM2022Update,2019-07-25,2022-05-29,24842001,Dates of birth;Email addresses;Names;Phone numbers;Physical addresses,True,True
+Miljodata,2025-08-25,2025-09-16,870108,Dates of birth;Email addresses;Genders;Government issued IDs;Names;Phone numbers;Physical addresses,True,True
+MindJolt,2019-03-18,2019-07-13,28364826,Dates of birth;Email addresses;Names,True,True
+MinecraftPocketEditionForum,2015-05-24,2015-06-30,16034,Email addresses;IP addresses;Passwords;Usernames,True,False
+MinecraftWorldMap,2016-01-15,2016-08-29,71081,Email addresses;IP addresses;Passwords;Usernames,True,False
+Minefield,2015-06-28,2016-03-09,188343,Dates of birth;Email addresses;IP addresses;Passwords;Usernames;Website activity,True,True
+Minehut,2019-05-17,2019-09-17,396533,Email addresses;Passwords,True,False
+Minted,2020-05-06,2020-11-03,4418182,Email addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+MMGFusion,2020-12-20,2021-08-07,2660295,Appointments;Dates of birth;Email addresses;Genders;Marital statuses;Names;Passwords;Phone numbers;Physical addresses,True,True
+MobiFriends,2020-01-06,2021-05-23,3512952,Dates of birth;Email addresses;Genders;Passwords;Usernames,True,True
+MoDaCo,2016-01-01,2016-09-20,879703,Email addresses;IP addresses;Passwords;Usernames,True,False
+ModernBusinessSolutions,2016-10-08,2016-10-12,58843488,Dates of birth;Email addresses;Genders;IP addresses;Job titles;Names;Phone numbers;Physical addresses,True,True
+MoneyBookers,2009-01-01,2015-11-30,4483605,Dates of birth;Email addresses;IP addresses;Names;Phone numbers;Physical addresses,True,True
+Moneycontrol,2017-09-07,2021-05-22,762874,Email addresses;Genders;Geographic locations;Passwords;Phone numbers,True,False
+MoodyBibleInstitute,2026-06-15,2026-07-03,2303416,Dates of birth;Email addresses;Genders;Marital statuses;Names;Phone numbers;Physical addresses,True,True
+MoreleNet,2018-10-10,2019-04-20,2467304,Email addresses;Names;Passwords;Phone numbers,True,False
+MortalOnline,2018-06-17,2018-08-31,606637,Email addresses;Names;Passwords;Physical addresses;Usernames,True,True
+MovieForums,2022-11-24,2023-12-08,39914,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+MovieBoxPro,2024-04-15,2024-04-30,6009014,Email addresses;Usernames,True,False
+MPGH,2015-10-22,2015-10-26,3122898,Email addresses;IP addresses;Passwords;Usernames,True,False
+MrGreenGaming,2024-03-01,2024-03-03,27123,Dates of birth;Email addresses;Geographic locations;IP addresses;Usernames,True,True
+MrExcel,2016-12-05,2017-01-22,366140,Dates of birth;Email addresses;IP addresses;Passwords;Social connections;Usernames;Website activity,True,True
+MSI,2024-07-07,2025-01-17,249990,Email addresses;Names;Phone numbers;Physical addresses;Warranty claims,True,True
+mSpy,2015-05-14,2015-05-28,699793,Device usage tracking data,True,False
+mSpy2024,2024-06-09,2024-07-11,2394179,Email addresses;IP addresses;Names;Photos,True,False
+Muah,2024-09-17,2024-10-08,1910261,AI prompts;Email addresses;Sexual fetishes,True,False
+MultiplayerIt,2018-09-01,2024-08-01,503957,Email addresses;Passwords,True,False
+MuslimDirectory,2014-02-17,2014-02-23,37784,Age groups;Email addresses;Employers;Names;Passwords;Phone numbers;Physical addresses;Website activity,True,True
+MuslimMatch,2016-06-24,2016-06-29,149830,Chat logs;Email addresses;Geographic locations;IP addresses;Passwords;Private messages;User statuses;Usernames,True,False
+MyLovelyAI,2026-04-07,2026-04-08,106271,Email addresses;Social media profiles,True,False
+MyFHA,2015-02-18,2018-08-09,972629,Credit status information;Email addresses;Income levels;IP addresses;Loan information;Names;Passwords;Personal descriptions;Physical addresses,True,True
+MyFitnessPal,2018-02-01,2019-02-21,143606147,Email addresses;IP addresses;Passwords;Usernames,True,False
+MyHeritage,2017-10-26,2019-02-20,91991358,Email addresses;Passwords,True,False
+MyPertamina,2022-11-01,2024-01-27,5970416,Dates of birth;Email addresses;Genders;Names;Phone numbers;Physical addresses;Purchases,True,True
+myRepoSpace,2015-07-06,2015-07-08,252751,Email addresses;IP addresses;Passwords;Usernames,True,False
+MySpace,2008-07-01,2016-05-31,359420698,Email addresses;Passwords;Usernames,True,False
+Mytheresa,2026-04-12,2026-05-27,84108,Email addresses;Names;Partial credit card data;Phone numbers;Physical addresses;Purchases;Salutations,True,True
+MyVidster,2015-08-15,2015-10-10,19863,Email addresses;Passwords;Usernames,True,False
+MyVidster2025,2025-10-24,2025-10-27,3864364,Email addresses;Profile photos;Usernames,True,False
+NamelessMalware,2020-01-01,2021-06-09,1121484,Email addresses,True,False
+NapsGear,2015-10-21,2018-09-10,287071,Dates of birth;Email addresses;Genders;Names;Passwords;Phone numbers;Physical addresses;Purchases,True,True
+NaughtyAmerica,2016-03-14,2016-04-24,1398630,Dates of birth;Email addresses;IP addresses;Passwords;Usernames;Website activity,True,True
+NazApi,2023-09-20,2024-01-17,70840771,Email addresses;Passwords,True,False
+NeimanMarcus,2024-04-14,2024-07-09,31152842,Dates of birth;Email addresses;IP addresses;Names;Partial credit card data;Phone numbers;Physical addresses;Purchases,True,True
+Neogen,2026-08-29,2026-10-09,435963,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses;Salutations,True,True
+Neopets,2013-05-05,2016-07-07,26892897,Dates of birth;Email addresses;Genders;Geographic locations;IP addresses;Names;Passwords;Usernames,True,True
+Neteller,2010-05-17,2015-11-30,3619948,Account balances;Dates of birth;Email addresses;Genders;IP addresses;Names;Phone numbers;Physical addresses;Security questions and answers;Website activity,True,True
+NetGalley,2020-12-21,2021-02-23,1436435,Dates of birth;Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+Netlog,2012-11-01,2019-07-15,49038354,Email addresses;Passwords,True,False
+Netshoes,2017-12-07,2017-12-10,499836,Dates of birth;Email addresses;Names;Purchases,True,True
+NextGenUpdate,2014-04-22,2015-06-05,1194597,Email addresses;IP addresses;Passwords;Usernames,True,False
+NexusMods,2013-07-22,2016-01-17,5915013,Email addresses;Passwords;Usernames,True,False
+Nihonomaru,2015-12-01,2016-08-30,1697282,Email addresses;IP addresses;Passwords;Usernames,True,False
+Nitro,2020-09-28,2021-01-19,77159696,Email addresses;Names;Passwords,True,False
+NIUS,2025-07-13,2026-08-23,6090,Bank account numbers;Email addresses;Names;Partial credit card data;Physical addresses;Purchases,True,True
+Nival,2016-02-29,2016-03-03,1535473,Avatars;Dates of birth;Email addresses;Genders;Names;Spoken languages;Usernames;Website activity,True,True
+NonNudeGirls,2013-05-21,2017-01-25,75383,Email addresses;IP addresses;Names;Passwords;Usernames;Website activity,True,False
+NotSOCRadar,2024-08-03,2024-08-09,282478425,Email addresses,True,False
+NulledCH,2020-05-20,2020-05-24,43491,Email addresses;IP addresses;Passwords;Private messages;Usernames,True,False
+Nulled,2016-05-06,2016-05-09,599080,Dates of birth;Email addresses;IP addresses;Passwords;Private messages;Usernames;Website activity,True,True
+NurseryCam,2021-02-12,2021-02-23,10585,Email addresses,True,False
+NVIDIA,2022-02-23,2022-03-02,71335,Email addresses;Passwords,True,False
+Odido,2026-02-12,2026-02-26,6077025,Bank account numbers;Customer service records;Dates of birth;Driver's licenses;Email addresses;Genders;Government issued IDs;Names;Passport numbers;Phone numbers;Physical addresses,True,True
+OGUsers,2018-12-26,2019-05-19,161143,Email addresses;IP addresses;Passwords;Private messages;Usernames,True,False
+OGUsers2020,2020-04-02,2020-04-04,263189,Email addresses;IP addresses;Passwords;Private messages;Usernames,True,False
+OGUsers2021,2021-04-11,2022-05-16,348302,Email addresses;IP addresses;Passwords;Usernames,True,False
+OGUsers2022,2022-07-13,2023-04-14,529020,Email addresses;IP addresses;Passwords;Usernames,True,False
+OMGPOP,2013-01-01,2023-11-20,7071293,Email addresses;Passwords,True,False
+Omnicuris,2025-06-08,2025-07-13,215298,Email addresses;Geographic locations;Names;Phone numbers,True,False
+OnlineTrade,2022-09-19,2024-03-07,3805265,Dates of birth;Email addresses;IP addresses;Names;Passwords;Phone numbers,True,True
+OnRPG,2016-07-01,2025-05-08,1047640,Email addresses;IP addresses;Passwords;Usernames,True,False
+Onverse,2016-01-01,2016-09-06,800157,Email addresses;IP addresses;Passwords;Usernames,True,False
+OpenCSGO,2017-11-28,2018-01-15,512311,Avatars;Email addresses;IP addresses;Phone numbers;Physical addresses;Purchases;Social media profiles;Usernames,True,True
+OpenSubtitles,2021-08-01,2022-01-19,6783158,Email addresses;Geographic locations;IP addresses;Passwords;Usernames,True,False
+OperationEndgame,2024-05-30,2024-05-30,16466858,Email addresses;Passwords,True,False
+OperationEndgame2,2025-05-23,2025-05-23,15436844,Email addresses;Passwords,True,False
+OperationEndgame3,2025-11-13,2025-11-13,2046030,Email addresses;Passwords,True,False
+OperationEndgame4,2026-06-18,2026-06-18,4348526,Email addresses;Passwords,True,False
+OrangeRomania,2025-02-24,2025-02-27,556557,Email addresses;Partial credit card data;Phone numbers,True,True
+OrderSnapp,2020-06-29,2021-08-08,1304447,Dates of birth;Email addresses;Names;Passwords;Phone numbers,True,True
+OrdineAvvocatiDiRoma,2019-05-07,2019-05-26,41960,Email addresses;Email messages;Geographic locations;Passwords;Phone numbers,True,False
+Otelier,2024-07-01,2025-01-18,436855,Email addresses;Names;Partial credit card data;Phone numbers;Physical addresses;Purchases;Travel plans,True,True
+OVH,2015-05-01,2016-12-27,452899,Email addresses;IP addresses;Passwords;Usernames,True,False
+OwnedCore,2013-08-01,2016-02-06,880331,Email addresses;IP addresses;Passwords;Usernames,True,False
+Oxfam,2021-01-20,2021-03-02,1834006,Bank account numbers;Dates of birth;Email addresses;Genders;Names;Partial credit card data;Payment histories;Phone numbers;Physical addresses,True,True
+OzHairAndBeauty,2026-08-15,2026-08-19,1988331,Email addresses;Geographic locations;Names;Phone numbers;Purchases,True,False
+PaddyPower,2010-10-25,2015-10-11,590954,Account balances;Dates of birth;Email addresses;IP addresses;Names;Phone numbers;Physical addresses;Security questions and answers;Usernames;Website activity,True,True
+Paidwork,2026-03-29,2026-07-19,23272765,Bank account numbers;Dates of birth;Device information;Education levels;Email addresses;Financial transactions;Genders;IP addresses;Names;Passwords;Personal interests;Phone numbers;Physical addresses;Profile photos,True,True
+Pampling,2020-01-04,2023-08-31,383468,Email addresses;Names;Passwords;Usernames,True,False
+Pandabuy,2024-03-31,2024-04-01,1348407,Email addresses;IP addresses;Names;Phone numbers;Physical addresses,True,True
+PaneraBread,2026-01-07,2026-01-31,5112502,Email addresses;Names;Phone numbers;Physical addresses,True,True
+ParagonCheats,2021-05-22,2022-05-14,188089,Browser user agent details;Email addresses;IP addresses;Usernames,True,False
+ParkMobile,2021-03-21,2021-04-30,20949825,Email addresses;Licence plates;Names;Passwords;Phone numbers,True,False
+PassSport,2025-12-17,2026-01-18,6366133,Email addresses;Genders;Names;Phone numbers;Physical addresses,True,True
+Patreon,2015-10-01,2015-10-02,2330382,Email addresses;Passwords;Payment histories;Physical addresses;Private messages;Website activity,True,True
+PayAsUGym,2016-12-15,2016-12-17,400260,Browser user agent details;Email addresses;IP addresses;Names;Partial credit card data;Passwords;Phone numbers;Website activity,True,True
+PayHere,2022-03-27,2022-05-02,1580249,Email addresses;IP addresses;Names;Partial credit card data;Phone numbers;Physical addresses;Purchases,True,True
+pcTattletale,2024-05-25,2024-05-25,138751,Device information;Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses;SMS messages;Usernames,True,True
+Peatix,2019-01-20,2020-12-06,4227907,Email addresses;Names;Passwords,True,False
+PeoplesEnergy,2020-12-16,2021-02-23,358822,Dates of birth;Email addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+PetFlow,2017-12-09,2020-05-26,990919,Email addresses;Passwords,True,False
+CERTPolandPhish,2023-02-25,2023-08-31,67943,Email addresses;Passwords,True,False
+Phoenix,2021-06-05,2023-10-17,74776,Email addresses;IP addresses;Passwords;Usernames,True,False
+PhoneHouse,2021-04-08,2021-04-22,5223350,Dates of birth;Email addresses;Genders;Names;Nationalities;Phone numbers;Physical addresses,True,True
+PHPFreaks,2015-10-27,2015-10-30,173891,Dates of birth;Email addresses;IP addresses;Passwords;Usernames;Website activity,True,True
+ThePi-Hole,2025-07-30,2025-07-31,29926,Email addresses;Names,True,False
+PipingRock,2024-04-24,2024-04-26,2103100,Email addresses;Names;Phone numbers;Physical addresses,True,True
+PitneyBowes,2026-04-20,2026-04-27,8243989,Email addresses;Job titles;Names;Phone numbers;Physical addresses,True,True
+PixelFederation,2013-12-04,2013-12-06,38108,Email addresses;Passwords,True,False
+Pixlr,2020-10-07,2021-02-01,1906808,Email addresses;Geographic locations;Names;Passwords;Social media profiles,True,False
+piZap,2017-12-07,2019-07-16,41817893,Email addresses;Genders;Geographic locations;Names;Passwords;Social media profiles;Usernames;Website activity,True,False
+PlanetCalypso,2019-07-01,2020-01-12,62261,Email addresses;IP addresses;Passwords;Usernames,True,False
+PlanetIce,2023-01-14,2023-01-31,240488,Dates of birth;Email addresses;Genders;IP addresses;Names;Passwords;Phone numbers;Physical addresses;Purchases,True,True
+Playbook,2020-10-19,2021-10-11,50538,Email addresses;Job titles;Names;Passwords;Phone numbers;Social media profiles,True,False
+PlayCyberGames,2023-08-09,2023-08-31,3681753,Email addresses;Passwords;Usernames,True,False
+Plex,2015-07-02,2016-02-08,327314,Email addresses;IP addresses;Passwords;Usernames,True,False
+PlutoTV,2018-10-12,2020-12-05,3225080,Dates of birth;Device information;Email addresses;Genders;IP addresses;Names;Passwords;Social media profiles;Usernames,True,True
+PoinCampus,2024-11-14,2025-02-04,89116,Dates of birth;Email addresses;Names;Phone numbers,True,True
+Pokebip,2015-07-28,2016-09-09,657001,Email addresses;IP addresses;Passwords;Time zones;Usernames;Website activity,True,False
+PokemonCreed,2014-08-08,2014-08-10,116465,Email addresses;Genders;IP addresses;Passwords;Usernames;Website activity,True,False
+PokemonNegro,2016-10-01,2017-01-03,830155,Email addresses;IP addresses;Passwords,True,False
+PoliceOne,2014-07-01,2017-11-15,709926,Email addresses;IP addresses;Passwords;Usernames,True,False
+PolishCredentials,2023-05-29,2023-05-30,1204870,Email addresses;Passwords,True,False
+Poshmark,2018-05-16,2019-09-02,36395491,Email addresses;Genders;Geographic locations;Names;Passwords;Usernames,True,False
+Powerbot,2014-09-01,2017-07-01,503501,Email addresses;IP addresses;Passwords;Usernames,True,False
+PPCGeeks,2016-08-19,2022-07-18,492518,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+PreenMe,2020-05-25,2022-05-26,236105,Email addresses;Names;Social media profiles;Usernames,True,False
+ProctorU,2020-06-26,2020-08-06,444453,Email addresses;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+ProgrammingForums,2015-12-01,2017-07-01,707432,Email addresses;IP addresses;Passwords;Usernames,True,False
+Promo,2020-06-22,2020-07-26,14610585,Email addresses;Genders;IP addresses;Names;Passwords,True,False
+Promofarma,2019-08-03,2020-11-01,1277761,Email addresses;Names,True,False
+PropTiger,2018-01-30,2020-03-24,2156921,Dates of birth;Device information;Email addresses;Genders;IP addresses;Names;Passwords,True,True
+Prosper,2025-09-01,2025-10-16,17605276,Browser user agent details;Credit status information;Dates of birth;Email addresses;Employment statuses;Government issued IDs;Income levels;IP addresses;Names;Physical addresses,True,True
+Protemps,2021-10-04,2021-12-20,49591,Email addresses;Genders;Job applications;Marital statuses;Names;Nationalities;Passport numbers;Passwords;Phone numbers;Physical addresses;Religions;Salutations,True,True
+Provecho,2026-01-30,2026-03-03,712904,Email addresses;Usernames,True,False
+PS3Hax,2015-07-01,2016-02-07,447410,Email addresses;IP addresses;Passwords;Usernames,True,False
+PSPISO,2015-09-25,2017-01-29,1274070,Email addresses;IP addresses;Passwords;Usernames,True,False
+PSX-Scene,2015-02-01,2016-02-07,341118,Email addresses;IP addresses;Passwords;Usernames,True,False
+BVD,2021-08-19,2023-10-09,27917714,Dates of birth;Email addresses;Job titles;Names;Phone numbers;Physical addresses,True,True
+Qakbot,2023-08-29,2023-08-29,6431319,Email addresses;Passwords,True,False
+QatarNationalBank,2015-07-01,2016-05-01,88678,Bank account numbers;Customer feedback;Dates of birth;Financial transactions;Genders;Geographic locations;Government issued IDs;IP addresses;Marital statuses;Names;Passwords;Phone numbers;Physical addresses;PINs;Security questions and answers;Spoken languages,True,True
+QIP,2011-06-01,2017-01-08,26183992,Email addresses;Passwords;Usernames;Website activity,True,False
+Qraved,2021-07-09,2025-04-09,984519,Dates of birth;Email addresses;Names;Passwords;Phone numbers,True,True
+QuantumBooter,2014-03-18,2015-04-04,48592,Email addresses;IP addresses;Passwords;Private messages;Usernames;Website activity,True,False
+Questel,2026-08-01,2026-09-01,1226209,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses;Support tickets,True,True
+QuestionPro,2022-05-21,2022-08-05,22229637,Browser user agent details;Email addresses;IP addresses;Survey results,True,False
+Quidd,2019-07-01,2020-06-24,3805863,Email addresses;Passwords;Usernames,True,False
+QuinStreet,2015-12-14,2016-12-17,4907802,Dates of birth;Email addresses;IP addresses;Passwords;Usernames;Website activity,True,True
+Quitbro,2026-02-17,2026-03-02,22874,Email addresses;Partial dates of birth;Usernames,True,True
+R2-2017,2017-01-01,2017-04-25,1023466,Email addresses;Passwords;Usernames;Website activity,True,False
+R2Games,2015-11-01,2016-02-09,22281337,Email addresses;IP addresses;Passwords;Usernames,True,False
+Raaga,2025-12-15,2026-01-19,10225145,Ages;Dates of birth;Email addresses;Genders;Geographic locations;Names;Passwords,True,True
+RaidForums,2020-09-24,2023-05-31,478604,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+RailYatri,2022-12-26,2023-12-05,23209732,Email addresses;Genders;Names;Phone numbers;Purchases,True,False
+RalphLauren,2026-06-11,2026-06-18,139903,Age groups;Email addresses;Genders;Names;Phone numbers,True,False
+Rambler,2014-03-01,2016-11-01,91436280,Email addresses;Passwords;Usernames,True,False
+Raychat,2021-01-31,2021-07-04,938981,Browser user agent details;Email addresses;IP addresses;Names;Passwords,True,False
+RbxRocks,2018-08-06,2018-11-07,149958,Email addresses;Names;Passwords,True,False
+RealEstateMogul,2016-09-06,2018-09-24,307768,Email addresses;Names;Phone numbers;Physical addresses,True,True
+RealDudesInc,2022-10-22,2023-02-19,101543,Email addresses;Passwords;Usernames,True,False
+RebornGaming,2026-04-30,2026-05-04,126,Email addresses;IP addresses,True,False
+RedDoorz,2020-09-04,2022-01-28,5890277,Dates of birth;Email addresses;Genders;Names;Occupations;Passwords;Phone numbers,True,True
+RedLineStealer,2021-12-05,2021-12-30,441657,Email addresses;Passwords;Usernames,True,False
+BlueSnapRegpack,2016-05-20,2016-09-13,104977,Browser user agent details;Credit card CVV;Email addresses;IP addresses;Names;Partial credit card data;Phone numbers;Physical addresses;Purchases,True,True
+Reincubate,2017-05-11,2020-10-29,616146,Email addresses;Names;Passwords,True,False
+RentoMojo,2023-04-15,2023-05-10,2185697,Dates of birth;Email addresses;Genders;Government issued IDs;Names;Passport numbers;Passwords;Phone numbers;Purchases;Social media profiles,True,True
+RepublicanPartyOfTexas,2021-09-11,2021-10-06,72596,Browser user agent details;Email addresses;Geographic locations;IP addresses;Names,True,False
+RetinaX,2017-02-23,2017-04-30,71153,Email addresses;Passwords,True,False
+Reverb-Nation,2014-01-01,2017-10-05,7040725,Email addresses;Passwords,True,False
+Rightbiz,2023-07-09,2023-08-10,65376,Email addresses;Names;Phone numbers;Physical addresses,True,True
+RingCentral,2026-07-27,2026-08-13,1596490,Email addresses;Names;Phone numbers;Physical addresses,True,True
+Robinhood,2021-11-03,2022-03-03,5003937,Email addresses,True,False
+RobinsonsMalls,2024-06-01,2025-06-25,195597,Dates of birth;Email addresses;Genders;Geographic locations;Names;Phone numbers,True,True
+Roblox,2016-07-31,2023-07-23,52458,Account balances;Email addresses;IP addresses;Purchases;Usernames,True,False
+RobloxDeveloperConference,2020-12-18,2023-07-18,3943,Clothing sizes;Dates of birth;Email addresses;IP addresses;Names;Phone numbers;Physical addresses;Usernames,True,True
+Roll20,2018-12-26,2019-07-19,3994436,Email addresses;IP addresses;Names;Partial credit card data;Passwords,True,True
+Romwe,2018-06-01,2021-01-18,19531820,Geographic locations;IP addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+RosebuttBoard,2016-05-09,2016-05-10,107303,Email addresses;IP addresses;Passwords;Usernames,True,False
+RoyalEnfield,2019-01-01,2022-03-31,420873,Dates of birth;Email addresses;Genders;Names;Passwords;Phone numbers;Physical addresses;Social media profiles;Vehicle details,True,True
+RSBoards,2011-12-26,2026-03-23,222762,Email addresses;IP addresses;Passwords;Usernames,True,False
+RussianAmerica,2017-01-01,2018-09-13,182717,Email addresses;Names;Passwords;Phone numbers,True,False
+SalvadoranCitizens,2024-04-02,2024-04-10,946989,Dates of birth;Email addresses;Government issued IDs;Names;Phone numbers;Physical addresses;Profile photos,True,True
+SamsungGermany,2025-03-30,2025-04-13,216333,Email addresses;Names;Physical addresses;Purchases;Salutations;Shipment tracking numbers;Support tickets,True,True
+Scentbird,2020-06-22,2020-07-30,5814988,Dates of birth;Email addresses;Genders;Names;Password strengths;Passwords,True,True
+schenkYOU,2024-08-15,2024-12-19,237349,Dates of birth;Email addresses;Names;Passwords,True,True
+Scholastic,2025-01-08,2025-01-13,4247768,Email addresses;Names;Phone numbers;Physical addresses,True,True
+SchoolDistrict42,2023-01-15,2023-02-02,18850,Email addresses;Names,True,False
+ScufGaming,2015-06-05,2026-03-26,128683,Display names;Email addresses;IP addresses;Passwords;Usernames,True,False
+Seedpeer,2015-07-12,2016-03-09,281924,Email addresses;Passwords;Usernames,True,False
+SeniorDating,2024-11-23,2024-12-09,765517,Bios;Dates of birth;Drinking habits;Education levels;Email addresses;Genders;Geographic locations;Latitude and longitude pairs;Occupations;Profile photos;Relationship statuses;Smoking habits;Social media profiles,True,True
+Sephora,2017-01-09,2019-10-06,780073,Dates of birth;Email addresses;Ethnicities;Genders;Names;Physical attributes,True,True
+ServerPact,2016-01-01,2016-09-06,73587,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+SevenRooms,2022-12-11,2023-08-24,1205385,Email addresses;Names;Purchases,True,False
+Shadi,2016-07-09,2022-07-20,2021984,Email addresses;Passwords,True,False
+Shadow,2023-09-28,2024-08-11,543295,Dates of birth;Email addresses;Names;Physical addresses,True,True
+Sharecare,2026-08-12,2026-10-12,318185,Dates of birth;Email addresses;Employers;Genders;Government issued IDs;Job titles;Marital statuses;Names;Phone numbers;Physical addresses,True,True
+ShareThis,2018-07-09,2019-03-03,40960499,Dates of birth;Email addresses;Names;Passwords,True,True
+SHEIN,2018-06-01,2019-07-17,39086762,Email addresses;Passwords,True,False
+Shitexpress,2022-08-08,2022-08-16,23817,Email addresses;IP addresses;Names;Physical addresses;Private messages;Purchases,True,True
+ShockGore,2020-08-11,2022-01-20,73944,Email addresses;Genders;IP addresses;Passwords;Private messages;Usernames,True,False
+ShoeZone,2024-06-28,2024-08-05,46140,Email addresses;Names;Partial credit card data;Physical addresses;Purchases,True,True
+ShopBack,2020-09-17,2021-04-25,20529819,Email addresses;Geographic locations;Names;Passwords;Phone numbers,True,False
+ShopperPlus,2020-09-14,2023-03-11,878290,Dates of birth;Email addresses;Genders;Names;Phone numbers;Physical addresses;Spoken languages,True,True
+ShortEdition,2021-06-26,2021-07-19,505466,Dates of birth;Email addresses;Genders;Names;Passwords;Phone numbers;Physical addresses;Social media profiles;Usernames,True,True
+Shotbow,2016-05-09,2017-10-29,1052753,Email addresses;Passwords;Usernames,True,False
+SirHurt,2021-04-23,2022-05-24,90655,Email addresses;IP addresses;Passwords;Usernames,True,False
+SitePoint,2020-06-20,2022-08-17,1021790,Bios;Email addresses;IP addresses;Names;Passwords;Usernames,True,False
+SkTorrent,2016-02-19,2016-02-23,117070,Email addresses;Passwords;Usernames,True,False
+Slickwraps,2020-02-16,2020-02-22,857611,Email addresses;Names;Phone numbers;Physical addresses;Purchases,True,True
+SlideTeam,2021-04-06,2023-01-07,1464271,Email addresses;Names;Passwords,True,False
+Smogon,2017-09-10,2018-04-11,386489,Email addresses;Genders;Geographic locations;Passwords;Usernames;Website activity,True,False
+Snail,2015-03-14,2019-07-27,1410899,Email addresses;IP addresses;Passwords;Usernames,True,False
+Snapchat,2014-01-01,2014-01-02,4609615,Geographic locations;Phone numbers;Usernames,True,False
+SoarGames,2019-12-16,2023-12-03,4774445,Email addresses;IP addresses;Passwords;Usernames,True,False
+SocialEngineered,2019-06-13,2019-06-23,89392,Email addresses;IP addresses;Passwords;Private messages;Usernames,True,False
+SIAE,2018-11-03,2018-11-07,14609,Email addresses;IP addresses;Names;Passwords;Phone numbers,True,False
+SongTrivia2,2026-04-02,2026-04-04,291739,Auth tokens;Avatars;Email addresses;Names;Passwords;Usernames,True,False
+Sonicbids,2019-12-30,2020-08-18,751700,Email addresses;Names;Passwords;Usernames,True,False
+Sony,2011-06-02,2013-12-04,37103,Dates of birth;Email addresses;Genders;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+SoundRadix,2026-03-25,2026-03-26,292993,Email addresses;Names;Passwords,True,False
+SoundCloud,2025-12-15,2026-01-27,29815722,Avatars;Email addresses;Geographic locations;Names;Profile statistics;Usernames,True,False
+Soundwave,2015-07-16,2017-03-17,130705,Dates of birth;Email addresses;Genders;Geographic locations;Names;Passwords;Social connections,True,True
+Sphero,2023-09-09,2023-10-20,832255,Dates of birth;Email addresses;Geographic locations;Names;Usernames,True,True
+Spirol,2014-02-22,2014-02-22,55622,Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses,True,True
+SplitVPN,2026-07-21,2026-08-01,865336,Device information;Email addresses;Geographic locations;IP addresses;Partial credit card data,True,True
+Sport2000,2024-04-18,2024-08-28,3189643,Dates of birth;Email addresses;Names;Phone numbers;Physical addresses;Purchases;Salutations,True,True
+Spoutible,2024-01-31,2024-02-05,207114,Email addresses;Genders;IP addresses;Names;Passwords;Phone numbers;Usernames,True,False
+SpyFone,2018-08-16,2018-08-24,44109,Audio recordings;Browsing histories;Device information;Email addresses;Geographic locations;IMEI numbers;IP addresses;Names;Passwords;Photos;SMS messages,True,False
+Spyic,2025-02-14,2025-02-20,875999,Email addresses,True,False
+Spytech,2024-06-04,2024-07-30,5645,Browsing histories;Device information;Email addresses;Names;Passwords;Purchases;Usernames,True,False
+SpyX,2024-06-24,2025-03-19,1977011,Device information;Email addresses;Geographic locations;IP addresses;Passwords,True,False
+Spyzie,2024-02-22,2025-02-27,518643,Email addresses,True,False
+StalkerOnline,2020-05-05,2024-10-31,1385472,Email addresses;IP addresses;Passwords;Usernames,True,False
+Staminus,2016-03-11,2017-10-05,26815,Credit cards;Email addresses;IP addresses;Passwords;Support tickets;Usernames,True,True
+StarNet,2015-02-26,2015-04-11,139395,Customer interactions;Dates of birth;Email addresses;Genders;IP addresses;MAC addresses;Names;Passport numbers;Passwords;Phone numbers,True,True
+Start,2021-06-01,2022-08-30,7455386,Email addresses;Geographic locations;Names;Passwords,True,False
+StarTribune,2019-10-10,2020-10-30,2192857,Dates of birth;Email addresses;Genders;Names;Passwords;Physical addresses;Usernames,True,True
+TelegramStealerLogs,2024-07-18,2024-08-01,26105473,Email addresses;Passwords,True,False
+StealerLogsJan2025,2025-01-13,2025-01-13,71039833,Email addresses;Passwords,True,False
+SterKinekor,2017-03-09,2017-03-13,1619544,Dates of birth;Email addresses;Genders;Names;Passwords;Phone numbers;Physical addresses;Spoken languages,True,True
+StockX,2019-07-26,2019-08-10,6840339,Email addresses;Names;Passwords;Physical addresses;Purchases;Usernames,True,True
+Storenvy,2019-04-04,2025-02-16,11052071,Dates of birth;Email addresses;Genders;Geographic locations;IP addresses;Passwords;Usernames,True,True
+StoryBird,2015-08-07,2021-02-02,1047200,Email addresses;Names;Passwords;Usernames,True,False
+Straffic,2020-02-14,2020-02-27,48580249,Email addresses;Genders;Names;Phone numbers;Physical addresses,True,True
+Stratfor,2011-12-24,2013-12-04,859777,Credit cards;Email addresses;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+StreamCraft,2020-07-06,2024-10-27,1772620,Email addresses;IP addresses;Passwords;Usernames,True,False
+StreetEasy,2016-06-28,2019-10-06,988230,Email addresses;Names;Passwords;Usernames,True,False
+Stripchat,2021-11-05,2022-08-31,10001355,Email addresses;IP addresses;Usernames,True,False
+StrongholdKingdoms,2018-07-04,2019-07-21,5187305,Email addresses;Passwords;Usernames,True,False
+SubaGames,2016-11-01,2021-08-25,6137666,Email addresses;Passwords;Usernames,True,False
+Substack,2025-10-23,2026-02-06,663121,Email addresses;Phone numbers,True,False
+SUCCESS,2026-03-04,2026-04-01,253510,Device information;Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses;Purchases,True,True
+SumoTorrent,2014-06-21,2016-03-09,285191,Email addresses;IP addresses;Passwords;Usernames;Website activity,True,False
+SundryFiles,2022-01-21,2023-03-31,274461,Email addresses;IP addresses;Passwords;Usernames,True,False
+Suno,2025-11-25,2026-07-20,55282226,Email addresses;Names;Partial credit card data;Phone numbers;Physical addresses;Purchases,True,True
+SuperDraft,2024-10-27,2025-01-12,300187,Dates of birth;Email addresses;Geographic locations;Latitude and longitude pairs;Passwords;Purchases;Usernames,True,True
+SuperVPNGeckoVPN,2021-02-25,2021-02-28,20339937,Device information;Device serial numbers;Email addresses;Geographic locations;IMSI numbers;Login histories,True,False
+SurveyLama,2024-02-01,2024-04-02,4426879,Dates of birth;Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+SvenskaMagic,2015-07-01,2018-08-30,30327,Email addresses;Passwords;Usernames,True,False
+SweClockers,2015-04-01,2017-03-22,254867,Email addresses;Passwords;Usernames,True,False
+Switch,2024-10-01,2024-10-05,5397,Email addresses;Job applications;Names;Social media profiles,True,False
+SwordFantasy,2017-01-20,2024-03-26,2690657,Email addresses;IP addresses;Passwords;Usernames,True,False
+Swvl,2020-06-23,2020-07-31,4195918,Email addresses;Names;Partial credit card data;Passwords;Phone numbers;Profile photos,True,True
+SynthientCredentialStuffingThreatData,2025-04-11,2025-11-06,1957476021,Email addresses;Passwords,True,False
+SynthientStealerLogThreatData,2025-04-11,2025-10-21,182962095,Email addresses;Passwords,True,False
+Sysco,2026-06-15,2026-06-28,2691852,Customer feedback;Email addresses;Employers;Job titles;Names;Phone numbers;Physical addresses;Usernames,True,True
+T2,2024-04-17,2024-04-22,94584,Dates of birth;Email addresses;Names;Passwords;Phone numbers;Physical addresses;Purchases;Salutations,True,True
+TaiLieu,2019-11-24,2020-05-03,7327477,Dates of birth;Email addresses;Genders;Geographic locations;Names;Passwords;Phone numbers;Usernames,True,True
+Tamodo,2020-02-28,2020-03-24,494945,Dates of birth;Email addresses;Genders;Geographic locations;IP addresses;Names;Passwords,True,True
+Tangerine,2024-02-18,2024-02-28,243462,Dates of birth;Email addresses;Names;Passwords;Phone numbers;Physical addresses;Salutations,True,True
+TAPAirPortugal,2022-08-25,2022-09-23,6083479,Dates of birth;Email addresses;Genders;Names;Nationalities;Phone numbers;Physical addresses;Salutations;Spoken languages,True,True
+Tappware,2024-04-23,2024-05-09,94734,Dates of birth;Email addresses;Genders;Government issued IDs;Job titles;Names;Phone numbers;Physical addresses;Religions,True,True
+Taringa,2017-08-01,2018-04-19,27971100,Email addresses;Passwords;Usernames,True,False
+Solomid,2014-12-22,2016-03-09,442166,Email addresses;IP addresses;Passwords;Usernames,True,False
+Technic,2018-11-30,2018-12-04,265410,Chat logs;Email addresses;IP addresses;Passwords;Private messages;Time zones,True,False
+Teespring,2020-04-01,2021-06-25,8234193,Email addresses;Geographic locations;Names;Social media profiles,True,False
+TehetsegKapu,2025-03-26,2025-05-01,54357,Email addresses;Names;Usernames,True,False
+TRAI,2015-04-27,2015-04-27,107776,Email addresses;Email messages,True,False
+Teracod,2016-05-28,2016-08-22,97151,Avatars;Email addresses;IP addresses;Passwords;Payment histories;Private messages;Usernames;Website activity,True,False
+Terravision,2023-02-01,2023-04-23,2075625,Dates of birth;Email addresses;Geographic locations;Names;Passwords;Phone numbers,True,True
+Tesco,2014-02-12,2014-02-13,2239,Email addresses;Passwords;Reward program balances,True,False
+TheBottingNetwork,2012-08-12,2025-12-18,96320,Dates of birth;Email addresses;Passwords;Usernames,True,True
+TheCandidBoard,2015-09-03,2017-01-22,178201,Dates of birth;Email addresses;Geographic locations;IP addresses;Passwords;Usernames;Website activity,True,True
+TheClubPenguinExperience,2024-10-14,2024-10-26,6342,Age groups;Email addresses;Password hints;Passwords;Usernames,True,False
+TheFappening,2015-12-01,2016-04-13,179030,Email addresses;Passwords;Usernames,True,False
+TheFlyOnTheWall,2017-12-31,2018-01-15,84011,Age groups;Credit cards;Email addresses;Genders;Names;Passwords;Phone numbers;Physical addresses;Purchases;Usernames,True,True
+HalloweenSpot,2019-09-27,2020-03-16,10653,Email addresses;IP addresses;Names;Phone numbers;Physical addresses;Purchases,True,True
+TheHeritageFoundation,2024-07-09,2024-07-10,72004,Email addresses;IP addresses;Names;Passwords;Usernames,True,False
+KodiFoundation,2023-02-16,2023-04-13,400635,Browser user agent details;Dates of birth;Email addresses;IP addresses;Passwords;Private messages;Usernames,True,True
+ThePostMillennial,2024-05-02,2024-05-10,56973345,Email addresses;Genders;IP addresses;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+TheRealWorld,2024-11-15,2024-11-22,324382,Chat logs;Email addresses;Usernames,True,False
+TheGradCafe,2023-02-26,2023-03-24,310975,Email addresses;Genders;Geographic locations;IP addresses;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+Thermomix,2025-01-30,2025-02-06,3123439,Bios;Dates of birth;Email addresses;Names;Phone numbers;Physical addresses;Usernames,True,True
+TheSquare,2025-06-27,2025-08-27,107041,Email addresses;Geographic locations;Names;Phone numbers,True,False
+TheTVDB,2017-11-21,2018-01-29,181871,Email addresses;Passwords;Usernames,True,False
+Thingiverse,2020-10-13,2021-10-14,228102,Dates of birth;Email addresses;IP addresses;Names;Passwords;Physical addresses;Usernames,True,True
+ThisHabboForum,2014-01-01,2015-03-28,612414,Email addresses;IP addresses;Passwords;Usernames,True,False
+Tianya,2011-12-26,2016-06-30,29020808,Email addresses;Names;Usernames,True,False
+Tibber,2024-11-10,2024-12-14,50002,Email addresses;Geographic locations;Names;Purchases,True,False
+Ticketcounter,2021-02-22,2021-03-01,1921722,Bank account numbers;Dates of birth;Email addresses;Genders;IP addresses;Names;Payment histories;Phone numbers;Physical addresses,True,True
+Ticketek,2024-05-31,2024-06-28,17643173,Dates of birth;Email addresses;Genders;Names;Passwords;Salutations,True,True
+Ticketfly,2018-05-31,2018-06-03,26151608,Email addresses;Names;Phone numbers;Physical addresses,True,True
+Tigo,2023-03-31,2023-07-24,700394,Device information;Email addresses;Genders;Geographic locations;IP addresses;Names;Private messages;Profile photos;Usernames,True,False
+Tisza,2025-10-06,2025-11-08,198520,Email addresses;Names;Phone numbers;Physical addresses;Usernames,True,True
+TNAFlix,2022-06-01,2024-10-30,1374344,Email addresses;IP addresses;Passwords;Usernames,True,False
+Tokopedia,2020-04-17,2020-05-02,71443698,Dates of birth;Email addresses;Genders;Names;Passwords,True,True
+TooLost,2026-11-02,2026-11-20,724323,Dates of birth;Driver's licenses;Email addresses;Government issued IDs;IP addresses;Names;Partial credit card data;Passport numbers;Passwords;Payment histories;Physical addresses;Places of birth;Social media profiles;Usernames,True,True
+ToonDoo,2019-08-21,2019-11-11,6002694,Email addresses;Genders;Geographic locations;IP addresses;Passwords;Usernames,True,False
+TorrentInvites,2013-12-12,2017-03-22,352120,Dates of birth;Email addresses;IP addresses;Passwords;Usernames;Website activity,True,True
+Toumei,2023-10-18,2023-10-27,76682,Email addresses;Names;Phone numbers;Physical addresses,True,True
+Tout,2014-09-11,2020-01-25,652683,Bios;Email addresses;Geographic locations;IP addresses;Names;Passwords;Usernames,True,False
+ToyBattles,2026-02-06,2026-02-10,1017,Chat logs;Email addresses;IP addresses;Usernames,True,False
+Tracki,2024-08-15,2024-08-19,372557,Email addresses;Names,True,False
+Traderie,2022-09-24,2024-08-25,364898,Email addresses;IP addresses;Social media profiles;Usernames,True,False
+TravelOK,2020-12-17,2021-03-10,637279,Age groups;Dates of birth;Email addresses;Genders;Names;Physical addresses,True,True
+Travelio,2021-11-23,2022-04-08,471376,Auth tokens;Dates of birth;Email addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+Trello,2024-01-16,2024-01-22,15111945,Email addresses;Names;Usernames,True,False
+Trillian,2015-12-27,2016-07-15,3827238,Dates of birth;Email addresses;IP addresses;Names;Passwords;Usernames,True,True
+TroyHuntMailchimpList,2025-03-25,2025-03-25,16627,Email addresses;Geographic locations;IP addresses;Latitude and longitude pairs,True,False
+TruckersMP,2016-02-25,2016-04-24,83957,Email addresses;Passwords;Usernames,True,False
+TrueFire,2020-02-21,2020-08-02,599667,Account balances;Dates of birth;Email addresses;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+TruthFinder,2019-04-12,2023-02-04,8159573,Email addresses;Names;Passwords;Phone numbers,True,False
+Tumblr,2013-02-28,2016-05-29,65469298,Email addresses;Passwords,True,False
+TunedGlobal,2016-03-16,2022-08-03,985586,Email addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+Tunngle,2016-07-01,2023-10-21,8192928,Email addresses;IP addresses;Passwords;Usernames,True,False
+Twitter,2022-01-01,2022-08-13,6682453,Bios;Email addresses;Geographic locations;Names;Phone numbers;Profile photos;Usernames,True,False
+Twitter200M,2021-01-01,2023-01-05,211524284,Email addresses;Names;Social media profiles;Usernames,True,False
+Ualabee,2025-05-06,2025-06-13,472296,Dates of birth;Email addresses;Names;Phone numbers;Profile photos,True,True
+Ubook,2024-07-28,2024-07-30,699908,Dates of birth;Email addresses;Genders;Names;Profile photos,True,True
+Udemy,2026-04-24,2026-04-26,1401259,Email addresses;Employers;Job titles;Names;Payment methods;Phone numbers;Physical addresses,True,True
+Uiggy,2016-06-01,2016-06-27,2682650,Email addresses;Genders;Names;Social connections;Website activity,True,False
+Ulmon,2020-01-26,2020-05-08,777769,Bios;Email addresses;Names;Passwords;Phone numbers;Social media profiles,True,False
+IGF,2014-02-20,2014-02-23,3200,Email addresses;Names;Passwords;Usernames,True,False
+UnderArmour,2025-11-17,2026-01-21,72742892,Dates of birth;Email addresses;Genders;Geographic locations;Names;Purchases,True,True
+UnderworldEmpire,2017-04-25,2018-02-19,428779,Email addresses;IP addresses;Passwords;Usernames,True,False
+UnicoCampania,2020-08-19,2020-08-19,166031,Email addresses;Passwords,True,False
+Unigame,2019-12-14,2025-08-08,843696,Email addresses;Passwords,True,False
+Universarium,2019-11-01,2020-01-03,564962,Email addresses;Passwords,True,False
+UC,2020-12-24,2021-06-20,547422,Dates of birth;Education levels;Email addresses;Ethnicities;Genders;Job titles;Names;Phone numbers;Physical addresses;Social security numbers,True,True
+UniversityOfNottingham,2026-06-09,2026-06-10,454635,Academic records;Citizenship statuses;Dates of birth;Disabilities;Email addresses;Ethnicities;Genders;IP addresses;Names;Passport numbers;Phone numbers;Physical addresses;Purchases;Salutations;Usernames,True,True
+UniversityOfPennsylvania,2025-10-30,2026-02-16,623750,Charitable donations;Dates of birth;Email addresses;Genders;Income levels;Job titles;Names;Physical addresses;Religions;Salutations;Spouses names,True,True
+UnrealEngine,2016-08-11,2016-11-07,530147,Email addresses;Passwords;Usernames,True,False
+Upstox,2021-04-08,2022-01-19,111002,Bank account numbers;Dates of birth;Email addresses;Family members' names;Genders;Government issued IDs;Income levels;Marital statuses;Nationalities;Occupations;Passwords;Phone numbers;Physical addresses,True,True
+UtahGunExchange,2020-07-17,2020-08-19,235233,Email addresses;Genders;IP addresses;Passwords;Usernames,True,False
+Utair,2019-03-21,2025-12-26,401400,Dates of birth;Email addresses;Genders;Loyalty program details;Names;Passport numbers;Phone numbers;Physical addresses,True,True
+uTorrent,2016-01-14,2016-11-05,395044,Email addresses;Passwords;Usernames,True,False
+Vakinha,2020-06-22,2020-08-01,4775203,Dates of birth;Email addresses;IP addresses;Names;Passwords;Phone numbers,True,True
+Vastaamo,2019-03-31,2021-07-17,30433,Email addresses;Names;Personal health data;Social security numbers,True,True
+VBulletin,2015-11-03,2016-01-24,518966,Dates of birth;Email addresses;Homepage URLs;Instant messenger identities;IP addresses;Passwords;Security questions and answers;Spoken languages;Website activity,True,True
+Vedantu,2019-07-08,2019-11-01,686899,Browser user agent details;Email addresses;Genders;IP addresses;Names;Passwords;Phone numbers;Spoken languages;Time zones;Website activity,True,False
+VerificationsIO,2019-02-25,2019-03-09,763117241,Dates of birth;Email addresses;Employers;Genders;Geographic locations;IP addresses;Job titles;Names;Phone numbers;Physical addresses,True,True
+Verified,2014-01-10,2014-07-06,16919,Email addresses;Historical passwords;IP addresses;Passwords;Private messages;Usernames;Website activity,True,False
+Vermillion,2014-08-30,2023-07-11,8106,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+Vianet,2020-04-08,2020-04-22,94353,Email addresses;Names;Phone numbers;Physical addresses,True,True
+VictoryPhones,2017-01-01,2017-10-11,166046,Dates of birth;Email addresses;IP addresses;Names;Phone numbers;Physical addresses,True,True
+VietnamAirlines,2025-06-20,2025-10-11,7316915,Dates of birth;Email addresses;Loyalty program details;Names;Phone numbers,True,True
+ViewFines,2018-05-07,2018-05-24,777649,Email addresses;Government issued IDs;Names;Passwords;Phone numbers,True,True
+Vimeo,2026-04-28,2026-05-05,119167,Email addresses;Names,True,False
+VimeWorld,2018-10-01,2024-10-30,3118964,Email addresses;IP addresses;Passwords;Usernames,True,False
+VivaAir,2022-03-14,2023-09-11,932232,Email addresses;IP addresses;Names;Partial credit card data;Phone numbers;Physical addresses;Purchases,True,True
+VK,2012-01-01,2016-06-09,93338602,Email addresses;Names;Passwords;Phone numbers,True,False
+VNG,2015-05-19,2018-04-28,24853850,Dates of birth;Email addresses;Genders;IP addresses;Marital statuses;Names;Occupations;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+Vodafone,2013-11-30,2013-11-30,56021,Credit cards;Email addresses;Government issued IDs;IP addresses;Names;Passwords;Phone numbers;Physical addresses;Purchases;SMS messages;Usernames,True,True
+VoidTO,2019-06-13,2019-09-11,95431,Email addresses;IP addresses;Passwords;Private messages;Usernames,True,False
+VTech,2015-11-13,2015-11-25,4833678,Dates of birth;Email addresses;Family members' names;Genders;IP addresses;Names;Passwords;Physical addresses;Security questions and answers;Usernames;Website activity,True,True
+Vultr,2022-07-08,2025-11-20,187872,Email addresses;Geographic locations;IP addresses;Names,True,False
+Wakanim,2022-08-28,2022-10-06,6706951,Browser user agent details;Email addresses;IP addresses;Names;Physical addresses;Usernames,True,True
+Wanelo,2018-12-13,2019-09-30,23165793,Email addresses;IP addresses;Names;Passwords;Physical addresses,True,True
+WarInc,2012-07-04,2016-11-07,1020136,Email addresses;Passwords;Usernames;Website activity,True,False
+Warframe,2014-11-24,2016-07-21,819478,Email addresses;Usernames;Website activity,True,False
+Warmane,2016-12-01,2018-09-08,1116256,Dates of birth;Email addresses;Passwords;Usernames,True,True
+WashingtonStateFoodWorkerCard,2022-11-17,2024-03-31,1594305,Dates of birth;Driver's licenses;Email addresses;Geographic locations;Names,True,True
+Wattpad,2020-06-29,2020-07-19,268765495,Bios;Dates of birth;Email addresses;Genders;Geographic locations;IP addresses;Names;Passwords;Social media profiles;User website URLs;Usernames,True,True
+WeHeartIt,2013-11-03,2017-10-14,8600635,Email addresses;Passwords;Usernames,True,False
+WebHostingTalk,2016-07-01,2025-12-17,515149,Email addresses;IP addresses;Passwords;Usernames,True,False
+WedMeGood,2021-01-06,2021-05-13,1306723,Email addresses;Genders;Names;Passwords;Phone numbers;Physical addresses,True,True
+Weee,2022-07-11,2023-02-08,1117405,Delivery instructions;Email addresses;Names;Phone numbers;Purchases,True,False
+WeLeakInfo,2021-03-08,2021-03-15,11788,Browser user agent details;Email addresses;Employers;IP addresses;Names;Partial credit card data;Physical addresses;Purchases,True,True
+Welhof,2023-12-01,2025-01-22,107292,Email addresses;Names;Physical addresses;Purchases,True,True
+Wendys,2018-03-31,2022-05-24,52485,Education levels;Email addresses;IP addresses;Job applications;Names;Passwords;Phone numbers;Physical addresses,True,True
+WhiteDate,2025-12-29,2026-01-06,20363,Ages;Astrological signs;Bios;Device information;Education levels;Email addresses;Family structure;Forum posts;Genders;Geographic locations;Income levels;IP addresses;IQ levels;Nicknames;Passwords;Physical attributes;Private messages;Profile photos;Races;Relationship statuses;Sexual orientations;Usernames,True,False
+Whitepages,2016-06-27,2019-03-27,11657763,Email addresses;Names;Passwords,True,False
+WHMCS,2012-05-21,2016-06-28,134047,Email addresses;Email messages;Employers;IP addresses;Names;Partial credit card data;Passwords;Payment histories;Physical addresses;Website activity,True,True
+WienerBuchereien,2019-06-10,2019-06-28,224119,Dates of birth;Email addresses;Names;Phone numbers;Physical addresses,True,True
+WifeLovers,2018-10-07,2018-10-20,1274051,Email addresses;IP addresses;Names;Passwords;Usernames,True,False
+WIIUISO,2015-09-25,2016-09-06,458155,Email addresses;IP addresses;Passwords;Usernames,True,False
+WildStar,2015-07-11,2016-03-06,738556,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+Win7Vista,2013-09-03,2014-06-01,202683,Email addresses;Instant messenger identities;IP addresses;Names;Passwords;Private messages;Usernames;Website activity,True,False
+Windows93,2021-01-01,2026-05-21,46105,Email addresses;IP addresses;Passwords;Usernames,True,False
+WIRED,2025-09-08,2025-12-27,2364431,Dates of birth;Display names;Email addresses;Genders;Geographic locations;Names;Phone numbers;Physical addresses,True,True
+WiredBucks,2022-05-25,2025-06-10,918529,Earnings;Email addresses;IP addresses;Names;Passwords;Physical addresses;Usernames,True,True
+Wishbone,2016-08-07,2017-03-15,2247314,Auth tokens;Dates of birth;Email addresses;Genders;Names;Phone numbers;Usernames,True,True
+Wishbone2020,2020-01-27,2020-05-28,9705172,Auth tokens;Dates of birth;Email addresses;Genders;Geographic locations;IP addresses;Names;Passwords;Phone numbers;Profile photos;Social media profiles;Usernames,True,True
+WiziShop,2020-07-14,2020-10-05,2856769,Dates of birth;Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses,True,True
+Woflow,2026-03-04,2026-05-07,447593,Email addresses;Names;Phone numbers;Physical addresses,True,True
+Wongnai,2020-10-28,2020-11-04,3924454,Dates of birth;Email addresses;Geographic locations;IP addresses;Names;Passwords;Phone numbers;Social media profiles,True,True
+WoTLabs,2024-03-03,2024-03-07,21994,Dates of birth;Email addresses;IP addresses;Time zones;Usernames,True,True
+WPSandbox,2018-11-04,2018-11-06,858,Email addresses;Passwords,True,False
+WPT,2014-01-04,2014-02-01,148366,Email addresses;Passwords,True,False
+xat,2015-11-04,2016-08-05,5968783,Email addresses;IP addresses;Passwords;Usernames;Website activity,True,False
+Xbox360ISO,2015-09-25,2017-01-29,1296959,Email addresses;IP addresses;Passwords;Usernames,True,False
+Xbox-Scene,2015-02-01,2016-02-07,432552,Email addresses;IP addresses;Passwords;Usernames,True,False
+xHamster,2016-11-28,2018-03-08,377377,Email addresses;Passwords;Usernames,True,False
+XKCD,2019-07-01,2019-09-01,561991,Email addresses;IP addresses;Passwords;Usernames,True,False
+XPGameSaves,2016-01-01,2017-07-01,890341,Email addresses;IP addresses;Passwords;Usernames,True,False
+XSplit,2013-11-07,2015-08-08,2983472,Email addresses;Names;Passwords;Usernames,True,False
+Yahoo,2012-07-11,2013-12-04,453427,Email addresses;Passwords,True,False
+Yam,2013-06-02,2021-05-22,13258797,Dates of birth;Email addresses;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+Yandex,2014-09-07,2014-09-12,1186564,Email addresses;Passwords,True,False
+Yatra,2013-09-01,2018-07-04,5033997,Dates of birth;Email addresses;Names;Passwords;Phone numbers;Physical addresses;PINs,True,True
+Yonema,2024-11-21,2024-12-14,35962,Dates of birth;Device information;Email addresses;IP addresses;Names;Passwords;Phone numbers,True,True
+YoteprestoCom,2020-06-22,2021-06-25,1444629,Email addresses;IP addresses;Passwords;Usernames,True,False
+YouHack,2013-05-29,2026-11-11,7160849,Email addresses;IP addresses;Passwords;Usernames,True,False
+Youku,2016-12-01,2017-04-15,91890110,Email addresses;Passwords,True,False
+YoungLivingEssentialOils,2024-12-11,2024-12-19,1128951,Dates of birth;Email addresses;Geographic locations;Names,True,True
+YouNow,2019-02-15,2019-07-18,18241518,Email addresses;IP addresses;Names;Social media profiles;Usernames,True,False
+YouPorn,2012-02-21,2015-07-30,1327567,Email addresses;Passwords,True,False
+Youthmanual,2019-01-31,2025-02-09,937912,Bios;Dates of birth;Email addresses;Genders;Names;Passwords;Phone numbers;Physical addresses;Places of birth,True,True
+YouveBeenScraped,2018-10-05,2018-12-06,66147869,Email addresses;Employers;Geographic locations;Job titles;Names;Social media profiles,True,False
+Zacks,2020-05-10,2023-06-10,8929503,Email addresses;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+Zacks2024,2024-06-22,2025-02-12,11994223,Email addresses;IP addresses;Names;Passwords;Phone numbers;Physical addresses;Usernames,True,True
+ZadigVoltaire,2023-11-16,2024-06-17,586895,Email addresses;Genders;Names;Phone numbers;Physical addresses,True,True
+ZAPHosting,2021-11-22,2022-03-19,746682,Browser user agent details;Chat logs;Email addresses;IP addresses;Names;Phone numbers;Physical addresses;Purchases,True,True
+Zara,2026-04-15,2026-05-08,197376,Email addresses;Geographic locations;Purchases;Support tickets,True,False
+ZenBusiness,2026-03-27,2026-05-02,5118184,Email addresses;Names;Phone numbers,True,False
+Zilvia,2025-11-06,2025-12-01,287863,Email addresses;IP addresses;Passwords;Usernames,True,False
+ZLib,2024-06-20,2024-11-04,9737374,Cryptocurrency wallet addresses;Email addresses;Geographic locations;Passwords;Purchases;Usernames,True,False
+Zomato,2017-05-17,2017-09-04,16472873,Email addresses;Passwords;Usernames,True,False
+Zoomcar,2018-07-01,2020-06-05,3589795,Email addresses;IP addresses;Names;Passwords;Phone numbers,True,False
+Zoosk2020,2020-01-12,2020-08-07,23927853,Dates of birth;Drinking habits;Education levels;Email addresses;Ethnicities;Family structure;Genders;Geographic locations;Income levels;Names;Nicknames;Physical attributes;Political views;Relationship statuses;Religions;Sexual orientations;Smoking habits,True,True
+Zooville,2019-09-27,2019-10-19,71407,Dates of birth;Email addresses;IP addresses;Passwords;Usernames,True,True
+Zurich,2023-01-08,2023-01-22,756737,Dates of birth;Email addresses;Genders;Names;Vehicle details,True,True
+Zynga,2019-09-01,2019-12-19,172869660,Email addresses;Passwords;Phone numbers;Usernames,True,False
+Gemotest,2022-04-22,2025-12-24,6341495,Dates of birth;Email addresses;Genders;Government issued IDs;Health insurance information;Names;Passport numbers;Physical addresses,True,True
+Parapa,2016-08-08,2016-12-28,4946850,Email addresses;Passwords;Usernames,True,False
+SberSpasibo,2023-03-09,2026-11-11,3288711,Bank card numbers;Dates of birth;Email addresses;Loyalty program details;Phone numbers,True,True
+SprashivaiRu,2015-05-11,2015-05-12,3474763,Dates of birth;Email addresses;Genders;Geographic locations;IP addresses;Passwords;Spoken languages,True,True
+DecoratingTheHouse,2020-03-27,2020-08-02,1298651,Email addresses;Names;Phone numbers;Usernames,True,False

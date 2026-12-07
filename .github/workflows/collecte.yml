@@ -1,0 +1,52 @@
+name: Collecte hebdomadaire et réentraînement
+
+on:
+  schedule:
+    - cron: "17 10 * * 1"   # chaque lundi, 10 h 17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: iterative/setup-cml@v2
+      - run: pip install -r requirements.txt
+
+      - name: Collecte (fichier, API, scraping)
+        env:
+          PYTHONPATH: src
+        run: python -m fraude.pipeline
+
+      - name: Entraînement et évaluation des modèles
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m fraude.ml.entrainer
+          python -m fraude.sql_local
+          python -m fraude.rapport_cml
+
+      - name: Publier le rapport (CML)
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: cml comment create --target=commit rapports/report.md || echo "Commentaire CML non publié"
+
+      - name: Pousser les résultats
+        run: |
+          git config user.name "Rabi"
+          git config user.email "42352770+ForceTranquille@users.noreply.github.com"
+          git add rapports docs/figures modeles
+          if git diff --cached --quiet; then
+            echo "Aucun changement"
+          else
+            git commit -m "Mise à jour hebdomadaire des données et des modèles"
+            git push origin HEAD:main
+          fi

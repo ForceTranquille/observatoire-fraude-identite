@@ -1,0 +1,45 @@
+name: Tests et flux Kafka
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tests unitaires
+        run: python -m pytest -q
+      - name: Pipeline complet en mode échantillon
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m fraude.pipeline --echantillon
+          python -m fraude.sql_local
+
+  kafka:
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - name: Démarrer Kafka
+        run: docker compose up -d --wait kafka
+      - name: Producteur (échantillon réel, 2 000 signalements)
+        run: docker compose run --rm producteur python -m fraude.streaming.producteur --vitesse 0 --limite 2000 --sans-fuites
+      - name: Consommateur (triage en direct)
+        run: docker compose run --rm consommateur python -m fraude.streaming.consommateur --max-messages 2000 --attente-max 30
+      - name: Vérifier le bilan
+        run: |
+          cat rapports/bilan_streaming.json
+          python3 -c "import json; b=json.load(open('rapports/bilan_streaming.json')); assert b['signalements'] == 2000, b"
+      - name: Topics créés
+        run: docker exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list
+      - if: always()
+        run: docker compose down -v
