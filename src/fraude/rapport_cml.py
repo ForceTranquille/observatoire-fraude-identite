@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 
 from fraude import config
@@ -13,6 +14,15 @@ from fraude import config
 
 def _f(x, n=3):
     return f"{x:.{n}f}" if isinstance(x, (int, float)) else "-"
+
+
+def _image(nom: str) -> str:
+    """Dans GitHub Actions, on pointe vers l'image publiée dans le dépôt, ce qui
+    évite à CML de devoir téléverser les fichiers locaux ailleurs."""
+    depot = os.getenv("GITHUB_REPOSITORY")
+    if depot:
+        return f"https://raw.githubusercontent.com/{depot}/main/docs/figures/{nom}"
+    return f"../docs/figures/{nom}"
 
 
 def _tableau(resultats: list[dict]) -> str:
@@ -40,11 +50,11 @@ def construire() -> str:
         f"- Pages scrapées : {bilan.get('scraping', {}).get('fiches', '-')} fiches, "
         f"{bilan.get('scraping', {}).get('nouvelles', '-')} nouvelles",
         "## Triage : atteinte à l'identité ?", _tableau(m["triage"]["resultats"]),
-        "![triage](../docs/figures/04_triage_modeles.png)",
+        f"![triage]({_image('04_triage_modeles.png')})",
         "## Perte d'argent chez les victimes", _tableau(m["perte"]["resultats"]),
         "## Prévision hebdomadaire (erreur absolue moyenne, en signalements)",
         "\n".join(f"- {nom} : MAE {v['mae']}, RMSE {v['rmse']}" for nom, v in st.items()),
-        "![prevision](../docs/figures/08_prevision_hebdomadaire.png)",
+        f"![prevision]({_image('08_prevision_hebdomadaire.png')})",
         f"## Regroupement : {m['regroupement']['k_retenu']} groupes de fraudes",
     ]
     return "\n\n".join(morceaux) + "\n"
