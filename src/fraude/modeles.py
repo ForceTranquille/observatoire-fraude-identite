@@ -44,6 +44,24 @@ class Signalement:
     def a_perdu_de_l_argent(self) -> bool:
         return self.perte > 0
 
+    @property
+    def atteinte_identite(self) -> bool:
+        from fraude.config import CATEGORIES_IDENTITE
+        return self.categorie in CATEGORIES_IDENTITE
+
+    @classmethod
+    def depuis_message(cls, message: dict) -> "Signalement":
+        """Construit un signalement à partir d'un message Kafka (lève une erreur s'il est incomplet)."""
+        return cls(
+            identifiant=int(message["identifiant"]),
+            date_recue=date.fromisoformat(str(message["date_recue"])[:10]),
+            canal=str(message["canal"]), province=str(message["province"]),
+            categorie=str(message["categorie"]), methode=str(message["methode"]),
+            genre=str(message["genre"]), langue=str(message["langue"]),
+            tranche_age=str(message["tranche_age"]), type_plainte=str(message["type_plainte"]),
+            nb_victimes=int(message["nb_victimes"]), perte=float(message["perte"]),
+        )
+
 
 @dataclass(frozen=True)
 class FuiteDonnees:
@@ -79,12 +97,16 @@ class StatistiquePolice:
     valeur: float
 
 
-def en_dataframe(objets: Iterable) -> pd.DataFrame:
-    """Convertit une liste de dataclasses ou de namedtuples en DataFrame."""
+def en_dataframe(objets: Iterable, colonnes: Iterable[str] | None = None) -> pd.DataFrame:
+    """Convertit une liste de dataclasses ou de namedtuples en DataFrame.
+
+    `colonnes` garantit un DataFrame avec les bonnes colonnes même si la liste
+    est vide (par exemple si une page scrapée n'a rien donné).
+    """
     lignes = []
     for objet in objets:
         if hasattr(objet, "_asdict"):
             lignes.append(objet._asdict())
         else:
             lignes.append(asdict(objet))
-    return pd.DataFrame(lignes)
+    return pd.DataFrame(lignes, columns=list(colonnes) if colonnes else None)

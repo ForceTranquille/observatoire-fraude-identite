@@ -1,0 +1,8 @@
+data/brut
+data/traite
+data/flux
+rapports
+docs
+.git
+.venv
+__pycache__

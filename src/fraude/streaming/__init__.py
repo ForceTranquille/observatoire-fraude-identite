@@ -1,1 +1,1 @@
-"""Le flux Kafka : un producteur, un consommateur."""
+"""Le flux Kafka : producer.py publie, consumer.py s'abonne."""

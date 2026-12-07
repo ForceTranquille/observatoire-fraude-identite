@@ -12,10 +12,12 @@
     "pertes_totales": 2687420243.97,
     "part_victimes_avec_perte": 0.3819,
     "signalements_quebec": 71813,
-    "lignes_retirees": 0
+    "lignes_retirees": 0,
+    "origine": "fichier_local"
   },
   "statcan": {
     "valeurs": 660,
+    "origine": "instantane",
     "annees": [
       2011,
       2025
@@ -23,12 +25,15 @@
   },
   "fuites": {
     "fuites": 1000,
+    "origine": "copie_brute",
     "touchant_identite": 474,
     "comptes_exposes": 13226746230
   },
   "scraping": {
     "fiches": 81,
     "nouvelles": 57,
-    "fiches_identite": 3
-  }
+    "origine": "copie_brute",
+    "fiches_identite": 5
+  },
+  "sources_manquantes": []
 }

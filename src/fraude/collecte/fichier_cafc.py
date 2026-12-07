@@ -58,11 +58,17 @@ def telecharger(destination: Path | None = None, forcer: bool = False) -> Path:
         log.info("Déjà téléchargé : %s", destination.name)
         return destination
     destination.parent.mkdir(parents=True, exist_ok=True)
-    reponse = http.get(ressource["url"], stream=True, timeout=300)
     temporaire = destination.with_suffix(".part")
-    with open(temporaire, "wb") as fichier:
-        for bloc in reponse.iter_content(chunk_size=1 << 20):
-            fichier.write(bloc)
+    try:
+        with http.get(ressource["url"], stream=True, timeout=300) as reponse, open(temporaire, "wb") as fichier:
+            for bloc in reponse.iter_content(chunk_size=1 << 20):
+                fichier.write(bloc)
+    except Exception:
+        temporaire.unlink(missing_ok=True)
+        raise
+    if temporaire.stat().st_size < 1_000_000:
+        temporaire.unlink()
+        raise RuntimeError("Fichier CAFC anormalement petit : téléchargement incomplet ?")
     temporaire.rename(destination)
     log.info("CSV CAFC téléchargé : %.1f Mo", destination.stat().st_size / 1e6)
     return destination

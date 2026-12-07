@@ -15,7 +15,8 @@ import pandas as pd
 
 from fraude.collecte import http
 from fraude.config import (
-    REFERENCE, STATCAN_GEOS, STATCAN_INFRACTIONS, STATCAN_STATISTIQUES, STATCAN_TABLE, STATCAN_WDS,
+    REFERENCE, STATCAN_GEOS, STATCAN_INFRACTIONS, STATCAN_NOMS_ATTENDUS, STATCAN_STATISTIQUES,
+    STATCAN_TABLE, STATCAN_WDS,
 )
 from fraude.modeles import StatistiquePolice, en_dataframe
 
@@ -32,14 +33,27 @@ def _requetes(nb_periodes: int) -> list[dict]:
     ]
 
 
-def collecter(nb_periodes: int = 15) -> pd.DataFrame:
-    """Appelle l'API et retourne une table longue (une ligne par valeur annuelle).
+def verifier_geographies() -> None:
+    """Vérifie que les identifiants codés en dur désignent toujours les bons lieux."""
+    reponse = http.post(f"{STATCAN_WDS}/getCubeMetadata",
+                        data=json.dumps([{"productId": STATCAN_TABLE}]),
+                        headers={"Content-Type": "application/json"})
+    membres = {m["memberId"]: m["memberNameFr"]
+               for m in reponse.json()[0]["object"]["dimension"][0]["member"]}
+    for ident, debut in STATCAN_NOMS_ATTENDUS.items():
+        if not membres.get(ident, "").startswith(debut):
+            raise ValueError(f"StatCan : le membre {ident} est « {membres.get(ident)} », attendu « {debut}… »")
 
-    Si l'API ne répond pas (le site est parfois derrière une protection
-    anti-robots), on se rabat sur l'instantané versionné dans data/reference
-    pour que le reste du pipeline puisse continuer.
+
+def collecter(nb_periodes: int = 15) -> tuple[pd.DataFrame, str]:
+    """Appelle l'API et retourne (table longue, origine).
+
+    L'origine vaut « api » ou « instantane ». Si l'API ne répond pas (le site
+    est parfois derrière une protection anti-robots), on se rabat sur
+    l'instantané versionné dans data/reference, et le bilan de collecte le dit.
     """
     try:
+        verifier_geographies()
         reponse = http.post(
             f"{STATCAN_WDS}/getDataFromCubePidCoordAndLatestNPeriods",
             data=json.dumps(_requetes(nb_periodes)),
@@ -48,7 +62,7 @@ def collecter(nb_periodes: int = 15) -> pd.DataFrame:
         resultats = reponse.json()
     except Exception as erreur:  # noqa: BLE001 - on veut un repli dans tous les cas
         log.warning("API StatCan indisponible (%s) : lecture de l'instantané", erreur)
-        return pd.read_csv(INSTANTANE)
+        return pd.read_csv(INSTANTANE), "instantane"
 
     stats = []
     for item in resultats:
@@ -68,15 +82,7 @@ def collecter(nb_periodes: int = 15) -> pd.DataFrame:
             ))
     if not stats:
         log.warning("Réponse vide de StatCan : lecture de l'instantané")
-        return pd.read_csv(INSTANTANE)
+        return pd.read_csv(INSTANTANE), "instantane"
     table = en_dataframe(stats).sort_values(["geographie", "infraction", "statistique", "annee"])
     log.info("StatCan : %d valeurs, %d à %d", len(table), table.annee.min(), table.annee.max())
-    return table
-
-
-def en_tableau_large(table: pd.DataFrame) -> pd.DataFrame:
-    """Une colonne par (infraction, statistique), une ligne par géographie et année."""
-    large = table.pivot_table(index=["geographie", "annee"],
-                              columns=["infraction", "statistique"], values="valeur")
-    large.columns = [f"{inf} - {stat}" for inf, stat in large.columns]
-    return large.reset_index()
+    return table, "api"

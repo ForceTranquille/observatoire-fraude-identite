@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -18,11 +21,7 @@ jobs:
       - name: Tests unitaires
         run: python -m pytest -q
       - name: Pipeline complet en mode échantillon
-        env:
-          PYTHONPATH: src
-        run: |
-          python -m fraude.pipeline --echantillon
-          python -m fraude.sql_local
+        run: python main.py --echantillon
 
   kafka:
     runs-on: ubuntu-latest
@@ -31,15 +30,17 @@ jobs:
       - uses: actions/checkout@v5
       - name: Démarrer Kafka
         run: docker compose up -d --wait kafka
-      - name: Producteur (échantillon réel, 2 000 signalements)
-        run: docker compose run --rm producteur python -m fraude.streaming.producteur --vitesse 0 --limite 2000 --sans-fuites
-      - name: Consommateur (triage en direct)
-        run: docker compose run --rm consommateur python -m fraude.streaming.consommateur --max-messages 2000 --attente-max 30
+      - name: producer.py (2 000 vrais signalements de l'échantillon)
+        run: docker compose run --rm producer python -m fraude.streaming.producer --vitesse 0 --limite 2000 --sans-fuites
+      - name: consumer.py (abonné aux topics)
+        run: docker compose run --rm consumer python -m fraude.streaming.consumer --max-messages 2000 --attente-max 30
       - name: Vérifier le bilan
         run: |
           cat rapports/bilan_streaming.json
-          python3 -c "import json; b=json.load(open('rapports/bilan_streaming.json')); assert b['signalements'] == 2000, b"
+          python3 -c "import json; b=json.load(open('rapports/bilan_streaming.json')); assert b['signalements'] == 2000 and b.get('rejetes', 0) == 0, b"
       - name: Topics créés
         run: docker exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list
+      - name: Quelques alertes lues avec le consumer en ligne de commande
+        run: docker exec kafka /opt/kafka/bin/kafka-console-consumer.sh --topic fraude.alertes --from-beginning --bootstrap-server localhost:9092 --max-messages 3
       - if: always()
         run: docker compose down -v

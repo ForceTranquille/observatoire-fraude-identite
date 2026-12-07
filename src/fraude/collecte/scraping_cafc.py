@@ -92,10 +92,10 @@ def collecter(hors_ligne: bool = False) -> tuple[pd.DataFrame, pd.DataFrame]:
     fiches, nouvelles = pd.DataFrame(columns=FicheFraude._fields), pd.DataFrame(columns=Nouvelle._fields)
     soupe = _page(CAFC_PAGE_AZ, "cafc_index_az.html", hors_ligne)
     if soupe is not None:
-        fiches = en_dataframe(analyser_index_az(soupe))
+        fiches = en_dataframe(analyser_index_az(soupe), FicheFraude._fields)
     soupe = _page(CAFC_PAGE_NOUVELLES, "cafc_nouvelles.html", hors_ligne)
     if soupe is not None:
-        nouvelles = en_dataframe(analyser_nouvelles(soupe))
+        nouvelles = en_dataframe(analyser_nouvelles(soupe), Nouvelle._fields)
     for table in (fiches, nouvelles):
         table["lie_identite"] = table["titre"].astype(str).str.contains(_MOTS_IDENTITE)
     log.info("Scraping CAFC : %d fiches A-Z, %d nouvelles", len(fiches), len(nouvelles))

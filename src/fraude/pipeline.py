@@ -47,20 +47,26 @@ def executer(cafc: Path | None = None, echantillon: bool = False, hors_ligne: bo
     elif cafc:
         chemin = cafc
     elif hors_ligne:
-        chemin = sorted(config.BRUT.glob("cafc-open-gouv-database-*.csv"))[-1]
+        copies = sorted(config.BRUT.glob("cafc-open-gouv-database-*.csv"))
+        if not copies:
+            raise FileNotFoundError("Mode hors ligne : aucun CSV du CAFC dans data/brut. "
+                                    "Lancez d'abord la collecte en ligne.")
+        chemin = copies[-1]
     else:
         chemin = fichier_cafc.telecharger()
     log.info("1/4 Fichier CAFC : %s", chemin.name)
     signalements = nettoyage.nettoyer(fichier_cafc.lire(chemin))
     _enregistrer(signalements, "signalements")
-    bilan["cafc"] = nettoyage.resume(signalements)
+    bilan["cafc"] = {**nettoyage.resume(signalements),
+                     "origine": "echantillon" if echantillon else ("fichier_local" if (cafc or hors_ligne) else "telechargement")}
 
     # 2. API : statistiques policières de Statistique Canada
     log.info("2/4 API Statistique Canada")
-    police = _etape("statcan", api_statcan.collecter)
-    if police is not None:
+    resultat = _etape("statcan", api_statcan.collecter)
+    if resultat is not None:
+        police, origine = resultat
         _enregistrer(police, "police_identite")
-        bilan["statcan"] = {"valeurs": int(len(police)),
+        bilan["statcan"] = {"valeurs": int(len(police)), "origine": origine,
                             "annees": [int(police.annee.min()), int(police.annee.max())]}
 
     # 3. API : catalogue des fuites de données
@@ -72,6 +78,7 @@ def executer(cafc: Path | None = None, echantillon: bool = False, hors_ligne: bo
     if fuites is not None:
         _enregistrer(fuites, "fuites")
         bilan["fuites"] = {"fuites": int(len(fuites)),
+                           "origine": "echantillon" if echantillon else ("copie_brute" if hors_ligne else "api"),
                            "touchant_identite": int(fuites["expose_identite"].sum()),
                            "comptes_exposes": int(fuites["comptes_exposes"].sum())}
 
@@ -84,8 +91,11 @@ def executer(cafc: Path | None = None, echantillon: bool = False, hors_ligne: bo
             _enregistrer(fiches, "fiches_fraudes")
             _enregistrer(nouvelles, "nouvelles_cafc")
             bilan["scraping"] = {"fiches": int(len(fiches)), "nouvelles": int(len(nouvelles)),
+                                 "origine": "copie_brute" if hors_ligne else "site",
                                  "fiches_identite": int(fiches["lie_identite"].sum())}
 
+    manquantes = [s for s in ("fuites",) + (() if echantillon else ("scraping",)) if s not in bilan]
+    bilan["sources_manquantes"] = manquantes
     (config.RAPPORTS / "bilan_collecte.json").write_text(
         json.dumps(bilan, ensure_ascii=False, indent=2), encoding="utf-8")
     log.info("Collecte terminée")
@@ -101,6 +111,8 @@ def main() -> None:
     args = parseur.parse_args()
     bilan = executer(cafc=args.cafc, echantillon=args.echantillon, hors_ligne=args.hors_ligne)
     print(json.dumps(bilan, ensure_ascii=False, indent=2))
+    if bilan["sources_manquantes"]:
+        raise SystemExit(f"Sources manquantes : {', '.join(bilan['sources_manquantes'])}")
 
 
 if __name__ == "__main__":

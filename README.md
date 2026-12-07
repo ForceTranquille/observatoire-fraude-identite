@@ -1,133 +1,121 @@
 # Observatoire de la fraude et du vol d'identité
 
-Pipeline de collecte de données et modèles prédictifs sur la fraude et le vol d'identité au Canada.
+Pipeline de collecte de données sur la fraude et le vol d'identité au Canada : fichier, API, scraping, DataFrames, Kafka sur Docker, AWS (S3, Glue, Athena), SQL et GitHub Actions avec CML.
 
-Travail pratique du cours **420-C71-BB, Collecte de données**, Collège de Bois-de-Boulogne.
-Auteur : **Rabi**
+Travail pratique du cours 420-C71-BB, Collecte de données, Collège de Bois-de-Boulogne (professeur Hafed Benteftifa).
+Auteur : Rabi
 
 ---
 
-## La question
+## Le domaine et le besoin en données
 
-Le Centre antifraude du Canada reçoit des dizaines de milliers de signalements par année. Une bonne partie concerne l'identité : quelqu'un a utilisé le nom d'une personne pour ouvrir un compte, a mis la main sur ses renseignements personnels ou l'a piégée par hameçonnage.
+Le Centre antifraude du Canada reçoit des dizaines de milliers de signalements par année, et une bonne partie concerne l'identité : quelqu'un a utilisé le nom d'une personne pour ouvrir un compte, a obtenu ses renseignements personnels ou l'a piégée par hameçonnage.
 
-Ce projet cherche à répondre à trois questions avec des données réelles :
+Pour dresser un portrait de la situation au Québec et au Canada, il faut :
 
-1. **Dès la réception d'un signalement, peut-on prédire s'il s'agit d'une atteinte à l'identité ?** Un bon triage permet d'envoyer le dossier à la bonne équipe tout de suite.
-2. **Chez les victimes, peut-on prédire s'il y a eu une perte d'argent ?**
-3. **Peut-on prévoir le nombre de signalements d'identité de la semaine prochaine, et les grosses fuites de données aident-elles à le faire ?**
+- chaque signalement, avec sa catégorie, la méthode utilisée, l'âge de la victime, la province et la perte;
+- les infractions d'identité déclarées par la police, sur plusieurs années;
+- les fuites de données récentes et les types de renseignements exposés;
+- la liste des stratagèmes connus et les alertes publiées par les autorités.
 
-## Les sources (toutes réelles et publiques)
+## Les sources, toutes réelles et publiques
 
 | Type de collecte | Source | Contenu |
 |---|---|---|
-| **Fichier** | [Données de déclaration du Centre antifraude du Canada](https://ouvert.canada.ca/data/fr/dataset/6a09c998-cddb-4a22-beff-4dca67ab892f) (GRC, Licence du gouvernement ouvert) | 350 361 signalements, janvier 2021 à septembre 2025. L'URL du CSV est trouvée par l'API CKAN du portail |
-| **API** | [Statistique Canada, tableau 35-10-0177](https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3510017701), Web Data Service | Vol d'identité et fraude à l'identité déclarés par la police, 2011 à 2025, par province et par ville |
-| **API** | [Have I Been Pwned](https://haveibeenpwned.com/PwnedWebsites), catalogue public des fuites | 1 000 fuites vérifiées : date, comptes exposés, types de données volées |
-| **Scraping** | [Centre antifraude du Canada](https://antifraudcentre-centreantifraude.ca/index-fra.htm) | Index A-Z des fraudes (81 fiches) et rubrique des nouvelles (57 communiqués) |
+| Fichier | [Données de déclaration du Centre antifraude du Canada](https://ouvert.canada.ca/data/fr/dataset/6a09c998-cddb-4a22-beff-4dca67ab892f) (GRC, Licence du gouvernement ouvert) | 350 361 signalements, de janvier 2021 à septembre 2025. L'URL du CSV est trouvée par l'API CKAN du portail |
+| API | [Statistique Canada, tableau 35-10-0177](https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3510017701), Web Data Service | Vol d'identité et fraude à l'identité déclarés par la police, 2011 à 2025 : Canada, Québec, Montréal, quatre autres villes du Québec et les provinces de l'Atlantique |
+| API | [Have I Been Pwned](https://haveibeenpwned.com/PwnedWebsites), catalogue public des fuites | 1 000 fuites vérifiées : date, comptes exposés, types de données volées |
+| Scraping | [Centre antifraude du Canada](https://antifraudcentre-centreantifraude.ca/index-fra.htm) | Index A-Z des fraudes (81 fiches) et rubrique des nouvelles (57 communiqués) |
 
-Le scraper lit le `robots.txt` avant chaque page et attend deux secondes entre deux requêtes vers le même site. Le site du Centre antifraude n'a pas de `robots.txt` (erreur 404), donc aucune règle ne l'interdit. Pour les fuites de données, on ne lit que le catalogue : aucune recherche par adresse courriel n'est faite.
+Le scraper lit le `robots.txt` avant chaque page et attend deux secondes entre deux requêtes vers le même site. Le site du Centre antifraude n'a pas de `robots.txt` (erreur 404), donc aucune règle ne l'interdit. Pour les fuites de données, on lit seulement le catalogue : aucune recherche par adresse courriel n'est faite.
 
-## Le pipeline
+## Le workflow
 
 ![Workflow du pipeline](docs/figures/00_workflow.png)
 
-1. **Collecte** (`src/fraude/collecte/`) : un module par source, une session HTTP commune avec un user-agent clair, des reprises automatiques et une copie brute de chaque réponse dans `data/brut/`.
-2. **Nettoyage** (`src/fraude/nettoyage.py`) : montants en texte convertis en nombres, tranches d'âge corrigées, valeurs inconnues uniformisées, provinces traduites, variables dérivées.
+1. **Collecte** (`src/fraude/collecte/`) : un module par source, une session HTTP commune (user-agent clair, reprises automatiques) et une copie brute de chaque réponse dans `data/brut/`.
+2. **Nettoyage** (`src/fraude/nettoyage.py`) : montants en texte convertis en nombres, tranches d'âge corrigées, valeurs inconnues uniformisées, provinces traduites.
 3. **DataFrames** : chaque table est enregistrée en Parquet dans `data/traite/`.
-4. **Flux Kafka** (`src/fraude/streaming/`, `docker-compose.yml`) : un producteur publie les signalements et les nouvelles fuites, un consommateur applique le modèle de triage en direct et publie des alertes.
-5. **AWS** (`aws/`) : dépôt dans S3, catalogue Glue avec crawler planifié, requêtes Athena.
-6. **SQL local** (`src/fraude/sql_local.py`) : les mêmes analyses dans SQLite, sans compte AWS.
-7. **Modèles** (`src/fraude/ml/`) : classification, série temporelle et K-means.
-8. **CI/CD** (`.github/workflows/`) : tests et test Kafka à chaque envoi, collecte et réentraînement chaque lundi avec un rapport CML.
+4. **Représentation** (`src/fraude/visualisation.py`) : graphiques dans `docs/figures/`.
+5. **Kafka** (`src/fraude/streaming/`, `docker-compose.yml`) : `producer.py` publie les signalements et la dernière fuite, `consumer.py` s'abonne aux topics, tient des compteurs, publie des alertes et écrit des lots JSON prêts pour S3.
+6. **AWS** (`aws/`) : buckets `observatoire-fraude-identite-input` et `observatoire-fraude-identite-output`, base Glue `c71_glue_db`, crawler `c71-s3-crawler`, workflow `c71-glue-workflow`, requêtes Athena.
+7. **SQL local** (`src/fraude/sql_local.py`) : les mêmes analyses dans SQLite, sans compte AWS.
+8. **CI/CD** (`.github/workflows/`) : `ci.yaml` lance les tests et un vrai Kafka à chaque envoi, et `cml.yaml` relance la collecte chaque lundi et publie un rapport CML.
 
-## Les résultats en bref
+## Ce que montrent les données
 
-Validation **temporelle** : les modèles apprennent sur les signalements reçus avant le 1er juillet 2024 et sont testés sur ceux d'après.
+Chiffres de la collecte du 6 décembre 2026. Ils sont mis à jour chaque semaine dans [`rapports/report.md`](rapports/report.md).
 
-| Modèle | Cible | Meilleur résultat | Référence naïve |
-|---|---|---|---|
-| Triage (gradient boosting) | Atteinte à l'identité ? | AUC **0,906**, exactitude équilibrée 0,835 | 0,50 |
-| Perte (gradient boosting) | Perte d'argent chez une victime ? | AUC **0,955**, rappel 0,95 | 0,50 |
-| Prévision hebdomadaire (Ridge) | Signalements d'identité la semaine suivante | MAE **48,4** signalements | 53,7 (semaine précédente) |
-| K-means | Profils des 22 catégories de fraude | 4 groupes (silhouette 0,21) | - |
+- **350 361 signalements** au Centre antifraude, dont **145 151 atteintes à l'identité** (41 %). Le nombre de signalements a baissé de plus de moitié entre 2021 et 2024, mais la part de l'identité reste autour de 40 %.
+- **Le Québec signale presque autant que l'Ontario** : 42 543 atteintes à l'identité contre 43 354, avec une population bien plus petite. Les chiffres de la police vont dans le même sens. En 2025, la fraude à l'identité atteint 60,5 cas pour 100 000 habitants au Québec et 75,0 à Montréal, contre 53,4 au Canada.
+- **Les 30 à 39 ans sont les plus visés** par la fraude à l'identité, pas les aînés.
+- **474 des 1 000 fuites vérifiées** exposent des données qui servent au vol d'identité (date de naissance, adresse, pièce d'identité, données bancaires).
 
-Ce qu'on en retient :
-
-- **Le Québec pèse lourd** : 42 543 atteintes à l'identité signalées, presque autant que l'Ontario (43 354) pour une population bien plus petite. Les chiffres de la police vont dans le même sens : en 2025, la fraude à l'identité atteint 60,5 cas pour 100 000 habitants au Québec et 75,0 à Montréal, contre 53,4 au Canada.
-- **Le triage marche**, mais il s'appuie surtout sur la méthode de sollicitation. Les fraudes d'identité arrivent presque toujours avec une méthode « autre ou inconnue » : la victime découvre le problème après coup, sans savoir comment ses renseignements ont été volés.
-- **Ajouter les fuites de données n'améliore pas la prévision** (MAE 57,3 avec, 48,4 sans). C'est un résultat négatif, mais il est honnête : à l'échelle de la semaine, les grosses fuites ne se traduisent pas en signalements mesurables.
-- Le modèle de perte s'appuie surtout sur la catégorie de fraude. Le Centre antifraude n'inscrit aucun montant pour les fraudes d'identité, donc une partie de ce que le modèle apprend est une pratique d'enregistrement. Le rapport en discute.
-
-Détails, graphiques et limites : [`docs/rapport.md`](docs/rapport.md). Conception : [`docs/dossier_conception.md`](docs/dossier_conception.md). Présentation : [`docs/presentation.pptx`](docs/presentation.pptx).
+L'analyse complète est dans [`docs/rapport.md`](docs/rapport.md), la conception dans [`docs/dossier_conception.md`](docs/dossier_conception.md) et la présentation dans [`docs/presentation.pptx`](docs/presentation.pptx).
 
 ## Lancer le projet
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows : .venv\Scripts\activate
 pip install -r requirements.txt
-export PYTHONPATH=src                                     # Windows : set PYTHONPATH=src
 
-python -m fraude.pipeline              # collecte complète (environ 75 Mo à télécharger)
-python -m fraude.ml.entrainer          # modèles, figures et rapports/metriques.json
-python -m fraude.sql_local             # requêtes SQL dans SQLite
-python -m pytest -q                    # tests
+python main.py                  # tout le pipeline : collecte, graphiques, SQL, rapport -> sortie.txt
+python main.py --echantillon    # démo rapide avec les 3 000 vrais signalements de data/echantillon/
+python -m pytest -q             # tests
 ```
-
-Pour une démo rapide sans téléchargement : `python -m fraude.pipeline --echantillon` utilise les 3 000 signalements réels de `data/echantillon/`.
 
 ### Kafka avec Docker
 
 ```bash
 docker compose up -d kafka
-docker compose run --rm producteur      # publie 5 000 signalements
-docker compose run --rm consommateur    # triage en direct, alertes dans fraude.alertes
+docker compose run --rm producer        # publie 5 000 signalements
+docker compose run --rm consumer        # s'abonne, compte et publie les alertes
 docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh --topic fraude.alertes --from-beginning --bootstrap-server localhost:9092
 ```
 
-Le cours présente Kafka avec Zookeeper. Les versions récentes fonctionnent sans lui (mode KRaft), c'est ce qu'utilise le `docker-compose.yml`. Le principe reste le même : producteurs, broker, topics, consommateurs abonnés.
+Le cours présente Kafka avec Zookeeper. Les versions récentes fonctionnent sans lui (mode KRaft), et c'est ce que fait le `docker-compose.yml`. Le principe ne change pas : producteurs, broker, topics, consommateurs abonnés.
 
 ### AWS
 
 ```bash
-python aws/envoyer_s3.py --bucket s3-c71-fraude-<nom>
-python aws/glue_catalogue.py --bucket s3-c71-fraude-<nom> --role CapstoneGlueRole --lancer
-# puis les requêtes de aws/athena_requetes.sql dans la console Athena
+python aws/envoyer_s3.py                 # crée les buckets -input et -output, envoie raw/ curated/ flux/
+python aws/glue_catalogue.py --lancer    # c71_glue_db, c71-s3-crawler, c71-glue-workflow (lundi 12 h UTC)
+python aws/athena_executer.py            # requêtes de aws/athena_requetes.sql -> bucket -output
 ```
 
-Les identifiants viennent de `aws configure` ou des variables d'environnement. Le bucket est créé privé et versionné.
+Les identifiants viennent de `aws configure` ou des variables d'environnement, jamais du code. Les buckets sont créés privés, versionnés et refusent les connexions sans TLS. Le crawler utilise le rôle `CapstoneGlueRole` du labo.
 
 ## Structure
 
 ```
+├── main.py                point d'entrée : collecte, graphiques, SQL, rapport -> sortie.txt
 ├── src/fraude/
 │   ├── collecte/          fichier_cafc, api_statcan, api_fuites, scraping_cafc, http
-│   ├── ml/                classification, serie_temporelle, regroupement, figures, entrainer
-│   ├── streaming/         producteur, consommateur (Kafka)
+│   ├── streaming/         producer.py, consumer.py (Kafka)
 │   ├── modeles.py         objets métier (dataclasses, namedtuples)
 │   ├── nettoyage.py       nettoyage et variables dérivées
 │   ├── pipeline.py        orchestration de la collecte
-│   ├── sql_local.py       analyses SQL dans SQLite
-│   └── rapport_cml.py     rapport automatique
-├── aws/                   S3, Glue, Athena
-├── data/echantillon/      3 000 signalements réels et le catalogue des fuites (démo, tests)
+│   ├── visualisation.py   graphiques
+│   ├── sql_local.py       requêtes SQL dans SQLite
+│   └── rapport_cml.py     rapport publié par CML
+├── aws/                   envoyer_s3.py, glue_catalogue.py, athena_executer.py, athena_requetes.sql
+├── data/echantillon/      3 000 vrais signalements et le catalogue des fuites (démo, tests)
 ├── data/reference/        instantané StatCan, au cas où l'API ne répond pas
-├── docs/                  dossier de conception, rapport, présentation, figures
-├── modeles/               modèle de triage entraîné (utilisé par le consommateur Kafka)
-├── rapports/              métriques, tableaux de résultats, rapport CML
-├── tests/                 tests unitaires et tests anti-fuite de données
-├── docker-compose.yml     Kafka + producteur + consommateur
-└── .github/workflows/     CI (tests, Kafka) et collecte hebdomadaire
+├── docs/                  dossier de conception, rapport, présentation, figures, schéma
+├── rapports/              bilan de collecte, résultats SQL, rapport CML
+├── tests/                 tests (nettoyage, scraping, Kafka, S3 simulé)
+├── docker-compose.yml     Kafka + producer + consumer
+└── .github/workflows/     ci.yaml et cml.yaml
 ```
 
 ## Éthique et limites
 
 - Aucune donnée personnelle : le Centre antifraude publie des signalements anonymisés, et le catalogue des fuites ne contient aucune adresse.
-- Ce sont des fraudes **signalées**. Beaucoup de victimes ne signalent rien, et la baisse des signalements depuis 2021 ne veut pas forcément dire qu'il y a moins de fraudes.
-- Les modèles servent au triage et à la prévention. Ils ne doivent pas servir à juger une personne.
+- Ce sont des fraudes signalées. Beaucoup de victimes ne signalent rien, donc la baisse depuis 2021 ne veut pas forcément dire qu'il y a moins de fraudes.
+- Le Centre antifraude n'inscrit aucun montant perdu pour les fraudes d'identité. On ne peut pas mesurer leur coût avec ce fichier.
 
 ## Licences des données
 
 - Centre antifraude du Canada : [Licence du gouvernement ouvert – Canada](https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada)
 - Statistique Canada : [Licence ouverte de Statistique Canada](https://www.statcan.gc.ca/fr/reference/licence)
-- Have I Been Pwned : catalogue public, [Creative Commons Attribution 4.0](https://haveibeenpwned.com/API/v3#License)
+- Have I Been Pwned : [Creative Commons Attribution 4.0](https://haveibeenpwned.com/API/v3#License)

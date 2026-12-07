@@ -10,6 +10,7 @@ exécute les requêtes d'analyse. Les mêmes questions sont posées dans Athena
 from __future__ import annotations
 
 import sqlite3
+from contextlib import closing
 
 import pandas as pd
 
@@ -54,8 +55,9 @@ def charger(connexion: sqlite3.Connection) -> None:
 
 def main() -> None:
     chemin = config.TRAITE / "fraude.db"
-    with sqlite3.connect(chemin) as connexion:
+    with closing(sqlite3.connect(chemin)) as connexion:
         charger(connexion)
+        connexion.commit()
         sorties = []
         for nom, sql in REQUETES.items():
             resultat = pd.read_sql_query(sql, connexion)

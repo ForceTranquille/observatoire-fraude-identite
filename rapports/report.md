@@ -1,44 +1,30 @@
-# Rapport automatique : fraude et vol d'identité
+# Rapport de collecte : fraude et vol d'identité
+_Généré le 2026-12-07 05:09 UTC en local._
 
-_Généré le 2026-12-07 04:59 UTC par GitHub Actions._
+## Sources
 
-## Collecte
+| Source | Type | Volume | Origine |
+|---|---|---|---|
+| Centre antifraude du Canada | Fichier CSV | 350 361 signalements (2021-01-02 au 2025-09-29) | fichier_local |
+| Statistique Canada | API | 660 valeurs (2011 à 2025) | instantane |
+| Catalogue des fuites | API | 1000 fuites, dont 474 exposant l'identité | copie_brute |
+| Site du Centre antifraude | Scraping | 81 fiches, 57 nouvelles | copie_brute |
 
-- Signalements CAFC : **350 361** (2021-01-02 au 2025-09-29)
+## Chiffres clés
 
-- Atteintes à l'identité : **145 151** (41.4%)
+- Atteintes à l'identité : 145 151 (41.4% des signalements)
+- Victimes : 227 411, tentatives : 114 810
+- Pertes déclarées : 2.69 milliard $
+- Signalements au Québec : 71 813
 
-- Fuites de données vérifiées : 1000
+![Signalements mensuels](../docs/figures/01_signalements_mensuels.png)
 
-- Statistiques policières : 660 valeurs
+## Par année
 
-- Pages scrapées : 81 fiches, 57 nouvelles
-
-## Triage : atteinte à l'identité ?
-
-| Modèle | Exactitude équilibrée | Précision | Rappel | F1 | AUC |
-|---|---|---|---|---|---|
-| Référence naïve (classe la plus fréquente) | 0.500 | 0.000 | 0.000 | 0.000 | 0.500 |
-| Régression logistique | 0.815 | 0.703 | 0.843 | 0.766 | 0.889 |
-| Gradient boosting (arbres) | 0.835 | 0.753 | 0.832 | 0.790 | 0.906 |
-
-![triage](../docs/figures/04_triage_modeles.png)
-
-## Perte d'argent chez les victimes
-
-| Modèle | Exactitude équilibrée | Précision | Rappel | F1 | AUC |
-|---|---|---|---|---|---|
-| Référence naïve (classe la plus fréquente) | 0.500 | 0.000 | 0.000 | 0.000 | 0.500 |
-| Régression logistique | 0.893 | 0.829 | 0.948 | 0.884 | 0.951 |
-| Gradient boosting (arbres) | 0.895 | 0.830 | 0.950 | 0.886 | 0.955 |
-
-## Prévision hebdomadaire (erreur absolue moyenne, en signalements)
-
-- semaine_precedente : MAE 53.68, RMSE 65.37
-- moyenne_4_semaines : MAE 55.1, RMSE 68.96
-- ridge_sans_fuites : MAE 48.41, RMSE 61.12
-- ridge_avec_fuites : MAE 57.28, RMSE 71.14
-
-![prevision](../docs/figures/08_prevision_hebdomadaire.png)
-
-## Regroupement : 4 groupes de fraudes
+| Année | Signalements | Atteintes à l'identité | Part |
+|---|---|---|---|
+| 2021 | 107 796 | 48 780 | 45.3% |
+| 2022 | 93 091 | 40 236 | 43.2% |
+| 2023 | 64 016 | 24 813 | 38.8% |
+| 2024 | 51 728 | 18 379 | 35.5% |
+| 2025 | 33 730 | 12 943 | 38.4% |

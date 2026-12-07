@@ -1,22 +1,27 @@
 """Étape AWS 1 : déposer les données dans S3.
 
-Structure du bucket (la même que dans le laboratoire Glue du cours) :
+Deux buckets, comme au cours (S3_C71_input / S3_C71_output) :
 
-    s3://<bucket>/raw/        copies brutes (CSV du CAFC, JSON des fuites, HTML)
-    s3://<bucket>/curated/    tables nettoyées en Parquet, partitionnées par année
-    s3://<bucket>/flux/       lots JSON Lines écrits par le consommateur Kafka
-    s3://<bucket>/athena/     résultats des requêtes Athena
+    s3://observatoire-fraude-identite-input/
+        raw/        copies brutes (CSV du CAFC, JSON des fuites, pages HTML)
+        curated/    tables nettoyées en Parquet (signalements partitionnés par année)
+        flux/       lots JSON Lines écrits par le consumer Kafka
+    s3://observatoire-fraude-identite-output/
+        athena/     résultats des requêtes Athena
 
 Les identifiants AWS viennent de l'environnement (aws configure, variables
-AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY ou rôle IAM). Rien n'est écrit dans
-le code.
+AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY ou rôle IAM). Rien n'est écrit
+dans le code. Les buckets sont créés privés, versionnés et refusent les
+connexions sans TLS.
 
-    python aws/envoyer_s3.py --bucket s3-c71-fraude-<nom> --region us-east-1
+    python aws/envoyer_s3.py
+    python aws/envoyer_s3.py --bucket-input mon-autre-nom-input --sans-brut
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import sys
 import tempfile
@@ -40,34 +45,60 @@ TABLES = {
 }
 
 
-def creer_bucket(s3, bucket: str, region: str) -> None:
+def creer_bucket(s3, bucket: str, region: str, tls_obligatoire: bool = True) -> None:
     try:
         s3.head_bucket(Bucket=bucket)
         log.info("Bucket existant : %s", bucket)
         return
-    except ClientError:
-        pass
+    except ClientError as erreur:
+        code = erreur.response.get("Error", {}).get("Code")
+        if code not in ("404", "NoSuchBucket"):
+            # 403 : le nom est pris par un autre compte AWS. On s'arrête net.
+            raise RuntimeError(f"Bucket {bucket} inaccessible ({code}) : choisissez un autre nom") from erreur
     options = {} if region == "us-east-1" else {"CreateBucketConfiguration": {"LocationConstraint": region}}
     s3.create_bucket(Bucket=bucket, **options)
     s3.put_public_access_block(Bucket=bucket, PublicAccessBlockConfiguration={
         "BlockPublicAcls": True, "IgnorePublicAcls": True,
         "BlockPublicPolicy": True, "RestrictPublicBuckets": True})
     s3.put_bucket_versioning(Bucket=bucket, VersioningConfiguration={"Status": "Enabled"})
-    log.info("Bucket créé (privé, versionné) : %s", bucket)
+    if not tls_obligatoire:  # seulement pour les tests avec un faux S3 en HTTP
+        log.info("Bucket créé (privé, versionné) : %s", bucket)
+        return
+    s3.put_bucket_policy(Bucket=bucket, Policy=json.dumps({
+        "Version": "2012-10-17",
+        "Statement": [{
+            "Sid": "RefuserSansTLS", "Effect": "Deny", "Principal": "*", "Action": "s3:*",
+            "Resource": [f"arn:aws:s3:::{bucket}", f"arn:aws:s3:::{bucket}/*"],
+            "Condition": {"Bool": {"aws:SecureTransport": "false"}},
+        }],
+    }))
+    log.info("Bucket créé (privé, versionné, TLS obligatoire) : %s", bucket)
+
+
+def vider_prefixe(s3, bucket: str, prefixe: str) -> None:
+    """Supprime les anciens fichiers d'une table avant de la renvoyer.
+
+    Sans ça, chaque envoi ajouterait des fichiers Parquet à côté des anciens
+    et Athena compterait les lignes en double.
+    """
+    pages = s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=prefixe)
+    for page in pages:
+        objets = [{"Key": o["Key"]} for o in page.get("Contents", [])]
+        if objets:
+            s3.delete_objects(Bucket=bucket, Delete={"Objects": objets})
 
 
 def envoyer_dossier(s3, local: Path, bucket: str, prefixe: str) -> int:
     n = 0
     for fichier in sorted(p for p in local.rglob("*") if p.is_file()):
-        cle = f"{prefixe}/{fichier.relative_to(local).as_posix()}"
-        s3.upload_file(str(fichier), bucket, cle)
+        s3.upload_file(str(fichier), bucket, f"{prefixe}/{fichier.relative_to(local).as_posix()}")
         n += 1
     log.info("%d fichiers -> s3://%s/%s/", n, bucket, prefixe)
     return n
 
 
 def envoyer_tables(s3, bucket: str) -> None:
-    """Réécrit chaque table en Parquet partitionné, puis l'envoie dans curated/."""
+    """Réécrit chaque table en Parquet, puis remplace sa version dans curated/."""
     with tempfile.TemporaryDirectory() as tmp:
         for table, partitions in TABLES.items():
             source = config.TRAITE / f"{table}.parquet"
@@ -80,29 +111,34 @@ def envoyer_tables(s3, bucket: str) -> None:
                     df[col] = df[col].dt.strftime("%Y-%m-%d")
             dossier = Path(tmp) / table
             if partitions:
-                df.to_parquet(dossier, partition_cols=partitions, index=False)
+                # Noms de fichiers fixes (part-0.parquet) au lieu d'un UUID aléatoire
+                df.to_parquet(dossier, partition_cols=partitions, index=False,
+                              basename_template="part-{i}.parquet")
             else:
                 dossier.mkdir(parents=True)
                 df.to_parquet(dossier / f"{table}.parquet", index=False)
+            vider_prefixe(s3, bucket, f"curated/{table}/")
             envoyer_dossier(s3, dossier, bucket, f"curated/{table}")
 
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s : %(message)s")
     p = argparse.ArgumentParser()
-    p.add_argument("--bucket", required=True)
-    p.add_argument("--region", default="us-east-1")
+    p.add_argument("--bucket-input", default=config.S3_BUCKET_INPUT)
+    p.add_argument("--bucket-output", default=config.S3_BUCKET_OUTPUT)
+    p.add_argument("--region", default=config.AWS_REGION)
     p.add_argument("--sans-brut", action="store_true", help="ne pas envoyer data/brut (75 Mo)")
     args = p.parse_args()
 
     s3 = boto3.client("s3", region_name=args.region)
-    creer_bucket(s3, args.bucket, args.region)
+    creer_bucket(s3, args.bucket_input, args.region)
+    creer_bucket(s3, args.bucket_output, args.region)
     if not args.sans_brut and config.BRUT.exists():
-        envoyer_dossier(s3, config.BRUT, args.bucket, "raw")
-    envoyer_tables(s3, args.bucket)
+        envoyer_dossier(s3, config.BRUT, args.bucket_input, "raw")
+    envoyer_tables(s3, args.bucket_input)
     flux = config.DONNEES / "flux"
     if flux.exists():
-        envoyer_dossier(s3, flux, args.bucket, "flux")
+        envoyer_dossier(s3, flux, args.bucket_input, "flux")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
-# Kafka (mode KRaft, sans Zookeeper) + producteur + consommateur.
+# Kafka (mode KRaft, sans Zookeeper) + producer + consumer.
 #
 #   docker compose up -d kafka
-#   docker compose run --rm producteur
-#   docker compose run --rm consommateur
+#   docker compose run --rm producer
+#   docker compose run --rm consumer
 #
 # Le cours utilise Kafka avec Zookeeper; les versions récentes de Kafka n'en
 # ont plus besoin (KRaft gère lui-même les métadonnées). Le principe reste le
@@ -13,7 +13,7 @@ services:
     image: apache/kafka:3.9.1
     container_name: kafka
     ports:
-      - "9092:9092"
+      - "127.0.0.1:9092:9092"   # accessible seulement depuis la machine locale
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
@@ -34,7 +34,7 @@ services:
       timeout: 10s
       retries: 20
 
-  producteur:
+  producer:
     build:
       context: .
       dockerfile: docker/Dockerfile
@@ -45,9 +45,9 @@ services:
       KAFKA_BOOTSTRAP: kafka:29092
     volumes:
       - ./data:/app/data
-    command: ["python", "-m", "fraude.streaming.producteur", "--vitesse", "0", "--limite", "5000"]
+    command: ["python", "-m", "fraude.streaming.producer", "--vitesse", "0", "--limite", "5000"]
 
-  consommateur:
+  consumer:
     build:
       context: .
       dockerfile: docker/Dockerfile
@@ -58,6 +58,5 @@ services:
       KAFKA_BOOTSTRAP: kafka:29092
     volumes:
       - ./data:/app/data
-      - ./modeles:/app/modeles
       - ./rapports:/app/rapports
-    command: ["python", "-m", "fraude.streaming.consommateur", "--max-messages", "5000", "--attente-max", "30"]
+    command: ["python", "-m", "fraude.streaming.consumer", "--max-messages", "5000", "--attente-max", "30"]

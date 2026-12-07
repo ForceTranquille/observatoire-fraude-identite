@@ -5,29 +5,22 @@ flowchart LR
         A3["API<br/>Catalogue des fuites<br/>de données"]
         A4["Scraping<br/>Site du Centre antifraude<br/>index A-Z et nouvelles"]
     end
-    subgraph C["Collecte Python"]
+    subgraph C["Collecte Python (main.py)"]
         B1["Vérif. robots.txt<br/>délai entre requêtes"]
         B2["Copies brutes<br/>data/brut"]
-        B3["Nettoyage<br/>et enrichissement"]
+        B3["Nettoyage<br/>(pandas)"]
         B4[("DataFrames<br/>Parquet")]
+        B5["Graphiques<br/>SQL local"]
     end
-    subgraph K["Flux Kafka (Docker)"]
-        K1["Producteur"] --> K2{{"Broker<br/>fraude.signalements<br/>fraude.fuites"}} --> K3["Consommateur<br/>triage en direct"]
+    subgraph K["Kafka (Docker)"]
+        K1["producer.py"] --> K2{{"Broker<br/>fraude.signalements<br/>fraude.fuites"}} --> K3["consumer.py<br/>compteurs + lots JSON"]
         K3 --> K4{{"fraude.alertes"}}
     end
     subgraph W["AWS"]
-        W1[("S3<br/>raw / curated / flux")] --> W2["Glue<br/>crawler planifié"] --> W3["Athena<br/>SQL"]
+        W1[("S3<br/>observatoire-fraude-identite-input<br/>raw / curated / flux")] --> W2["Glue<br/>c71-s3-crawler<br/>c71_glue_db"] --> W3["Athena<br/>SQL"] --> W4[("S3<br/>observatoire-fraude-identite-output")]
     end
-    subgraph M["Modèles prédictifs"]
-        M1["Classification<br/>triage, perte"]
-        M2["Série temporelle<br/>prévision hebdo"]
-        M3["K-means<br/>profils de fraude"]
-    end
-    A1 & A2 & A3 & A4 --> B1 --> B2 --> B3 --> B4
+    A1 & A2 & A3 & A4 --> B1 --> B2 --> B3 --> B4 --> B5
     B4 --> K1
     B4 --> W1
     K3 --> W1
-    B4 --> M1 & M2 & M3
-    M1 -- "modèle .joblib" --> K3
-    G["GitHub Actions<br/>collecte hebdo + CML"] -.-> C
-    G -.-> M
+    G["GitHub Actions<br/>cml.yaml chaque lundi"] -.-> C

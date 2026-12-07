@@ -1,4 +1,0 @@
-modele,exactitude,exactitude_equilibree,precision,rappel,f1,auc_roc
-Référence naïve (classe la plus fréquente),0.5486,0.5,0.0,0.0,0.0,0.5
-Régression logistique,0.8879,0.8932,0.8285,0.9477,0.8841,0.9506
-Gradient boosting (arbres),0.8897,0.895,0.8301,0.9501,0.8861,0.9551

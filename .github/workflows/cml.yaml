@@ -1,0 +1,61 @@
+name: pratique CICD - collecte hebdomadaire
+
+on:
+  schedule:
+    - cron: "17 10 * * 1"   # chaque lundi, 10 h 17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collecte
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AWS_CONFIGURE: ${{ secrets.AWS_ACCESS_KEY_ID != '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: iterative/setup-cml@v2
+      - run: pip install -r requirements.txt
+
+      - name: cml_run
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Workflow : collecte, DataFrames, graphiques, SQL et rapport
+          python main.py
+          cat sortie.txt
+          # Rapport CML publié en commentaire sur le commit
+          cml comment create --target=commit rapports/report.md || echo "Commentaire CML non publié"
+
+      - name: Envoi dans S3 et Glue (seulement si les secrets AWS existent)
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
+        if: env.AWS_CONFIGURE == 'true'
+        run: |
+          python aws/envoyer_s3.py --sans-brut
+          python aws/glue_catalogue.py
+
+      - name: Pousser les résultats
+        run: |
+          git config user.name "Rabi"
+          git config user.email "42352770+ForceTranquille@users.noreply.github.com"
+          git add rapports docs/figures sortie.txt
+          if git diff --cached --quiet; then
+            echo "Aucun changement"
+          else
+            git commit -m "Mise à jour hebdomadaire des données"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

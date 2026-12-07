@@ -1,7 +1,7 @@
 [project]
 name = "observatoire-fraude-identite"
 version = "1.0.0"
-description = "Pipeline de collecte et modèles prédictifs sur la fraude et le vol d'identité au Canada"
+description = "Pipeline de collecte de données sur la fraude et le vol d'identité au Canada"
 authors = [{ name = "Rabi" }]
 requires-python = ">=3.11"
 

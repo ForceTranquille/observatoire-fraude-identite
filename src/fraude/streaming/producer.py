@@ -1,4 +1,4 @@
-"""Producteur Kafka.
+"""Producteur Kafka (producer).
 
 Il publie deux flux :
 - fraude.signalements : les signalements du CAFC, rejoués dans l'ordre des
@@ -7,7 +7,7 @@ Il publie deux flux :
 - fraude.fuites : la dernière fuite de données du catalogue public,
   interrogée à intervalle régulier (vrai flux en direct).
 
-    python -m fraude.streaming.producteur --vitesse 200 --limite 5000
+    python -m fraude.streaming.producer --vitesse 200 --limite 5000
 """
 
 from __future__ import annotations
@@ -30,10 +30,10 @@ except ImportError:
 from fraude import config
 from fraude.collecte import api_fuites
 
-log = logging.getLogger("fraude.producteur")
+log = logging.getLogger("fraude.producer")
 
 CHAMPS = ["identifiant", "date_recue", "canal", "province", "categorie", "methode", "genre",
-          "langue", "tranche_age", "type_plainte"]
+          "langue", "tranche_age", "type_plainte", "nb_victimes", "perte"]
 
 
 def connecter(serveur: str, essais: int = 30) -> KafkaProducer:
@@ -63,34 +63,34 @@ def charger_signalements() -> pd.DataFrame:
     return nettoyage.nettoyer(brut)[CHAMPS]
 
 
-def publier_signalements(producteur: KafkaProducer, vitesse: float, limite: int | None) -> int:
+def publier_signalements(producer: KafkaProducer, vitesse: float, limite: int | None) -> int:
     df = charger_signalements().sort_values("date_recue")
     if limite:
         df = df.tail(limite)
     pause = 1.0 / vitesse if vitesse > 0 else 0
     for n, ligne in enumerate(df.itertuples(index=False), start=1):
         message = ligne._asdict()
-        producteur.send(config.TOPIC_SIGNALEMENTS, key=message["province"], value=message)
+        producer.send(config.TOPIC_SIGNALEMENTS, key=message["province"], value=message)
         if n % 1000 == 0:
             log.info("%d signalements publiés", n)
         if pause:
             time.sleep(pause)
-    producteur.flush()
+    producer.flush()
     return len(df)
 
 
-def publier_derniere_fuite(producteur: KafkaProducer) -> None:
+def publier_derniere_fuite(producer: KafkaProducer) -> None:
     try:
         fuite = api_fuites.derniere_fuite()
     except Exception as erreur:  # noqa: BLE001
         log.warning("Catalogue des fuites injoignable : %s", erreur)
         return
-    producteur.send(config.TOPIC_FUITES, key=fuite.nom, value={
+    producer.send(config.TOPIC_FUITES, key=fuite.nom, value={
         "nom": fuite.nom, "date_fuite": fuite.date_fuite, "date_ajout": fuite.date_ajout,
         "comptes_exposes": fuite.comptes_exposes, "types_donnees": list(fuite.types_donnees),
         "expose_identite": fuite.expose_identite,
     })
-    producteur.flush()
+    producer.flush()
     log.info("Fuite publiée : %s (%d comptes)", fuite.nom, fuite.comptes_exposes)
 
 
@@ -103,12 +103,12 @@ def main() -> None:
     p.add_argument("--sans-fuites", action="store_true", help="ne pas interroger le catalogue des fuites")
     args = p.parse_args()
 
-    producteur = connecter(args.serveur)
+    producer = connecter(args.serveur)
     if not args.sans_fuites:
-        publier_derniere_fuite(producteur)
-    total = publier_signalements(producteur, args.vitesse, args.limite)
+        publier_derniere_fuite(producer)
+    total = publier_signalements(producer, args.vitesse, args.limite)
     log.info("Terminé : %d signalements publiés sur %s", total, config.TOPIC_SIGNALEMENTS)
-    producteur.close()
+    producer.close()
 
 
 if __name__ == "__main__":

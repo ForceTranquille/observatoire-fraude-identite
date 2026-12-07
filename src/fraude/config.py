@@ -26,6 +26,8 @@ STATCAN_WDS = "https://www150.statcan.gc.ca/t1/wds/rest"
 STATCAN_TABLE = 35100177  # Statistiques des crimes fondés sur l'affaire
 STATCAN_INFRACTIONS = {223: "Vol d'identité", 224: "Fraude à l'identité"}
 STATCAN_STATISTIQUES = {1: "nombre_affaires", 2: "taux_100k"}
+# Identifiants des membres de la dimension Géographie, vérifiés avec
+# getCubeMetadata. La collecte revérifie les noms à chaque exécution.
 STATCAN_GEOS = {
     1: "Canada",
     9: "Québec",
@@ -37,6 +39,12 @@ STATCAN_GEOS = {
     2: "Terre-Neuve-et-Labrador",
     4: "Île-du-Prince-Édouard",
     5: "Nouvelle-Écosse",
+    7: "Nouveau-Brunswick",
+}
+# Début du nom officiel attendu pour chaque membre (en français).
+STATCAN_NOMS_ATTENDUS = {
+    1: "Canada", 9: "Québec [24]", 14: "Montréal", 11: "Québec, Québec", 12: "Sherbrooke",
+    13: "Trois-Rivières", 10: "Saguenay", 2: "Terre-Neuve", 4: "Île-du-Prince", 5: "Nouvelle-Écosse",
     7: "Nouveau-Brunswick",
 }
 
@@ -67,6 +75,17 @@ KAFKA_BOOTSTRAP = "localhost:9092"
 TOPIC_SIGNALEMENTS = "fraude.signalements"
 TOPIC_FUITES = "fraude.fuites"
 TOPIC_ALERTES = "fraude.alertes"
+
+# AWS : mêmes conventions que les laboratoires du cours
+# (bucket d'entrée et bucket de sortie, base et crawler Glue, rôle du labo).
+S3_BUCKET_INPUT = "observatoire-fraude-identite-input"
+S3_BUCKET_OUTPUT = "observatoire-fraude-identite-output"
+GLUE_DATABASE = "c71_glue_db"
+GLUE_CRAWLER = "c71-s3-crawler"
+GLUE_WORKFLOW = "c71-glue-workflow"
+GLUE_TRIGGER = "c71-glue-trigger"
+GLUE_ROLE = "CapstoneGlueRole"
+AWS_REGION = "us-east-1"
 
 
 def preparer_dossiers() -> None:

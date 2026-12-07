@@ -1,0 +1,4 @@
+Signalements collectés : 350361
+Atteintes à l'identité : 145151
+Sources : cafc, statcan, fuites, scraping
+Sources manquantes : aucune

@@ -1,4 +1,4 @@
-# Image commune au producteur et au consommateur.
+# Image commune à producer.py et consumer.py.
 FROM python:3.12-slim
 
 WORKDIR /app
@@ -11,4 +11,4 @@ COPY src ./src
 COPY data/echantillon ./data/echantillon
 COPY data/reference ./data/reference
 
-CMD ["python", "-m", "fraude.streaming.producteur"]
+CMD ["python", "-m", "fraude.streaming.producer"]
