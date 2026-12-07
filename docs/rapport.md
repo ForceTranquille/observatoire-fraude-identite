@@ -67,7 +67,15 @@ Les mêmes analyses tournent dans SQLite (`python -m fraude.sql_local`, résulta
 
 ## 8. Kafka
 
-`producer.py` rejoue les signalements dans l'ordre des dates et publie la dernière fuite du catalogue. `consumer.py` s'abonne aux topics, valide chaque message, tient des compteurs par province et par catégorie, publie une alerte dans `fraude.alertes` pour chaque atteinte à l'identité et écrit les messages en lots JSON Lines, prêts pour S3. Le test automatique de GitHub Actions fait passer 2 000 vrais signalements dans un vrai Kafka à chaque envoi de code.
+`producer.py` rejoue les signalements dans l'ordre des dates et publie la dernière fuite du catalogue. `consumer.py` s'abonne aux topics, valide chaque message, tient des compteurs par province et par catégorie, publie une alerte dans `fraude.alertes` pour chaque atteinte à l'identité et écrit les messages en lots JSON Lines, prêts pour S3. Le test automatique de GitHub Actions fait passer 2 000 vrais signalements dans un vrai Kafka à chaque envoi de code. Résultat du passage du 7 décembre 2026 :
+
+| Mesure | Valeur |
+|---|---|
+| Signalements consommés | 2 000 |
+| Messages rejetés | 0 |
+| Débit | 536 messages par seconde |
+| Alertes d'identité publiées dans `fraude.alertes` | 835 |
+| Victimes / signalements avec perte | 1 325 / 529 |
 
 ## 9. AWS
 
