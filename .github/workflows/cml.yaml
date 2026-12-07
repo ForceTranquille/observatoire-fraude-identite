@@ -1,4 +1,4 @@
-name: pratique CICD - collecte hebdomadaire
+name: pratique CICD - chaîne CI de la collecte
 
 on:
   schedule:
@@ -28,6 +28,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: cml_run
+        id: cml_run
         env:
           REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -36,6 +37,32 @@ jobs:
           cat sortie.txt
           # Rapport CML publié en commentaire sur le commit
           cml comment create --target=commit rapports/report.md || echo "Commentaire CML non publié"
+
+      # Étape 5 de la chaîne CI : notification.
+      # Le rapport s'affiche dans le résumé de l'exécution (onglet Actions).
+      # Si le workflow échoue, GitHub envoie un courriel à la personne qui a
+      # modifié l'horaire en dernier (ou qui a lancé l'exécution à la main).
+      - name: Notification (résumé de l'exécution)
+        if: always()
+        run: |
+          if [ "${{ steps.cml_run.outcome }}" = "success" ]; then
+            cat rapports/report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "La collecte a échoué : aucun rapport produit." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # Étape 6 de la chaîne CI : sortie. Le livrable est un artefact
+      # téléchargeable depuis l'onglet Actions (données, graphiques, rapports).
+      - name: Livrable (artefact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: livrable-collecte-${{ github.run_number }}
+          path: |
+            data/traite/*.parquet
+            docs/figures/
+            rapports/
+            sortie.txt
+          retention-days: 30
 
       - name: Envoi dans S3 et Glue (seulement si les secrets AWS existent)
         env:
