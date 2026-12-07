@@ -1,5 +1,5 @@
 # Rapport de collecte : fraude et vol d'identité
-_Généré le 2026-12-07 05:16 UTC par GitHub Actions._
+_Généré le 2026-12-07 23:48 UTC par GitHub Actions._
 
 ## Sources
 
@@ -7,7 +7,7 @@ _Généré le 2026-12-07 05:16 UTC par GitHub Actions._
 |---|---|---|---|
 | Centre antifraude du Canada | Fichier CSV | 350 361 signalements (2021-01-02 au 2025-09-29) | telechargement |
 | Statistique Canada | API | 660 valeurs (2011 à 2025) | api |
-| Catalogue des fuites | API | 1000 fuites, dont 474 exposant l'identité | api |
+| Catalogue des fuites | API | 1001 fuites, dont 475 exposant l'identité | api |
 | Site du Centre antifraude | Scraping | 81 fiches, 57 nouvelles | site |
 
 ## Chiffres clés
