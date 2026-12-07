@@ -1,5 +1,5 @@
 # Rapport de collecte : fraude et vol d'identité
-_Généré le 2026-12-07 23:48 UTC par GitHub Actions._
+_Généré le 2026-12-07 23:49 UTC par GitHub Actions._
 
 ## Sources
 
