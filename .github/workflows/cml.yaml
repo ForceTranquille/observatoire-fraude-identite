@@ -1,6 +1,17 @@
 name: pratique CICD - chaîne CI de la collecte
 
+# Étape 3 de la chaîne CI : déclenchement.
+# Comme le cml.yaml du cours, chaque push sur main lance la collecte. Le push du
+# robot (étape « Pousser les résultats ») se fait avec GITHUB_TOKEN : GitHub ne
+# relance pas de workflow pour ce push, donc il n'y a pas de boucle.
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "rapports/**"
+      - "docs/**"
+      - "sortie.txt"
+      - "**.md"
   schedule:
     - cron: "17 10 * * 1"   # chaque lundi, 10 h 17 UTC
   workflow_dispatch:
@@ -32,16 +43,22 @@ jobs:
         env:
           REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Workflow : collecte, DataFrames, graphiques, SQL et rapport
+          # Étape 4 de la chaîne CI : build. Collecte, DataFrames, graphiques, SQL et rapport
           python main.py
           cat sortie.txt
-          # Rapport CML publié en commentaire sur le commit
-          cml comment create --target=commit rapports/report.md || echo "Commentaire CML non publié"
+          # Rapport CML publié en commentaire sur le commit, avec le message de
+          # sortie.txt à la fin, comme dans le cml.yaml du cours
+          cp rapports/report.md commentaire.md
+          echo "## Message:" >> commentaire.md
+          echo '```' >> commentaire.md
+          cat sortie.txt >> commentaire.md
+          echo '```' >> commentaire.md
+          cml comment create --target=commit commentaire.md || echo "Commentaire CML non publié"
 
       # Étape 5 de la chaîne CI : notification.
       # Le rapport s'affiche dans le résumé de l'exécution (onglet Actions).
       # Si le workflow échoue, GitHub envoie un courriel à la personne qui a
-      # modifié l'horaire en dernier (ou qui a lancé l'exécution à la main).
+      # poussé (ou, pour l'exécution du lundi, à celle qui a réglé l'horaire).
       - name: Notification (résumé de l'exécution)
         if: always()
         run: |
@@ -82,7 +99,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Aucun changement"
           else
-            git commit -m "Mise à jour hebdomadaire des données"
-            git pull --rebase origin main
+            git commit -m "Mise à jour des données"
+            git pull --rebase -X theirs origin main
             git push origin HEAD:main
           fi

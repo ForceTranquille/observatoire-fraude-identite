@@ -75,7 +75,7 @@ def nettoyer(brut: pd.DataFrame) -> pd.DataFrame:
     df["a_perte"] = df["perte"] > 0
     df["annee"] = df["date_recue"].dt.year
     df["mois"] = df["date_recue"].dt.month
-    df["jour_semaine"] = df["date_recue"].dt.dayofweek
+    df["jour_semaine"] = df["date_recue"].dt.day_of_week
     df["semaine"] = df["date_recue"].dt.to_period("W-SUN").dt.start_time
 
     df.attrs["lignes_retirees"] = avant - len(df)

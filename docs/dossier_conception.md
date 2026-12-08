@@ -129,9 +129,9 @@ Le projet suit la chaîne CI vue en cours. Ici, le livrable, ce sont les donnée
 |---|---|
 | ① Pull / checkout | Je récupère la dernière version de la branche `main` (`git pull`), qui contient aussi les résultats poussés par le workflow du lundi |
 | ② Push / check-in | J'envoie mes changements sur GitHub (`git push`) |
-| ③ Le serveur CI est averti | GitHub Actions réagit à l'événement `push` (`ci.yaml`) ou à l'horaire du lundi 10 h 17 UTC (`cml.yaml`). C'est un déclenchement par événement : pas besoin d'interroger le dépôt régulièrement (*polling*), comme le ferait un Jenkins configuré en *Poll SCM* |
+| ③ Le serveur CI est averti | GitHub Actions réagit à l'événement `push` sur `main` (`ci.yaml` et `cml.yaml`, comme le `cml.yaml` du cours) et, pour la collecte, à l'horaire du lundi 10 h 17 UTC. C'est un déclenchement par événement : pas besoin d'interroger le dépôt régulièrement (*polling*), comme le ferait un Jenkins configuré en *Poll SCM* |
 | ④ Build | Sur une machine Ubuntu : installation des dépendances, tests (`pytest`), pipeline complet (`python main.py`) et test de Kafka dans Docker |
-| ⑤ Notification | CML publie le rapport en commentaire sur le commit, le rapport s'affiche dans le résumé de l'exécution, et GitHub m'envoie un courriel si le workflow échoue (à moi, puisque c'est moi qui ai réglé l'horaire) |
+| ⑤ Notification | CML publie le rapport en commentaire sur le commit, le rapport s'affiche dans le résumé de l'exécution, et GitHub m'envoie un courriel si le workflow échoue (à la personne qui a poussé, ou à moi pour l'exécution du lundi, puisque c'est moi qui ai réglé l'horaire) |
 | ⑥ Sortie : livrable | L'artefact `livrable-collecte-N` (données Parquet, graphiques, rapports, `sortie.txt`) se télécharge pendant 30 jours depuis l'onglet Actions |
 
 ### Les outils de la chaîne

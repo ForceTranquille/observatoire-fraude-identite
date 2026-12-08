@@ -19,3 +19,7 @@ venv/
 # Système
 .DS_Store
 Thumbs.db
+
+# Éditeurs
+.idea/
+.vscode/
