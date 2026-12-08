@@ -1,0 +1,1858 @@
+date_recue,categorie,province,type_plainte
+2025-03-01,Phishing,Inconnu,Attempt
+2025-03-01,Phishing,Inconnu,Attempt
+2025-03-01,Phishing,Inconnu,Attempt
+2025-03-01,Phishing,Inconnu,Attempt
+2025-03-01,Phishing,Ontario,Attempt
+2025-03-01,Identity Fraud,Alberta,Victim
+2025-03-01,Personal Info,Inconnu,Victim
+2025-03-01,Phishing,Inconnu,Attempt
+2025-03-01,Phishing,Ontario,Attempt
+2025-03-01,Personal Info,Inconnu,Attempt
+2025-03-01,Phishing,Ontario,Attempt
+2025-03-01,Identity Fraud,Ontario,Victim
+2025-03-01,Personal Info,Inconnu,Attempt
+2025-03-01,Phishing,Ontario,Attempt
+2025-03-01,Identity Fraud,Ontario,Victim
+2025-03-01,Identity Fraud,Ontario,Victim
+2025-03-01,Phishing,Ontario,Attempt
+2025-03-01,Identity Fraud,Ontario,Victim
+2025-03-01,Identity Fraud,Ontario,Victim
+2025-03-01,Phishing,Ontario,Attempt
+2025-03-01,Identity Fraud,Inconnu,Victim
+2025-03-01,Phishing,Ontario,Attempt
+2025-03-01,Identity Fraud,Ontario,Victim
+2025-03-01,Phishing,Ontario,Attempt
+2025-03-01,Phishing,Ontario,Attempt
+2025-03-01,Phishing,Ontario,Attempt
+2025-03-01,Phishing,Inconnu,Attempt
+2025-03-01,Identity Fraud,Colombie-Britannique,Victim
+2025-03-01,Phishing,Colombie-Britannique,Attempt
+2025-03-01,Phishing,Inconnu,Attempt
+2025-03-01,Phishing,Inconnu,Attempt
+2025-03-01,Identity Fraud,Ontario,Victim
+2025-03-01,Phishing,Colombie-Britannique,Attempt
+2025-03-01,Phishing,Ontario,Attempt
+2025-03-01,Phishing,Inconnu,Attempt
+2025-03-01,Phishing,Ontario,Attempt
+2025-03-01,Phishing,Ontario,Attempt
+2025-03-02,Identity Fraud,Inconnu,Victim
+2025-03-02,Identity Fraud,Inconnu,Victim
+2025-03-02,Identity Fraud,Québec,Victim
+2025-03-02,Phishing,Québec,Attempt
+2025-03-02,Identity Fraud,Québec,Victim
+2025-03-02,Phishing,Alberta,Attempt
+2025-03-02,Identity Fraud,Saskatchewan,Victim
+2025-03-02,Phishing,Inconnu,Attempt
+2025-03-02,Identity Fraud,Ontario,Victim
+2025-03-02,Phishing,Inconnu,Attempt
+2025-03-02,Identity Fraud,Québec,Victim
+2025-03-02,Identity Fraud,Manitoba,Victim
+2025-03-02,Phishing,Ontario,Victim
+2025-03-02,Phishing,Inconnu,Attempt
+2025-03-02,Personal Info,Inconnu,Victim
+2025-03-02,Phishing,Ontario,Attempt
+2025-03-02,Identity Fraud,Ontario,Victim
+2025-03-02,Identity Fraud,Alberta,Victim
+2025-03-02,Phishing,Ontario,Attempt
+2025-03-02,Phishing,Inconnu,Attempt
+2025-03-02,Identity Fraud,Inconnu,Victim
+2025-03-02,Phishing,Colombie-Britannique,Victim
+2025-03-02,Identity Fraud,Québec,Victim
+2025-03-02,Phishing,Inconnu,Attempt
+2025-03-02,Phishing,Ontario,Attempt
+2025-03-02,Identity Fraud,Québec,Victim
+2025-03-02,Phishing,Ontario,Attempt
+2025-03-02,Personal Info,Inconnu,Victim
+2025-03-02,Phishing,Manitoba,Attempt
+2025-03-02,Phishing,Inconnu,Attempt
+2025-03-02,Phishing,Inconnu,Attempt
+2025-03-02,Phishing,Ontario,Attempt
+2025-03-02,Identity Fraud,Inconnu,Victim
+2025-03-02,Phishing,Manitoba,Victim
+2025-03-02,Personal Info,Inconnu,Victim
+2025-03-02,Phishing,Inconnu,Attempt
+2025-03-03,Phishing,Québec,Victim
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Personal Info,Ontario,Victim
+2025-03-03,Personal Info,Alberta,Victim
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Personal Info,Ontario,Victim
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Identity Fraud,Colombie-Britannique,Victim
+2025-03-03,Personal Info,Québec,Victim
+2025-03-03,Personal Info,Colombie-Britannique,Victim
+2025-03-03,Spear Phishing,Québec,Victim
+2025-03-03,Identity Fraud,Ontario,Victim
+2025-03-03,Identity Fraud,Ontario,Victim
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Spear Phishing,Québec,Victim
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Identity Fraud,Colombie-Britannique,Victim
+2025-03-03,Identity Fraud,Ontario,Victim
+2025-03-03,Phishing,Alberta,Attempt
+2025-03-03,Identity Fraud,Ontario,Victim
+2025-03-03,Identity Fraud,Ontario,Victim
+2025-03-03,Personal Info,Colombie-Britannique,Victim
+2025-03-03,Identity Fraud,Ontario,Victim
+2025-03-03,Phishing,Ontario,Attempt
+2025-03-03,Identity Fraud,Ontario,Victim
+2025-03-03,Phishing,Ontario,Attempt
+2025-03-03,Personal Info,Colombie-Britannique,Victim
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Personal Info,Ontario,Victim
+2025-03-03,Personal Info,Alberta,Victim
+2025-03-03,Identity Fraud,Ontario,Victim
+2025-03-03,Spear Phishing,Colombie-Britannique,Victim
+2025-03-03,Identity Fraud,Ontario,Victim
+2025-03-03,Identity Fraud,Alberta,Victim
+2025-03-03,Phishing,Colombie-Britannique,Attempt
+2025-03-03,Identity Fraud,Inconnu,Victim
+2025-03-03,Identity Fraud,Alberta,Victim
+2025-03-03,Identity Fraud,Colombie-Britannique,Victim
+2025-03-03,Identity Fraud,Colombie-Britannique,Victim
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Identity Fraud,Ontario,Victim
+2025-03-03,Identity Fraud,Inconnu,Victim
+2025-03-03,Personal Info,Colombie-Britannique,Victim
+2025-03-03,Personal Info,Colombie-Britannique,Victim
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Phishing,Québec,Victim
+2025-03-03,Personal Info,Ontario,Victim
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Personal Info,Alberta,Victim
+2025-03-03,Personal Info,Québec,Victim
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Identity Fraud,Colombie-Britannique,Victim
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Identity Fraud,Ontario,Victim
+2025-03-03,Personal Info,Ontario,Attempt
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Identity Fraud,Québec,Victim
+2025-03-03,Identity Fraud,Ontario,Victim
+2025-03-03,Phishing,Alberta,Attempt
+2025-03-03,Personal Info,Colombie-Britannique,Victim
+2025-03-03,Personal Info,Ontario,Victim
+2025-03-03,Identity Fraud,Ontario,Victim
+2025-03-03,Phishing,Ontario,Attempt
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Alberta,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Personal Info,Nouvelle-Écosse,Attempt
+2025-03-04,Personal Info,Nouvelle-Écosse,Attempt
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Personal Info,Québec,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Personal Info,Colombie-Britannique,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Inconnu,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Alberta,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Colombie-Britannique,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Personal Info,Nouvelle-Écosse,Attempt
+2025-03-04,Identity Fraud,Alberta,Victim
+2025-03-04,Phishing,Québec,Attempt
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Manitoba,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Phishing,Québec,Attempt
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Phishing,Ontario,Attempt
+2025-03-04,Identity Fraud,Nouvelle-Écosse,Victim
+2025-03-04,Personal Info,Québec,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Alberta,Victim
+2025-03-04,Personal Info,Québec,Attempt
+2025-03-04,Identity Fraud,Inconnu,Victim
+2025-03-04,Phishing,Inconnu,Attempt
+2025-03-04,Personal Info,Ontario,Attempt
+2025-03-04,Identity Fraud,Colombie-Britannique,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Inconnu,Victim
+2025-03-04,Spear Phishing,Ontario,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Phishing,Colombie-Britannique,Attempt
+2025-03-04,Personal Info,Ontario,Victim
+2025-03-04,Phishing,Inconnu,Attempt
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Personal Info,Inconnu,Victim
+2025-03-04,Phishing,Colombie-Britannique,Victim
+2025-03-04,Identity Fraud,Colombie-Britannique,Victim
+2025-03-04,Identity Fraud,Inconnu,Victim
+2025-03-04,Identity Fraud,Inconnu,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Colombie-Britannique,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Manitoba,Victim
+2025-03-04,Identity Fraud,Saskatchewan,Victim
+2025-03-04,Personal Info,Colombie-Britannique,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Alberta,Victim
+2025-03-04,Identity Fraud,Colombie-Britannique,Victim
+2025-03-04,Personal Info,Saskatchewan,Victim
+2025-03-04,Personal Info,Ontario,Victim
+2025-03-04,Phishing,Inconnu,Attempt
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Manitoba,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Colombie-Britannique,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Personal Info,Inconnu,Attempt
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Personal Info,Ontario,Victim
+2025-03-04,Phishing,Inconnu,Victim
+2025-03-04,Identity Fraud,Colombie-Britannique,Victim
+2025-03-04,Phishing,Alberta,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Québec,Victim
+2025-03-04,Identity Fraud,Ontario,Victim
+2025-03-04,Identity Fraud,Saskatchewan,Victim
+2025-03-04,Identity Fraud,Alberta,Victim
+2025-03-05,Identity Fraud,Manitoba,Victim
+2025-03-05,Personal Info,Québec,Attempt
+2025-03-05,Identity Fraud,Alberta,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Phishing,Ontario,Attempt
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Spear Phishing,Ontario,Victim
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Phishing,Alberta,Attempt
+2025-03-05,Spear Phishing,Inconnu,Victim
+2025-03-05,Phishing,Ontario,Victim
+2025-03-05,Personal Info,Saskatchewan,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Identity Fraud,Manitoba,Attempt
+2025-03-05,Identity Fraud,Inconnu,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Personal Info,Inconnu,Victim
+2025-03-05,Spear Phishing,Manitoba,Victim
+2025-03-05,Phishing,Québec,Attempt
+2025-03-05,Identity Fraud,Colombie-Britannique,Victim
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Identity Fraud,Inconnu,Victim
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Phishing,Ontario,Attempt
+2025-03-05,Identity Fraud,Inconnu,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Identity Fraud,Inconnu,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Spear Phishing,Québec,Victim
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Personal Info,Inconnu,Victim
+2025-03-05,Identity Fraud,Colombie-Britannique,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Identity Fraud,Colombie-Britannique,Victim
+2025-03-05,Phishing,Alberta,Attempt
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Identity Fraud,Manitoba,Victim
+2025-03-05,Phishing,Ontario,Attempt
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Personal Info,Ontario,Attempt
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Identity Fraud,Colombie-Britannique,Victim
+2025-03-05,Personal Info,Ontario,Victim
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Personal Info,Québec,Victim
+2025-03-05,Identity Fraud,Nouvelle-Écosse,Victim
+2025-03-05,Identity Fraud,Alberta,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-05,Identity Fraud,Colombie-Britannique,Victim
+2025-03-05,Phishing,Inconnu,Attempt
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Identity Fraud,Ontario,Victim
+2025-03-05,Identity Fraud,Québec,Victim
+2025-03-06,Identity Fraud,Inconnu,Victim
+2025-03-06,Spear Phishing,Inconnu,Victim
+2025-03-06,Identity Fraud,Ontario,Victim
+2025-03-06,Phishing,Ontario,Attempt
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Spear Phishing,Nouvelle-Écosse,Victim
+2025-03-06,Identity Fraud,Nouveau-Brunswick,Victim
+2025-03-06,Identity Fraud,Alberta,Victim
+2025-03-06,Identity Fraud,Inconnu,Victim
+2025-03-06,Identity Fraud,Inconnu,Victim
+2025-03-06,Identity Fraud,Inconnu,Victim
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Phishing,Inconnu,Attempt
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Phishing,Inconnu,Other
+2025-03-06,Personal Info,Colombie-Britannique,Attempt
+2025-03-06,Phishing,Ontario,Attempt
+2025-03-06,Personal Info,Québec,Attempt
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Personal Info,Québec,Victim
+2025-03-06,Phishing,Inconnu,Other
+2025-03-06,Personal Info,Québec,Attempt
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Phishing,Alberta,Victim
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Identity Fraud,Manitoba,Victim
+2025-03-06,Phishing,Inconnu,Victim
+2025-03-06,Personal Info,Colombie-Britannique,Attempt
+2025-03-06,Personal Info,Québec,Victim
+2025-03-06,Phishing,Inconnu,Attempt
+2025-03-06,Identity Fraud,Inconnu,Victim
+2025-03-06,Personal Info,Québec,Attempt
+2025-03-06,Identity Fraud,Alberta,Victim
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Identity Fraud,Inconnu,Victim
+2025-03-06,Phishing,Colombie-Britannique,Attempt
+2025-03-06,Identity Fraud,Ontario,Victim
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Personal Info,Ontario,Attempt
+2025-03-06,Identity Fraud,Ontario,Victim
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Identity Fraud,Ontario,Victim
+2025-03-06,Personal Info,Ontario,Victim
+2025-03-06,Identity Fraud,Colombie-Britannique,Victim
+2025-03-06,Identity Fraud,Inconnu,Victim
+2025-03-06,Identity Fraud,Ontario,Victim
+2025-03-06,Identity Fraud,Québec,Victim
+2025-03-06,Identity Fraud,Alberta,Victim
+2025-03-06,Identity Fraud,Ontario,Victim
+2025-03-06,Personal Info,Inconnu,Victim
+2025-03-06,Identity Fraud,Colombie-Britannique,Victim
+2025-03-06,Personal Info,Québec,Attempt
+2025-03-07,Identity Fraud,Manitoba,Victim
+2025-03-07,Identity Fraud,Colombie-Britannique,Victim
+2025-03-07,Spear Phishing,Alberta,Victim
+2025-03-07,Personal Info,Québec,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Personal Info,Inconnu,Attempt
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Alberta,Victim
+2025-03-07,Personal Info,Québec,Victim
+2025-03-07,Personal Info,Alberta,Attempt
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Phishing,Québec,Attempt
+2025-03-07,Identity Fraud,Alberta,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Phishing,Québec,Attempt
+2025-03-07,Personal Info,Colombie-Britannique,Victim
+2025-03-07,Identity Fraud,Alberta,Victim
+2025-03-07,Spear Phishing,Inconnu,Attempt
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Colombie-Britannique,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Alberta,Victim
+2025-03-07,Phishing,Inconnu,Attempt
+2025-03-07,Identity Fraud,Saskatchewan,Victim
+2025-03-07,Spear Phishing,Colombie-Britannique,Victim
+2025-03-07,Identity Fraud,Terre-Neuve-et-Labrador,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Colombie-Britannique,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Phishing,Inconnu,Attempt
+2025-03-07,Personal Info,Colombie-Britannique,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Phishing,Alberta,Victim
+2025-03-07,Identity Fraud,Colombie-Britannique,Victim
+2025-03-07,Personal Info,Ontario,Attempt
+2025-03-07,Spear Phishing,Québec,Victim
+2025-03-07,Phishing,Inconnu,Attempt
+2025-03-07,Personal Info,Ontario,Attempt
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Hors Canada,Victim
+2025-03-07,Identity Fraud,Hors Canada,Victim
+2025-03-07,Identity Fraud,Manitoba,Victim
+2025-03-07,Identity Fraud,Hors Canada,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Manitoba,Victim
+2025-03-07,Phishing,Ontario,Attempt
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Colombie-Britannique,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Phishing,Colombie-Britannique,Victim
+2025-03-07,Personal Info,Québec,Attempt
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Personal Info,Inconnu,Attempt
+2025-03-07,Phishing,Inconnu,Attempt
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Personal Info,Québec,Victim
+2025-03-07,Personal Info,Ontario,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Personal Info,Québec,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Phishing,Inconnu,Attempt
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-07,Identity Fraud,Inconnu,Victim
+2025-03-07,Identity Fraud,Manitoba,Victim
+2025-03-07,Personal Info,Québec,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Personal Info,Inconnu,Attempt
+2025-03-07,Identity Fraud,Colombie-Britannique,Attempt
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Ontario,Victim
+2025-03-07,Identity Fraud,Québec,Victim
+2025-03-08,Phishing,Ontario,Attempt
+2025-03-08,Personal Info,Inconnu,Victim
+2025-03-08,Identity Fraud,Ontario,Victim
+2025-03-08,Personal Info,Ontario,Victim
+2025-03-08,Identity Fraud,Colombie-Britannique,Victim
+2025-03-08,Phishing,Ontario,Attempt
+2025-03-08,Phishing,Inconnu,Attempt
+2025-03-08,Identity Fraud,Ontario,Victim
+2025-03-08,Identity Fraud,Ontario,Victim
+2025-03-08,Identity Fraud,Ontario,Victim
+2025-03-08,Identity Fraud,Ontario,Victim
+2025-03-08,Identity Fraud,Ontario,Victim
+2025-03-08,Spear Phishing,Ontario,Attempt
+2025-03-08,Personal Info,Colombie-Britannique,Attempt
+2025-03-08,Phishing,Inconnu,Attempt
+2025-03-08,Phishing,Ontario,Attempt
+2025-03-08,Personal Info,Saskatchewan,Victim
+2025-03-08,Identity Fraud,Inconnu,Victim
+2025-03-08,Phishing,Inconnu,Attempt
+2025-03-08,Personal Info,Inconnu,Attempt
+2025-03-08,Phishing,Ontario,Attempt
+2025-03-08,Phishing,Inconnu,Attempt
+2025-03-08,Identity Fraud,Ontario,Victim
+2025-03-08,Phishing,Inconnu,Attempt
+2025-03-08,Identity Fraud,Québec,Victim
+2025-03-08,Identity Fraud,Inconnu,Victim
+2025-03-08,Identity Fraud,Alberta,Victim
+2025-03-08,Phishing,Ontario,Attempt
+2025-03-08,Identity Fraud,Ontario,Victim
+2025-03-08,Identity Fraud,Inconnu,Victim
+2025-03-08,Phishing,Inconnu,Attempt
+2025-03-08,Phishing,Alberta,Attempt
+2025-03-08,Phishing,Inconnu,Attempt
+2025-03-08,Identity Fraud,Inconnu,Victim
+2025-03-08,Personal Info,Alberta,Attempt
+2025-03-08,Personal Info,Manitoba,Victim
+2025-03-08,Personal Info,Colombie-Britannique,Victim
+2025-03-08,Spear Phishing,Inconnu,Attempt
+2025-03-08,Phishing,Alberta,Attempt
+2025-03-08,Phishing,Québec,Attempt
+2025-03-08,Identity Fraud,Ontario,Victim
+2025-03-08,Personal Info,Ontario,Attempt
+2025-03-08,Phishing,Inconnu,Attempt
+2025-03-08,Spear Phishing,Ontario,Attempt
+2025-03-08,Identity Fraud,Québec,Victim
+2025-03-08,Personal Info,Inconnu,Attempt
+2025-03-08,Identity Fraud,Ontario,Victim
+2025-03-08,Identity Fraud,Ontario,Victim
+2025-03-09,Identity Fraud,Québec,Victim
+2025-03-09,Identity Fraud,Colombie-Britannique,Victim
+2025-03-09,Identity Fraud,Québec,Victim
+2025-03-09,Identity Fraud,Ontario,Victim
+2025-03-09,Phishing,Inconnu,Attempt
+2025-03-09,Identity Fraud,Île-du-Prince-Édouard,Victim
+2025-03-09,Identity Fraud,Colombie-Britannique,Victim
+2025-03-09,Personal Info,Ontario,Victim
+2025-03-09,Phishing,Inconnu,Attempt
+2025-03-09,Phishing,Québec,Attempt
+2025-03-09,Phishing,Inconnu,Attempt
+2025-03-09,Identity Fraud,Inconnu,Victim
+2025-03-09,Identity Fraud,Colombie-Britannique,Victim
+2025-03-09,Identity Fraud,Ontario,Victim
+2025-03-09,Phishing,Inconnu,Attempt
+2025-03-09,Phishing,Alberta,Attempt
+2025-03-09,Identity Fraud,Nouvelle-Écosse,Victim
+2025-03-09,Personal Info,Québec,Victim
+2025-03-09,Personal Info,Ontario,Victim
+2025-03-09,Identity Fraud,Inconnu,Victim
+2025-03-10,Identity Fraud,Alberta,Victim
+2025-03-10,Identity Fraud,Alberta,Victim
+2025-03-10,Identity Fraud,Nouvelle-Écosse,Victim
+2025-03-10,Identity Fraud,Alberta,Victim
+2025-03-10,Identity Fraud,Colombie-Britannique,Victim
+2025-03-10,Identity Fraud,Inconnu,Victim
+2025-03-10,Spear Phishing,Alberta,Victim
+2025-03-10,Identity Fraud,Ontario,Victim
+2025-03-10,Identity Fraud,Ontario,Victim
+2025-03-10,Personal Info,Québec,Victim
+2025-03-10,Personal Info,Québec,Victim
+2025-03-10,Spear Phishing,Colombie-Britannique,Victim
+2025-03-10,Identity Fraud,Colombie-Britannique,Victim
+2025-03-10,Identity Fraud,Inconnu,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Identity Fraud,Ontario,Victim
+2025-03-10,Identity Fraud,Ontario,Victim
+2025-03-10,Identity Fraud,Ontario,Victim
+2025-03-10,Identity Fraud,Inconnu,Victim
+2025-03-10,Identity Fraud,Nouvelle-Écosse,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Phishing,Inconnu,Attempt
+2025-03-10,Personal Info,Ontario,Victim
+2025-03-10,Identity Fraud,Ontario,Victim
+2025-03-10,Identity Fraud,Alberta,Victim
+2025-03-10,Phishing,Alberta,Attempt
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Identity Fraud,Colombie-Britannique,Victim
+2025-03-10,Identity Fraud,Ontario,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Identity Fraud,Ontario,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Personal Info,Alberta,Victim
+2025-03-10,Identity Fraud,Nouveau-Brunswick,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Identity Fraud,Nouveau-Brunswick,Victim
+2025-03-10,Phishing,Ontario,Attempt
+2025-03-10,Personal Info,Colombie-Britannique,Victim
+2025-03-10,Identity Fraud,Alberta,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Phishing,Inconnu,Attempt
+2025-03-10,Personal Info,Inconnu,Victim
+2025-03-10,Personal Info,Québec,Victim
+2025-03-10,Phishing,Alberta,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Personal Info,Ontario,Victim
+2025-03-10,Spear Phishing,Alberta,Attempt
+2025-03-10,Spear Phishing,Québec,Other
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Identity Fraud,Ontario,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Spear Phishing,Inconnu,Victim
+2025-03-10,Personal Info,Québec,Victim
+2025-03-10,Phishing,Colombie-Britannique,Victim
+2025-03-10,Phishing,Saskatchewan,Attempt
+2025-03-10,Identity Fraud,Ontario,Victim
+2025-03-10,Spear Phishing,Inconnu,Victim
+2025-03-10,Personal Info,Québec,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Personal Info,Ontario,Victim
+2025-03-10,Identity Fraud,Ontario,Victim
+2025-03-10,Phishing,Ontario,Attempt
+2025-03-10,Personal Info,Ontario,Victim
+2025-03-10,Identity Fraud,Ontario,Victim
+2025-03-10,Identity Fraud,Ontario,Attempt
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Phishing,Québec,Attempt
+2025-03-10,Spear Phishing,Québec,Attempt
+2025-03-10,Identity Fraud,Inconnu,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Identity Fraud,Québec,Victim
+2025-03-10,Spear Phishing,Inconnu,Victim
+2025-03-10,Phishing,Alberta,Attempt
+2025-03-10,Phishing,Inconnu,Victim
+2025-03-10,Phishing,Colombie-Britannique,Attempt
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Personal Info,Québec,Victim
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Identity Fraud,Inconnu,Victim
+2025-03-11,Identity Fraud,Colombie-Britannique,Victim
+2025-03-11,Personal Info,Ontario,Victim
+2025-03-11,Personal Info,Québec,Victim
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Phishing,Ontario,Attempt
+2025-03-11,Personal Info,Québec,Victim
+2025-03-11,Identity Fraud,Manitoba,Victim
+2025-03-11,Personal Info,Yukon,Victim
+2025-03-11,Phishing,Inconnu,Attempt
+2025-03-11,Personal Info,Ontario,Victim
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Personal Info,Inconnu,Attempt
+2025-03-11,Spear Phishing,Inconnu,Attempt
+2025-03-11,Identity Fraud,Inconnu,Victim
+2025-03-11,Personal Info,Québec,Victim
+2025-03-11,Identity Fraud,Ontario,Other
+2025-03-11,Personal Info,Québec,Victim
+2025-03-11,Personal Info,Alberta,Victim
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Identity Fraud,Colombie-Britannique,Victim
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Phishing,Ontario,Victim
+2025-03-11,Identity Fraud,Nouveau-Brunswick,Victim
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Identity Fraud,Colombie-Britannique,Victim
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Spear Phishing,Ontario,Victim
+2025-03-11,Spear Phishing,Ontario,Attempt
+2025-03-11,Phishing,Inconnu,Attempt
+2025-03-11,Identity Fraud,Alberta,Victim
+2025-03-11,Identity Fraud,Territoires du Nord-Ouest,Victim
+2025-03-11,Identity Fraud,Alberta,Victim
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Phishing,Ontario,Victim
+2025-03-11,Identity Fraud,Colombie-Britannique,Victim
+2025-03-11,Personal Info,Québec,Victim
+2025-03-11,Identity Fraud,Colombie-Britannique,Victim
+2025-03-11,Identity Fraud,Inconnu,Victim
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Phishing,Ontario,Attempt
+2025-03-11,Personal Info,Ontario,Victim
+2025-03-11,Spear Phishing,Québec,Attempt
+2025-03-11,Phishing,Alberta,Attempt
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Identity Fraud,Inconnu,Victim
+2025-03-11,Identity Fraud,Inconnu,Victim
+2025-03-11,Identity Fraud,Colombie-Britannique,Victim
+2025-03-11,Phishing,Inconnu,Attempt
+2025-03-11,Spear Phishing,Québec,Victim
+2025-03-11,Identity Fraud,Nouveau-Brunswick,Victim
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Personal Info,Colombie-Britannique,Victim
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Personal Info,Colombie-Britannique,Victim
+2025-03-11,Phishing,Ontario,Attempt
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Identity Fraud,Inconnu,Victim
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-11,Identity Fraud,Ontario,Victim
+2025-03-11,Identity Fraud,Colombie-Britannique,Victim
+2025-03-11,Identity Fraud,Inconnu,Victim
+2025-03-11,Identity Fraud,Québec,Victim
+2025-03-12,Identity Fraud,Alberta,Victim
+2025-03-12,Spear Phishing,Ontario,Victim
+2025-03-12,Identity Fraud,Colombie-Britannique,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Phishing,Ontario,Attempt
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Identity Fraud,Inconnu,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Phishing,Inconnu,Attempt
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Phishing,Ontario,Attempt
+2025-03-12,Phishing,Inconnu,Attempt
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Phishing,Alberta,Other
+2025-03-12,Identity Fraud,Alberta,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Phishing,Ontario,Attempt
+2025-03-12,Phishing,Inconnu,Attempt
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Phishing,Inconnu,Attempt
+2025-03-12,Phishing,Inconnu,Attempt
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Phishing,Alberta,Attempt
+2025-03-12,Identity Fraud,Saskatchewan,Victim
+2025-03-12,Spear Phishing,Ontario,Victim
+2025-03-12,Personal Info,Colombie-Britannique,Attempt
+2025-03-12,Phishing,Inconnu,Attempt
+2025-03-12,Phishing,Ontario,Attempt
+2025-03-12,Phishing,Québec,Attempt
+2025-03-12,Identity Fraud,Colombie-Britannique,Victim
+2025-03-12,Phishing,Inconnu,Attempt
+2025-03-12,Phishing,Inconnu,Attempt
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Personal Info,Ontario,Victim
+2025-03-12,Identity Fraud,Colombie-Britannique,Victim
+2025-03-12,Identity Fraud,Saskatchewan,Victim
+2025-03-12,Spear Phishing,Inconnu,Attempt
+2025-03-12,Identity Fraud,Alberta,Victim
+2025-03-12,Identity Fraud,Alberta,Victim
+2025-03-12,Phishing,Ontario,Victim
+2025-03-12,Personal Info,Ontario,Victim
+2025-03-12,Personal Info,Colombie-Britannique,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Personal Info,Ontario,Attempt
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Personal Info,Québec,Victim
+2025-03-12,Personal Info,Québec,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Phishing,Ontario,Attempt
+2025-03-12,Identity Fraud,Alberta,Victim
+2025-03-12,Identity Fraud,Inconnu,Victim
+2025-03-12,Phishing,Ontario,Attempt
+2025-03-12,Phishing,Saskatchewan,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Phishing,Inconnu,Attempt
+2025-03-12,Identity Fraud,Inconnu,Victim
+2025-03-12,Phishing,Inconnu,Attempt
+2025-03-12,Phishing,Ontario,Attempt
+2025-03-12,Phishing,Inconnu,Attempt
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Identity Fraud,Inconnu,Victim
+2025-03-12,Identity Fraud,Colombie-Britannique,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Identity Fraud,Alberta,Victim
+2025-03-12,Personal Info,Alberta,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Phishing,Colombie-Britannique,Attempt
+2025-03-12,Personal Info,Québec,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Identity Fraud,Colombie-Britannique,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Identity Fraud,Inconnu,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Personal Info,Québec,Attempt
+2025-03-12,Phishing,Alberta,Victim
+2025-03-12,Personal Info,Québec,Victim
+2025-03-12,Phishing,Québec,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Identity Fraud,Alberta,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Identity Fraud,Ontario,Victim
+2025-03-12,Phishing,Inconnu,Attempt
+2025-03-12,Identity Fraud,Saskatchewan,Victim
+2025-03-12,Identity Fraud,Québec,Victim
+2025-03-13,Phishing,Québec,Attempt
+2025-03-13,Personal Info,Ontario,Victim
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Identity Fraud,Manitoba,Victim
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Phishing,Ontario,Attempt
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Identity Fraud,Colombie-Britannique,Attempt
+2025-03-13,Spear Phishing,Inconnu,Attempt
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Phishing,Inconnu,Attempt
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Phishing,Inconnu,Attempt
+2025-03-13,Identity Fraud,Colombie-Britannique,Victim
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Identity Fraud,Nouveau-Brunswick,Attempt
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Spear Phishing,Colombie-Britannique,Victim
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Phishing,Inconnu,Victim
+2025-03-13,Phishing,Ontario,Attempt
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Identity Fraud,Saskatchewan,Victim
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Phishing,Ontario,Attempt
+2025-03-13,Phishing,Alberta,Attempt
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Phishing,Ontario,Victim
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Phishing,Ontario,Attempt
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Personal Info,Inconnu,Victim
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Phishing,Inconnu,Attempt
+2025-03-13,Personal Info,Ontario,Victim
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Phishing,Ontario,Victim
+2025-03-13,Phishing,Inconnu,Attempt
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Personal Info,Québec,Victim
+2025-03-13,Phishing,Ontario,Victim
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Phishing,Ontario,Attempt
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Phishing,Inconnu,Attempt
+2025-03-13,Phishing,Inconnu,Attempt
+2025-03-13,Personal Info,Ontario,Victim
+2025-03-13,Phishing,Inconnu,Attempt
+2025-03-13,Identity Fraud,Inconnu,Victim
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Phishing,Inconnu,Attempt
+2025-03-13,Phishing,Ontario,Attempt
+2025-03-13,Phishing,Inconnu,Attempt
+2025-03-13,Phishing,Inconnu,Attempt
+2025-03-13,Phishing,Inconnu,Attempt
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Identity Fraud,Nouvelle-Écosse,Victim
+2025-03-13,Phishing,Inconnu,Attempt
+2025-03-13,Phishing,Ontario,Attempt
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Identity Fraud,Ontario,Victim
+2025-03-13,Identity Fraud,Inconnu,Victim
+2025-03-13,Identity Fraud,Alberta,Victim
+2025-03-13,Identity Fraud,Québec,Victim
+2025-03-13,Identity Fraud,Inconnu,Victim
+2025-03-13,Identity Fraud,Manitoba,Victim
+2025-03-13,Identity Fraud,Inconnu,Victim
+2025-03-13,Phishing,Inconnu,Attempt
+2025-03-13,Phishing,Ontario,Attempt
+2025-03-13,Identity Fraud,Alberta,Victim
+2025-03-14,Spear Phishing,Alberta,Victim
+2025-03-14,Spear Phishing,Alberta,Attempt
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Colombie-Britannique,Victim
+2025-03-14,Personal Info,Québec,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Phishing,Alberta,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Inconnu,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Île-du-Prince-Édouard,Victim
+2025-03-14,Phishing,Ontario,Attempt
+2025-03-14,Spear Phishing,Inconnu,Attempt
+2025-03-14,Identity Fraud,Ontario,Victim
+2025-03-14,Identity Fraud,Ontario,Victim
+2025-03-14,Phishing,Colombie-Britannique,Attempt
+2025-03-14,Identity Fraud,Manitoba,Victim
+2025-03-14,Personal Info,Alberta,Victim
+2025-03-14,Personal Info,Québec,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Spear Phishing,Ontario,Attempt
+2025-03-14,Phishing,Ontario,Victim
+2025-03-14,Phishing,Ontario,Attempt
+2025-03-14,Personal Info,Ontario,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Ontario,Victim
+2025-03-14,Spear Phishing,Alberta,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Inconnu,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Inconnu,Victim
+2025-03-14,Phishing,Inconnu,Attempt
+2025-03-14,Phishing,Québec,Attempt
+2025-03-14,Personal Info,Ontario,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Inconnu,Victim
+2025-03-14,Phishing,Saskatchewan,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Inconnu,Victim
+2025-03-14,Spear Phishing,Ontario,Victim
+2025-03-14,Personal Info,Saskatchewan,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Phishing,Ontario,Attempt
+2025-03-14,Spear Phishing,Ontario,Attempt
+2025-03-14,Identity Fraud,Inconnu,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Ontario,Victim
+2025-03-14,Identity Fraud,Alberta,Victim
+2025-03-14,Identity Fraud,Ontario,Victim
+2025-03-14,Identity Fraud,Hors Canada,Victim
+2025-03-14,Personal Info,Ontario,Victim
+2025-03-14,Phishing,Inconnu,Attempt
+2025-03-14,Phishing,Ontario,Attempt
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Ontario,Victim
+2025-03-14,Identity Fraud,Inconnu,Victim
+2025-03-14,Personal Info,Ontario,Victim
+2025-03-14,Identity Fraud,Manitoba,Victim
+2025-03-14,Phishing,Ontario,Attempt
+2025-03-14,Identity Fraud,Colombie-Britannique,Victim
+2025-03-14,Identity Fraud,Hors Canada,Victim
+2025-03-14,Spear Phishing,Ontario,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Ontario,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Ontario,Victim
+2025-03-14,Personal Info,Alberta,Victim
+2025-03-14,Identity Fraud,Colombie-Britannique,Victim
+2025-03-14,Personal Info,Manitoba,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Nouveau-Brunswick,Victim
+2025-03-14,Personal Info,Ontario,Victim
+2025-03-14,Identity Fraud,Ontario,Victim
+2025-03-14,Phishing,Inconnu,Attempt
+2025-03-14,Spear Phishing,Colombie-Britannique,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Identity Fraud,Ontario,Victim
+2025-03-14,Identity Fraud,Québec,Victim
+2025-03-14,Phishing,Ontario,Attempt
+2025-03-15,Phishing,Alberta,Attempt
+2025-03-15,Spear Phishing,Inconnu,Attempt
+2025-03-15,Identity Fraud,Nouvelle-Écosse,Victim
+2025-03-15,Phishing,Ontario,Attempt
+2025-03-15,Identity Fraud,Inconnu,Victim
+2025-03-15,Personal Info,Ontario,Attempt
+2025-03-15,Identity Fraud,Inconnu,Victim
+2025-03-15,Phishing,Ontario,Attempt
+2025-03-15,Identity Fraud,Ontario,Victim
+2025-03-15,Phishing,Alberta,Attempt
+2025-03-15,Identity Fraud,Ontario,Victim
+2025-03-15,Identity Fraud,Ontario,Victim
+2025-03-15,Phishing,Inconnu,Attempt
+2025-03-15,Spear Phishing,Inconnu,Attempt
+2025-03-15,Identity Fraud,Colombie-Britannique,Victim
+2025-03-15,Identity Fraud,Nouvelle-Écosse,Victim
+2025-03-15,Identity Fraud,Ontario,Victim
+2025-03-15,Identity Fraud,Inconnu,Victim
+2025-03-15,Identity Fraud,Ontario,Victim
+2025-03-15,Identity Fraud,Alberta,Victim
+2025-03-15,Identity Fraud,Ontario,Victim
+2025-03-15,Identity Fraud,Ontario,Victim
+2025-03-15,Personal Info,Inconnu,Victim
+2025-03-15,Identity Fraud,Alberta,Victim
+2025-03-15,Personal Info,Inconnu,Victim
+2025-03-15,Phishing,Inconnu,Attempt
+2025-03-15,Phishing,Ontario,Attempt
+2025-03-15,Identity Fraud,Alberta,Victim
+2025-03-15,Identity Fraud,Ontario,Victim
+2025-03-15,Phishing,Inconnu,Attempt
+2025-03-15,Identity Fraud,Inconnu,Victim
+2025-03-15,Phishing,Manitoba,Attempt
+2025-03-15,Phishing,Manitoba,Attempt
+2025-03-15,Identity Fraud,Québec,Victim
+2025-03-15,Identity Fraud,Ontario,Victim
+2025-03-15,Identity Fraud,Ontario,Victim
+2025-03-15,Personal Info,Ontario,Victim
+2025-03-16,Phishing,Ontario,Attempt
+2025-03-16,Identity Fraud,Ontario,Victim
+2025-03-16,Identity Fraud,Québec,Victim
+2025-03-16,Identity Fraud,Québec,Victim
+2025-03-16,Identity Fraud,Inconnu,Victim
+2025-03-16,Personal Info,Inconnu,Victim
+2025-03-16,Identity Fraud,Inconnu,Victim
+2025-03-16,Phishing,Inconnu,Attempt
+2025-03-16,Identity Fraud,Colombie-Britannique,Victim
+2025-03-16,Phishing,Québec,Attempt
+2025-03-16,Identity Fraud,Québec,Victim
+2025-03-16,Phishing,Ontario,Attempt
+2025-03-16,Identity Fraud,Inconnu,Victim
+2025-03-16,Identity Fraud,Alberta,Victim
+2025-03-16,Spear Phishing,Inconnu,Attempt
+2025-03-17,Phishing,Inconnu,Attempt
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Ontario,Victim
+2025-03-17,Personal Info,Québec,Victim
+2025-03-17,Personal Info,Québec,Victim
+2025-03-17,Identity Fraud,Colombie-Britannique,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Phishing,Inconnu,Attempt
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Phishing,Inconnu,Attempt
+2025-03-17,Identity Fraud,Ontario,Victim
+2025-03-17,Identity Fraud,Colombie-Britannique,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Ontario,Victim
+2025-03-17,Personal Info,Québec,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Colombie-Britannique,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Inconnu,Victim
+2025-03-17,Personal Info,Terre-Neuve-et-Labrador,Attempt
+2025-03-17,Personal Info,Québec,Victim
+2025-03-17,Identity Fraud,Alberta,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Nouveau-Brunswick,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Ontario,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Ontario,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Ontario,Victim
+2025-03-17,Personal Info,Manitoba,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Ontario,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Personal Info,Saskatchewan,Victim
+2025-03-17,Phishing,Ontario,Attempt
+2025-03-17,Identity Fraud,Hors Canada,Victim
+2025-03-17,Personal Info,Ontario,Victim
+2025-03-17,Identity Fraud,Alberta,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Personal Info,Ontario,Victim
+2025-03-17,Identity Fraud,Nouveau-Brunswick,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Colombie-Britannique,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Manitoba,Victim
+2025-03-17,Personal Info,Inconnu,Victim
+2025-03-17,Personal Info,Ontario,Victim
+2025-03-17,Spear Phishing,Manitoba,Attempt
+2025-03-17,Identity Fraud,Ontario,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Phishing,Inconnu,Attempt
+2025-03-17,Personal Info,Ontario,Victim
+2025-03-17,Identity Fraud,Terre-Neuve-et-Labrador,Victim
+2025-03-17,Personal Info,Québec,Attempt
+2025-03-17,Identity Fraud,Terre-Neuve-et-Labrador,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Identity Fraud,Ontario,Victim
+2025-03-17,Personal Info,Ontario,Victim
+2025-03-17,Identity Fraud,Ontario,Victim
+2025-03-17,Personal Info,Ontario,Victim
+2025-03-17,Personal Info,Inconnu,Victim
+2025-03-17,Personal Info,Manitoba,Victim
+2025-03-17,Identity Fraud,Yukon,Victim
+2025-03-17,Identity Fraud,Ontario,Victim
+2025-03-17,Phishing,Ontario,Attempt
+2025-03-17,Identity Fraud,Ontario,Victim
+2025-03-17,Personal Info,Inconnu,Attempt
+2025-03-17,Identity Fraud,Ontario,Victim
+2025-03-17,Identity Fraud,Colombie-Britannique,Victim
+2025-03-17,Identity Fraud,Colombie-Britannique,Victim
+2025-03-17,Identity Fraud,Colombie-Britannique,Victim
+2025-03-17,Identity Fraud,Québec,Victim
+2025-03-17,Phishing,Inconnu,Attempt
+2025-03-17,Phishing,Alberta,Attempt
+2025-03-17,Identity Fraud,Colombie-Britannique,Victim
+2025-03-17,Personal Info,Ontario,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Québec,Victim
+2025-03-18,Personal Info,Ontario,Victim
+2025-03-18,Identity Fraud,Colombie-Britannique,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Colombie-Britannique,Victim
+2025-03-18,Identity Fraud,Québec,Victim
+2025-03-18,Identity Fraud,Québec,Victim
+2025-03-18,Personal Info,Manitoba,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Québec,Victim
+2025-03-18,Identity Fraud,Québec,Victim
+2025-03-18,Identity Fraud,Alberta,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Québec,Victim
+2025-03-18,Spear Phishing,Ontario,Victim
+2025-03-18,Spear Phishing,Alberta,Victim
+2025-03-18,Identity Fraud,Manitoba,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Inconnu,Victim
+2025-03-18,Personal Info,Colombie-Britannique,Victim
+2025-03-18,Identity Fraud,Québec,Victim
+2025-03-18,Identity Fraud,Inconnu,Victim
+2025-03-18,Personal Info,Colombie-Britannique,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Québec,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Personal Info,Colombie-Britannique,Victim
+2025-03-18,Identity Fraud,Québec,Victim
+2025-03-18,Spear Phishing,Ontario,Victim
+2025-03-18,Identity Fraud,Colombie-Britannique,Victim
+2025-03-18,Identity Fraud,Inconnu,Attempt
+2025-03-18,Personal Info,Québec,Victim
+2025-03-18,Identity Fraud,Inconnu,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Québec,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Phishing,Manitoba,Victim
+2025-03-18,Identity Fraud,Inconnu,Victim
+2025-03-18,Identity Fraud,Colombie-Britannique,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Colombie-Britannique,Victim
+2025-03-18,Identity Fraud,Québec,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Colombie-Britannique,Victim
+2025-03-18,Spear Phishing,Colombie-Britannique,Attempt
+2025-03-18,Personal Info,Colombie-Britannique,Attempt
+2025-03-18,Personal Info,Québec,Attempt
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Phishing,Manitoba,Victim
+2025-03-18,Identity Fraud,Québec,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Personal Info,Ontario,Attempt
+2025-03-18,Identity Fraud,Alberta,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Personal Info,Ontario,Victim
+2025-03-18,Identity Fraud,Alberta,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Phishing,Ontario,Attempt
+2025-03-18,Spear Phishing,Inconnu,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Inconnu,Victim
+2025-03-18,Identity Fraud,Inconnu,Victim
+2025-03-18,Identity Fraud,Québec,Victim
+2025-03-18,Identity Fraud,Colombie-Britannique,Victim
+2025-03-18,Identity Fraud,Alberta,Victim
+2025-03-18,Spear Phishing,Inconnu,Victim
+2025-03-18,Spear Phishing,Ontario,Victim
+2025-03-18,Identity Fraud,Manitoba,Victim
+2025-03-18,Personal Info,Manitoba,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Phishing,Ontario,Attempt
+2025-03-18,Personal Info,Colombie-Britannique,Attempt
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Ontario,Victim
+2025-03-18,Identity Fraud,Québec,Victim
+2025-03-19,Phishing,Ontario,Attempt
+2025-03-19,Personal Info,Québec,Victim
+2025-03-19,Identity Fraud,Manitoba,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Spear Phishing,Ontario,Victim
+2025-03-19,Identity Fraud,Québec,Victim
+2025-03-19,Spear Phishing,Ontario,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Québec,Victim
+2025-03-19,Personal Info,Québec,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Québec,Victim
+2025-03-19,Identity Fraud,Québec,Victim
+2025-03-19,Personal Info,Québec,Victim
+2025-03-19,Identity Fraud,Québec,Victim
+2025-03-19,Personal Info,Québec,Victim
+2025-03-19,Personal Info,Québec,Victim
+2025-03-19,Identity Fraud,Alberta,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Personal Info,Ontario,Victim
+2025-03-19,Personal Info,Alberta,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Personal Info,Nouvelle-Écosse,Attempt
+2025-03-19,Phishing,Ontario,Attempt
+2025-03-19,Personal Info,Québec,Victim
+2025-03-19,Phishing,Colombie-Britannique,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Spear Phishing,Ontario,Victim
+2025-03-19,Identity Fraud,Alberta,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Alberta,Victim
+2025-03-19,Identity Fraud,Québec,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Phishing,Ontario,Attempt
+2025-03-19,Identity Fraud,Colombie-Britannique,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Ontario,Attempt
+2025-03-19,Identity Fraud,Québec,Victim
+2025-03-19,Identity Fraud,Québec,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Colombie-Britannique,Victim
+2025-03-19,Spear Phishing,Québec,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Phishing,Inconnu,Attempt
+2025-03-19,Personal Info,Manitoba,Victim
+2025-03-19,Personal Info,Québec,Victim
+2025-03-19,Identity Fraud,Québec,Victim
+2025-03-19,Phishing,Ontario,Attempt
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Inconnu,Victim
+2025-03-19,Identity Fraud,Québec,Victim
+2025-03-19,Identity Fraud,Inconnu,Attempt
+2025-03-19,Phishing,Inconnu,Attempt
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Inconnu,Victim
+2025-03-19,Identity Fraud,Colombie-Britannique,Attempt
+2025-03-19,Identity Fraud,Québec,Victim
+2025-03-19,Identity Fraud,Québec,Victim
+2025-03-19,Identity Fraud,Inconnu,Victim
+2025-03-19,Phishing,Québec,Attempt
+2025-03-19,Identity Fraud,Inconnu,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Personal Info,Inconnu,Attempt
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Nouveau-Brunswick,Victim
+2025-03-19,Personal Info,Nouvelle-Écosse,Victim
+2025-03-19,Identity Fraud,Inconnu,Victim
+2025-03-19,Identity Fraud,Inconnu,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Personal Info,Nouvelle-Écosse,Attempt
+2025-03-19,Phishing,Inconnu,Attempt
+2025-03-19,Phishing,Inconnu,Attempt
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Colombie-Britannique,Victim
+2025-03-19,Personal Info,Inconnu,Attempt
+2025-03-19,Personal Info,Inconnu,Attempt
+2025-03-19,Identity Fraud,Colombie-Britannique,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Spear Phishing,Inconnu,Victim
+2025-03-19,Identity Fraud,Ontario,Victim
+2025-03-19,Identity Fraud,Alberta,Victim
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Personal Info,Ontario,Attempt
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Identity Fraud,Ontario,Victim
+2025-03-20,Identity Fraud,Ontario,Victim
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Personal Info,Ontario,Victim
+2025-03-20,Identity Fraud,Inconnu,Victim
+2025-03-20,Identity Fraud,Ontario,Victim
+2025-03-20,Identity Fraud,Colombie-Britannique,Victim
+2025-03-20,Identity Fraud,Colombie-Britannique,Victim
+2025-03-20,Phishing,Ontario,Attempt
+2025-03-20,Identity Fraud,Inconnu,Victim
+2025-03-20,Personal Info,Colombie-Britannique,Attempt
+2025-03-20,Personal Info,Ontario,Attempt
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Identity Fraud,Ontario,Victim
+2025-03-20,Identity Fraud,Manitoba,Victim
+2025-03-20,Phishing,Alberta,Attempt
+2025-03-20,Personal Info,Québec,Victim
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Personal Info,Inconnu,Victim
+2025-03-20,Phishing,Ontario,Victim
+2025-03-20,Identity Fraud,Ontario,Victim
+2025-03-20,Personal Info,Ontario,Attempt
+2025-03-20,Identity Fraud,Ontario,Victim
+2025-03-20,Identity Fraud,Ontario,Victim
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Identity Fraud,Ontario,Victim
+2025-03-20,Personal Info,Ontario,Attempt
+2025-03-20,Identity Fraud,Ontario,Victim
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Personal Info,Ontario,Attempt
+2025-03-20,Identity Fraud,Ontario,Victim
+2025-03-20,Identity Fraud,Colombie-Britannique,Victim
+2025-03-20,Identity Fraud,Inconnu,Victim
+2025-03-20,Identity Fraud,Alberta,Victim
+2025-03-20,Phishing,Inconnu,Attempt
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Identity Fraud,Alberta,Victim
+2025-03-20,Personal Info,Inconnu,Victim
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Spear Phishing,Ontario,Victim
+2025-03-20,Spear Phishing,Ontario,Attempt
+2025-03-20,Identity Fraud,Île-du-Prince-Édouard,Victim
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Phishing,Ontario,Attempt
+2025-03-20,Identity Fraud,Ontario,Attempt
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Identity Fraud,Ontario,Victim
+2025-03-20,Identity Fraud,Ontario,Attempt
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Identity Fraud,Québec,Victim
+2025-03-20,Identity Fraud,Inconnu,Attempt
+2025-03-20,Phishing,Inconnu,Attempt
+2025-03-20,Personal Info,Ontario,Attempt
+2025-03-20,Identity Fraud,Ontario,Attempt
+2025-03-20,Personal Info,Alberta,Attempt
+2025-03-21,Identity Fraud,Inconnu,Victim
+2025-03-21,Identity Fraud,Inconnu,Victim
+2025-03-21,Phishing,Inconnu,Attempt
+2025-03-21,Identity Fraud,Québec,Victim
+2025-03-21,Identity Fraud,Ontario,Victim
+2025-03-21,Identity Fraud,Québec,Victim
+2025-03-21,Identity Fraud,Ontario,Victim
+2025-03-21,Identity Fraud,Ontario,Victim
+2025-03-21,Identity Fraud,Ontario,Victim
+2025-03-21,Identity Fraud,Ontario,Victim
+2025-03-21,Personal Info,Manitoba,Victim
+2025-03-21,Identity Fraud,Ontario,Victim
+2025-03-21,Identity Fraud,Colombie-Britannique,Victim
+2025-03-21,Spear Phishing,Ontario,Victim
+2025-03-21,Identity Fraud,Québec,Victim
+2025-03-21,Identity Fraud,Québec,Victim
+2025-03-21,Phishing,Ontario,Attempt
+2025-03-21,Identity Fraud,Colombie-Britannique,Victim
+2025-03-21,Spear Phishing,Alberta,Victim
+2025-03-21,Identity Fraud,Inconnu,Victim
+2025-03-21,Identity Fraud,Manitoba,Victim
+2025-03-21,Identity Fraud,Ontario,Victim
+2025-03-21,Identity Fraud,Québec,Victim
+2025-03-21,Personal Info,Ontario,Victim
+2025-03-21,Spear Phishing,Québec,Victim
+2025-03-21,Spear Phishing,Inconnu,Victim
+2025-03-21,Identity Fraud,Québec,Victim
+2025-03-21,Identity Fraud,Inconnu,Victim
+2025-03-21,Identity Fraud,Ontario,Victim
+2025-03-21,Identity Fraud,Québec,Victim
+2025-03-21,Identity Fraud,Inconnu,Victim
+2025-03-21,Identity Fraud,Ontario,Victim
+2025-03-21,Identity Fraud,Colombie-Britannique,Victim
+2025-03-21,Personal Info,Ontario,Victim
+2025-03-21,Identity Fraud,Ontario,Victim
+2025-03-21,Identity Fraud,Colombie-Britannique,Victim
+2025-03-21,Identity Fraud,Colombie-Britannique,Victim
+2025-03-21,Identity Fraud,Québec,Victim
+2025-03-22,Spear Phishing,Québec,Victim
+2025-03-22,Identity Fraud,Alberta,Victim
+2025-03-22,Personal Info,Ontario,Victim
+2025-03-22,Personal Info,Inconnu,Attempt
+2025-03-22,Identity Fraud,Québec,Victim
+2025-03-22,Identity Fraud,Inconnu,Victim
+2025-03-22,Phishing,Inconnu,Attempt
+2025-03-22,Personal Info,Ontario,Victim
+2025-03-22,Identity Fraud,Ontario,Victim
+2025-03-22,Identity Fraud,Ontario,Victim
+2025-03-22,Personal Info,Colombie-Britannique,Victim
+2025-03-22,Phishing,Inconnu,Attempt
+2025-03-22,Phishing,Alberta,Attempt
+2025-03-22,Identity Fraud,Ontario,Victim
+2025-03-22,Phishing,Inconnu,Attempt
+2025-03-22,Phishing,Inconnu,Victim
+2025-03-22,Personal Info,Manitoba,Attempt
+2025-03-22,Identity Fraud,Colombie-Britannique,Victim
+2025-03-23,Identity Fraud,Inconnu,Victim
+2025-03-23,Identity Fraud,Ontario,Victim
+2025-03-23,Phishing,Inconnu,Attempt
+2025-03-23,Identity Fraud,Inconnu,Victim
+2025-03-23,Phishing,Colombie-Britannique,Attempt
+2025-03-23,Personal Info,Inconnu,Attempt
+2025-03-23,Phishing,Ontario,Attempt
+2025-03-23,Identity Fraud,Inconnu,Victim
+2025-03-23,Personal Info,Inconnu,Attempt
+2025-03-23,Phishing,Inconnu,Victim
+2025-03-23,Phishing,Inconnu,Attempt
+2025-03-23,Phishing,Québec,Attempt
+2025-03-23,Identity Fraud,Alberta,Victim
+2025-03-23,Phishing,Québec,Attempt
+2025-03-24,Identity Fraud,Inconnu,Victim
+2025-03-24,Personal Info,Ontario,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Inconnu,Victim
+2025-03-24,Identity Fraud,Inconnu,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Personal Info,Québec,Victim
+2025-03-24,Identity Fraud,Manitoba,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Inconnu,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Phishing,Colombie-Britannique,Attempt
+2025-03-24,Spear Phishing,Inconnu,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Personal Info,Ontario,Attempt
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Personal Info,Alberta,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Inconnu,Victim
+2025-03-24,Personal Info,Québec,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Hors Canada,Victim
+2025-03-24,Phishing,Inconnu,Attempt
+2025-03-24,Spear Phishing,Ontario,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Alberta,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Phishing,Inconnu,Attempt
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Saskatchewan,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Alberta,Victim
+2025-03-24,Identity Fraud,Colombie-Britannique,Victim
+2025-03-24,Identity Fraud,Inconnu,Victim
+2025-03-24,Identity Fraud,Alberta,Victim
+2025-03-24,Identity Fraud,Colombie-Britannique,Victim
+2025-03-24,Identity Fraud,Alberta,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Spear Phishing,Colombie-Britannique,Victim
+2025-03-24,Phishing,Inconnu,Attempt
+2025-03-24,Identity Fraud,Alberta,Victim
+2025-03-24,Phishing,Québec,Attempt
+2025-03-24,Phishing,Québec,Attempt
+2025-03-24,Identity Fraud,Inconnu,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Nouveau-Brunswick,Victim
+2025-03-24,Phishing,Colombie-Britannique,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Personal Info,Ontario,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Colombie-Britannique,Victim
+2025-03-24,Spear Phishing,Alberta,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Alberta,Victim
+2025-03-24,Identity Fraud,Colombie-Britannique,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Personal Info,Québec,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Personal Info,Ontario,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Personal Info,Ontario,Attempt
+2025-03-24,Personal Info,Alberta,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Personal Info,Colombie-Britannique,Victim
+2025-03-24,Spear Phishing,Saskatchewan,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Personal Info,Ontario,Victim
+2025-03-24,Personal Info,Alberta,Victim
+2025-03-24,Identity Fraud,Alberta,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Personal Info,Colombie-Britannique,Victim
+2025-03-24,Personal Info,Ontario,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Identity Fraud,Manitoba,Victim
+2025-03-24,Personal Info,Québec,Victim
+2025-03-24,Personal Info,Ontario,Attempt
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Ontario,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-24,Personal Info,Inconnu,Victim
+2025-03-24,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Phishing,Québec,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Alberta,Victim
+2025-03-25,Phishing,Québec,Victim
+2025-03-25,Identity Fraud,Alberta,Victim
+2025-03-25,Personal Info,Alberta,Victim
+2025-03-25,Identity Fraud,Colombie-Britannique,Victim
+2025-03-25,Identity Fraud,Inconnu,Victim
+2025-03-25,Identity Fraud,Colombie-Britannique,Victim
+2025-03-25,Personal Info,Alberta,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Manitoba,Victim
+2025-03-25,Spear Phishing,Inconnu,Attempt
+2025-03-25,Identity Fraud,Ontario,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Ontario,Victim
+2025-03-25,Spear Phishing,Manitoba,Attempt
+2025-03-25,Identity Fraud,Colombie-Britannique,Victim
+2025-03-25,Identity Fraud,Ontario,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Personal Info,Alberta,Attempt
+2025-03-25,Identity Fraud,Inconnu,Victim
+2025-03-25,Personal Info,Ontario,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Ontario,Victim
+2025-03-25,Identity Fraud,Ontario,Victim
+2025-03-25,Identity Fraud,Inconnu,Victim
+2025-03-25,Identity Fraud,Ontario,Victim
+2025-03-25,Identity Fraud,Nouvelle-Écosse,Victim
+2025-03-25,Identity Fraud,Alberta,Victim
+2025-03-25,Identity Fraud,Nouvelle-Écosse,Victim
+2025-03-25,Identity Fraud,Ontario,Victim
+2025-03-25,Spear Phishing,Ontario,Attempt
+2025-03-25,Personal Info,Québec,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Personal Info,Québec,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Ontario,Victim
+2025-03-25,Identity Fraud,Ontario,Victim
+2025-03-25,Phishing,Colombie-Britannique,Victim
+2025-03-25,Personal Info,Inconnu,Victim
+2025-03-25,Personal Info,Inconnu,Attempt
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Inconnu,Victim
+2025-03-25,Identity Fraud,Colombie-Britannique,Victim
+2025-03-25,Identity Fraud,Ontario,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Ontario,Victim
+2025-03-25,Identity Fraud,Colombie-Britannique,Victim
+2025-03-25,Identity Fraud,Colombie-Britannique,Victim
+2025-03-25,Personal Info,Colombie-Britannique,Victim
+2025-03-25,Personal Info,Colombie-Britannique,Victim
+2025-03-25,Identity Fraud,Alberta,Victim
+2025-03-25,Identity Fraud,Nouvelle-Écosse,Victim
+2025-03-25,Identity Fraud,Inconnu,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Personal Info,Alberta,Victim
+2025-03-25,Spear Phishing,Ontario,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Colombie-Britannique,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Phishing,Inconnu,Attempt
+2025-03-25,Identity Fraud,Ontario,Victim
+2025-03-25,Spear Phishing,Ontario,Attempt
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Inconnu,Victim
+2025-03-25,Personal Info,Ontario,Victim
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-25,Identity Fraud,Inconnu,Victim
+2025-03-25,Personal Info,Inconnu,Attempt
+2025-03-25,Identity Fraud,Inconnu,Victim
+2025-03-25,Phishing,Inconnu,Attempt
+2025-03-25,Identity Fraud,Québec,Victim
+2025-03-26,Personal Info,Manitoba,Attempt
+2025-03-26,Phishing,Ontario,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Identity Fraud,Colombie-Britannique,Victim
+2025-03-26,Identity Fraud,Alberta,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Personal Info,Québec,Victim
+2025-03-26,Phishing,Inconnu,Attempt
+2025-03-26,Personal Info,Colombie-Britannique,Attempt
+2025-03-26,Identity Fraud,Alberta,Victim
+2025-03-26,Identity Fraud,Inconnu,Victim
+2025-03-26,Phishing,Inconnu,Victim
+2025-03-26,Identity Fraud,Colombie-Britannique,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Personal Info,Inconnu,Attempt
+2025-03-26,Identity Fraud,Alberta,Victim
+2025-03-26,Phishing,Ontario,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Spear Phishing,Québec,Victim
+2025-03-26,Spear Phishing,Québec,Victim
+2025-03-26,Phishing,Inconnu,Attempt
+2025-03-26,Personal Info,Québec,Victim
+2025-03-26,Personal Info,Québec,Attempt
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Identity Fraud,Alberta,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Phishing,Colombie-Britannique,Attempt
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Phishing,Ontario,Victim
+2025-03-26,Identity Fraud,Colombie-Britannique,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Phishing,Alberta,Victim
+2025-03-26,Personal Info,Québec,Victim
+2025-03-26,Personal Info,Québec,Victim
+2025-03-26,Spear Phishing,Québec,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Identity Fraud,Alberta,Victim
+2025-03-26,Identity Fraud,Alberta,Victim
+2025-03-26,Identity Fraud,Colombie-Britannique,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Identity Fraud,Inconnu,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Personal Info,Ontario,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Identity Fraud,Colombie-Britannique,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Spear Phishing,Alberta,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Personal Info,Québec,Victim
+2025-03-26,Identity Fraud,Inconnu,Victim
+2025-03-26,Phishing,Québec,Attempt
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Personal Info,Alberta,Victim
+2025-03-26,Phishing,Ontario,Victim
+2025-03-26,Identity Fraud,Colombie-Britannique,Victim
+2025-03-26,Identity Fraud,Alberta,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Phishing,Québec,Attempt
+2025-03-26,Personal Info,Québec,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Personal Info,Ontario,Victim
+2025-03-26,Phishing,Québec,Attempt
+2025-03-26,Identity Fraud,Inconnu,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-26,Identity Fraud,Québec,Victim
+2025-03-26,Identity Fraud,Ontario,Victim
+2025-03-27,Identity Fraud,Ontario,Victim
+2025-03-27,Identity Fraud,Ontario,Victim
+2025-03-27,Identity Fraud,Québec,Victim
+2025-03-27,Identity Fraud,Ontario,Victim
+2025-03-27,Identity Fraud,Ontario,Victim
+2025-03-27,Identity Fraud,Saskatchewan,Victim
+2025-03-27,Identity Fraud,Québec,Victim
+2025-03-27,Identity Fraud,Québec,Victim
+2025-03-27,Spear Phishing,Colombie-Britannique,Victim
+2025-03-27,Identity Fraud,Colombie-Britannique,Victim
+2025-03-27,Identity Fraud,Québec,Victim
+2025-03-27,Personal Info,Ontario,Victim
+2025-03-27,Identity Fraud,Québec,Victim
+2025-03-27,Identity Fraud,Québec,Victim
+2025-03-27,Identity Fraud,Québec,Victim
+2025-03-27,Identity Fraud,Ontario,Victim
+2025-03-27,Personal Info,Québec,Victim
+2025-03-27,Personal Info,Québec,Attempt
+2025-03-27,Personal Info,Québec,Victim
+2025-03-27,Phishing,Colombie-Britannique,Attempt
+2025-03-27,Phishing,Colombie-Britannique,Attempt
+2025-03-27,Identity Fraud,Ontario,Victim
+2025-03-27,Identity Fraud,Colombie-Britannique,Victim
+2025-03-27,Identity Fraud,Québec,Victim
+2025-03-27,Phishing,Inconnu,Attempt
+2025-03-27,Identity Fraud,Ontario,Victim
+2025-03-27,Identity Fraud,Colombie-Britannique,Victim
+2025-03-27,Identity Fraud,Ontario,Victim
+2025-03-27,Identity Fraud,Manitoba,Victim
+2025-03-27,Identity Fraud,Québec,Victim
+2025-03-27,Identity Fraud,Québec,Victim
+2025-03-27,Identity Fraud,Québec,Victim
+2025-03-28,Identity Fraud,Ontario,Victim
+2025-03-28,Identity Fraud,Ontario,Victim
+2025-03-28,Personal Info,Québec,Victim
+2025-03-28,Identity Fraud,Ontario,Victim
+2025-03-28,Identity Fraud,Inconnu,Attempt
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Identity Fraud,Inconnu,Victim
+2025-03-28,Personal Info,Colombie-Britannique,Victim
+2025-03-28,Identity Fraud,Colombie-Britannique,Victim
+2025-03-28,Identity Fraud,Ontario,Victim
+2025-03-28,Personal Info,Ontario,Victim
+2025-03-28,Personal Info,Inconnu,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Identity Fraud,Colombie-Britannique,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Phishing,Ontario,Attempt
+2025-03-28,Phishing,Colombie-Britannique,Attempt
+2025-03-28,Phishing,Colombie-Britannique,Attempt
+2025-03-28,Identity Fraud,Manitoba,Victim
+2025-03-28,Phishing,Ontario,Attempt
+2025-03-28,Identity Fraud,Ontario,Victim
+2025-03-28,Phishing,Ontario,Attempt
+2025-03-28,Spear Phishing,Inconnu,Attempt
+2025-03-28,Identity Fraud,Ontario,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Phishing,Inconnu,Attempt
+2025-03-28,Identity Fraud,Ontario,Victim
+2025-03-28,Identity Fraud,Ontario,Victim
+2025-03-28,Spear Phishing,Alberta,Victim
+2025-03-28,Identity Fraud,Colombie-Britannique,Victim
+2025-03-28,Phishing,Inconnu,Victim
+2025-03-28,Identity Fraud,Nouvelle-Écosse,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Personal Info,Québec,Victim
+2025-03-28,Personal Info,Ontario,Attempt
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Personal Info,Ontario,Victim
+2025-03-28,Phishing,Québec,Victim
+2025-03-28,Spear Phishing,Inconnu,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Identity Fraud,Ontario,Victim
+2025-03-28,Identity Fraud,Colombie-Britannique,Victim
+2025-03-28,Identity Fraud,Manitoba,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Identity Fraud,Alberta,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Personal Info,Alberta,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Personal Info,Ontario,Victim
+2025-03-28,Identity Fraud,Nouveau-Brunswick,Victim
+2025-03-28,Personal Info,Ontario,Victim
+2025-03-28,Identity Fraud,Colombie-Britannique,Victim
+2025-03-28,Phishing,Alberta,Attempt
+2025-03-28,Personal Info,Colombie-Britannique,Attempt
+2025-03-28,Identity Fraud,Ontario,Victim
+2025-03-28,Identity Fraud,Ontario,Victim
+2025-03-28,Spear Phishing,Ontario,Victim
+2025-03-28,Personal Info,Alberta,Victim
+2025-03-28,Identity Fraud,Ontario,Attempt
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Identity Fraud,Colombie-Britannique,Victim
+2025-03-28,Identity Fraud,Saskatchewan,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Identity Fraud,Ontario,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Identity Fraud,Québec,Victim
+2025-03-28,Phishing,Hors Canada,Attempt
+2025-03-28,Phishing,Ontario,Victim
+2025-03-28,Identity Fraud,Colombie-Britannique,Victim
+2025-03-28,Identity Fraud,Ontario,Victim
+2025-03-29,Phishing,Inconnu,Attempt
+2025-03-29,Spear Phishing,Inconnu,Victim
+2025-03-29,Identity Fraud,Inconnu,Victim
+2025-03-29,Identity Fraud,Ontario,Victim
+2025-03-29,Identity Fraud,Ontario,Victim
+2025-03-29,Phishing,Inconnu,Attempt
+2025-03-29,Identity Fraud,Inconnu,Victim
+2025-03-29,Phishing,Inconnu,Attempt
+2025-03-29,Phishing,Ontario,Attempt
+2025-03-29,Identity Fraud,Inconnu,Victim
+2025-03-29,Phishing,Inconnu,Attempt
+2025-03-29,Identity Fraud,Saskatchewan,Victim
+2025-03-29,Identity Fraud,Ontario,Victim
+2025-03-29,Personal Info,Ontario,Victim
+2025-03-29,Personal Info,Québec,Victim
+2025-03-29,Identity Fraud,Québec,Victim
+2025-03-29,Identity Fraud,Ontario,Victim
+2025-03-29,Identity Fraud,Inconnu,Victim
+2025-03-29,Phishing,Colombie-Britannique,Attempt
+2025-03-29,Phishing,Ontario,Attempt
+2025-03-29,Identity Fraud,Colombie-Britannique,Victim
+2025-03-29,Identity Fraud,Ontario,Victim
+2025-03-29,Spear Phishing,Colombie-Britannique,Attempt
+2025-03-29,Identity Fraud,Ontario,Victim
+2025-03-30,Identity Fraud,Ontario,Victim
+2025-03-30,Identity Fraud,Inconnu,Victim
+2025-03-30,Identity Fraud,Manitoba,Victim
+2025-03-30,Personal Info,Québec,Victim
+2025-03-30,Identity Fraud,Inconnu,Victim
+2025-03-30,Identity Fraud,Québec,Victim
+2025-03-30,Spear Phishing,Colombie-Britannique,Victim
+2025-03-31,Identity Fraud,Inconnu,Victim
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Personal Info,Ontario,Attempt
+2025-03-31,Identity Fraud,Alberta,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Identity Fraud,Inconnu,Victim
+2025-03-31,Phishing,Ontario,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Identity Fraud,Alberta,Victim
+2025-03-31,Personal Info,Alberta,Attempt
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Phishing,Inconnu,Attempt
+2025-03-31,Personal Info,Québec,Attempt
+2025-03-31,Identity Fraud,Colombie-Britannique,Victim
+2025-03-31,Personal Info,Alberta,Victim
+2025-03-31,Phishing,Inconnu,Attempt
+2025-03-31,Personal Info,Ontario,Victim
+2025-03-31,Personal Info,Ontario,Victim
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Personal Info,Québec,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Personal Info,Québec,Victim
+2025-03-31,Personal Info,Ontario,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Personal Info,Ontario,Victim
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Phishing,Inconnu,Attempt
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Phishing,Québec,Attempt
+2025-03-31,Identity Fraud,Inconnu,Victim
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Phishing,Manitoba,Attempt
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Personal Info,Colombie-Britannique,Victim
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Personal Info,Alberta,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Identity Fraud,Alberta,Victim
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Spear Phishing,Saskatchewan,Victim
+2025-03-31,Spear Phishing,Inconnu,Victim
+2025-03-31,Phishing,Inconnu,Attempt
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Identity Fraud,Alberta,Victim
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Identity Fraud,Inconnu,Victim
+2025-03-31,Identity Fraud,Inconnu,Victim
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Identity Fraud,Colombie-Britannique,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Identity Fraud,Colombie-Britannique,Victim
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Phishing,Inconnu,Attempt
+2025-03-31,Personal Info,Inconnu,Attempt
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Identity Fraud,Colombie-Britannique,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Identity Fraud,Québec,Victim
+2025-03-31,Personal Info,Colombie-Britannique,Victim
+2025-03-31,Identity Fraud,Ontario,Victim
+2025-03-31,Personal Info,Colombie-Britannique,Victim
+2025-03-31,Identity Fraud,Inconnu,Victim
+2025-03-31,Identity Fraud,Colombie-Britannique,Victim
+2025-03-31,Phishing,Ontario,Attempt
+2025-03-31,Identity Fraud,Alberta,Victim
+2025-03-31,Identity Fraud,Colombie-Britannique,Victim
