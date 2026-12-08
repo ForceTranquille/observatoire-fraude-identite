@@ -82,9 +82,11 @@ def construire() -> str:
     return "\n".join(lignes) + "\n"
 
 
-def main() -> None:
-    (config.RAPPORTS / "report.md").write_text(construire(), encoding="utf-8")
-    print((config.RAPPORTS / "report.md").read_text(encoding="utf-8"))
+def main(afficher: bool = True) -> None:
+    texte = construire()
+    (config.RAPPORTS / "report.md").write_text(texte, encoding="utf-8")
+    if afficher:
+        print(texte)
 
 
 if __name__ == "__main__":

@@ -36,6 +36,11 @@ REQUETES = {
         FROM signalements
         WHERE categorie = 'Identity Fraud' AND tranche_age NOT IN ('Inconnu', 'Entreprise', 'Décédé')
         GROUP BY tranche_age ORDER BY tranche_age""",
+    "methodes_sollicitation": """
+        SELECT methode,
+               SUM(type_plainte = 'Attempt') AS tentatives,
+               SUM(type_plainte = 'Victim') AS victimes
+        FROM signalements GROUP BY methode ORDER BY victimes DESC""",
     "intervalle_mars_2025": """
         SELECT COUNT(*) AS atteintes_identite_mars_2025
         FROM signalements
@@ -53,19 +58,24 @@ def charger(connexion: sqlite3.Connection) -> None:
     connexion.execute("CREATE INDEX IF NOT EXISTS idx_date ON signalements(date_recue)")
 
 
-def main() -> None:
+def main(afficher: bool = True) -> dict[str, pd.DataFrame]:
+    """Exécute les requêtes, écrit rapports/resultats_sql.md et retourne les résultats."""
     chemin = config.TRAITE / "fraude.db"
+    resultats = {}
     with closing(sqlite3.connect(chemin)) as connexion:
         charger(connexion)
         connexion.commit()
         sorties = []
         for nom, sql in REQUETES.items():
             resultat = pd.read_sql_query(sql, connexion)
+            resultats[nom] = resultat
             sorties.append(f"## {nom}\n\n```sql\n{sql.strip()}\n```\n\n{resultat.to_markdown(index=False)}\n")
-            print(f"\n--- {nom}\n{resultat.to_string(index=False)}")
+            if afficher:
+                print(f"\n--- {nom}\n{resultat.to_string(index=False)}")
     config.RAPPORTS.mkdir(exist_ok=True)
     (config.RAPPORTS / "resultats_sql.md").write_text(
         "# Résultats des requêtes SQL (SQLite local)\n\n" + "\n".join(sorties), encoding="utf-8")
+    return resultats
 
 
 if __name__ == "__main__":
