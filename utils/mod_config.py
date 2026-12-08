@@ -74,7 +74,9 @@ PROVINCES_CANADA = {
 }
 
 # Kafka
-KAFKA_BOOTSTRAP = "localhost:9092"
+# 127.0.0.1 plutôt que localhost : sous Windows, « localhost » peut d'abord viser
+# l'adresse IPv6 ::1, alors que Docker ne publie le port de Kafka que sur 127.0.0.1.
+KAFKA_BOOTSTRAP = "127.0.0.1:9092"
 TOPIC_SIGNALEMENTS = "fraude.signalements"
 TOPIC_FUITES = "fraude.fuites"
 TOPIC_ALERTES = "fraude.alertes"

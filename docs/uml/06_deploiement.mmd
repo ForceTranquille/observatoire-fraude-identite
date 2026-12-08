@@ -22,7 +22,7 @@ flowchart TB
         ATH["Athena"]
         S3 --> GL --> ATH
     end
-    PY -- "localhost:9092" --> KAF
+    PY -- "127.0.0.1:9092" --> KAF
     PY -- "HTTPS (boto3) : S3, Glue, Athena" --> S3
     GHD -- "git push / pull" --> REPO
     REPO -- "événement push / étiquette" --> WF

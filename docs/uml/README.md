@@ -156,7 +156,7 @@ sequenceDiagram
     Pipe-->>Main: bilan + tables Parquet
     Main->>SQL: 6 requêtes
     SQL-->>Main: résultats
-    alt Kafka joignable sur localhost:9092
+    alt Kafka joignable sur 127.0.0.1:9092
         Main->>K: producer : 5 000 signalements
         K-->>Main: consumer : bilan + alertes
     else Kafka arrêté
@@ -263,7 +263,7 @@ flowchart TB
         ATH["Athena"]
         S3 --> GL --> ATH
     end
-    PY -- "localhost:9092" --> KAF
+    PY -- "127.0.0.1:9092" --> KAF
     PY -- "HTTPS (boto3) : S3, Glue, Athena" --> S3
     GHD -- "git push / pull" --> REPO
     REPO -- "événement push / étiquette" --> WF

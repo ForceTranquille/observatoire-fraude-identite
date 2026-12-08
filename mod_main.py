@@ -66,13 +66,13 @@ def ecrire_sortie(bilan: dict, duree: float) -> None:
 
 
 def etape_kafka(args, bilan: dict, erreurs: list[str]) -> None:
-    """Étape 4 : producer puis consumer, si un broker répond sur localhost:9092."""
+    """Étape 4 : producer puis consumer, si un broker Kafka répond sur 127.0.0.1:9092."""
     console.print(affichage.etape(4, TOTAL, "Kafka : producer -> topics -> consumer"))
     if args.sans_kafka:
         console.print(affichage.avertissement("Kafka", "étape sautée (--sans-kafka)"))
         return
     if not services.kafka_disponible():
-        console.print(affichage.avertissement("Kafka", "aucun broker sur localhost:9092 : "
+        console.print(affichage.avertissement("Kafka", "Kafka ne répond pas sur 127.0.0.1:9092 : "
                                                        "lancer « docker compose up -d kafka »"))
         return
     from streaming import consumer, producer
