@@ -91,23 +91,43 @@ class Traitement:
         }
 
 
-def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
-    p = argparse.ArgumentParser()
-    p.add_argument("--serveur", default=os.getenv("KAFKA_BOOTSTRAP", config.KAFKA_BOOTSTRAP))
-    p.add_argument("--taille-lot", type=int, default=500)
-    p.add_argument("--max-messages", type=int, default=None, help="s'arrête après N signalements")
-    p.add_argument("--attente-max", type=int, default=60, help="secondes sans message avant d'arrêter")
-    args = p.parse_args()
+def ignorer_arriere(serveur: str = config.KAFKA_BOOTSTRAP, attente_s: int = 15) -> None:
+    """Place le groupe à la fin des topics avant une nouvelle publication.
 
+    Sans ça, un consumer du groupe « observatoire-fraude » commencerait par les
+    messages laissés par une exécution précédente, et le bilan de main.py
+    mélangerait anciens et nouveaux messages.
+    """
+    consommateur = KafkaConsumer(bootstrap_servers=serveur, group_id="observatoire-fraude",
+                                 enable_auto_commit=False)
+    try:
+        topics = [t for t in (config.TOPIC_SIGNALEMENTS, config.TOPIC_FUITES) if t in consommateur.topics()]
+        if not topics:
+            return  # premier lancement : rien à ignorer
+        consommateur.subscribe(topics)
+        fin = time.monotonic() + attente_s
+        while not consommateur.assignment() and time.monotonic() < fin:
+            consommateur.poll(timeout_ms=500)
+        if consommateur.assignment():
+            consommateur.seek_to_end()
+            for partition in consommateur.assignment():
+                consommateur.position(partition)
+            consommateur.commit()
+    finally:
+        consommateur.close()
+
+
+def executer(serveur: str = config.KAFKA_BOOTSTRAP, max_messages: int | None = None, attente_max: int = 60,
+             taille_lot: int = 500) -> dict:
+    """S'abonne aux topics, traite les messages et retourne le bilan (aussi écrit dans rapports/)."""
     consommateur = KafkaConsumer(
         config.TOPIC_SIGNALEMENTS, config.TOPIC_FUITES,
-        bootstrap_servers=args.serveur, group_id="observatoire-fraude",
+        bootstrap_servers=serveur, group_id="observatoire-fraude",
         auto_offset_reset="earliest", enable_auto_commit=True,
         value_deserializer=lambda v: json.loads(v.decode()),
-        consumer_timeout_ms=args.attente_max * 1000,
+        consumer_timeout_ms=attente_max * 1000,
     )
-    alertes = KafkaProducer(bootstrap_servers=args.serveur,
+    alertes = KafkaProducer(bootstrap_servers=serveur,
                             value_serializer=lambda v: json.dumps(v, ensure_ascii=False).encode())
     traitement = Traitement(alertes)
     debut = time.monotonic()
@@ -119,10 +139,10 @@ def main() -> None:
                 _ecrire_lot([message.value], "fuites")
                 continue
             traitement.recevoir(message.value)
-            if len(traitement.lot) >= args.taille_lot:
+            if len(traitement.lot) >= taille_lot:
                 traitement.vider()
             recus = traitement.stats["signalements"] + traitement.stats["rejetes"]
-            if args.max_messages and recus >= args.max_messages:
+            if max_messages and recus >= max_messages:
                 break
     finally:
         traitement.vider()
@@ -135,6 +155,18 @@ def main() -> None:
     (config.RAPPORTS / "bilan_streaming.json").write_text(
         json.dumps(bilan, ensure_ascii=False, indent=2), encoding="utf-8")
     log.info("Bilan : %s", bilan)
+    return bilan
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
+    p = argparse.ArgumentParser()
+    p.add_argument("--serveur", default=os.getenv("KAFKA_BOOTSTRAP", config.KAFKA_BOOTSTRAP))
+    p.add_argument("--taille-lot", type=int, default=500)
+    p.add_argument("--max-messages", type=int, default=None, help="s'arrête après N signalements")
+    p.add_argument("--attente-max", type=int, default=60, help="secondes sans message avant d'arrêter")
+    args = p.parse_args()
+    executer(args.serveur, args.max_messages, args.attente_max, args.taille_lot)
 
 
 if __name__ == "__main__":

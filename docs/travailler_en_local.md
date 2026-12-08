@@ -29,13 +29,20 @@ pip install -r requirements.txt
 
 ```powershell
 python main.py --echantillon          # essai rapide avec les 3 000 vrais signalements du dépôt
-python main.py                        # la vraie collecte : fichier, 2 API, scraping (environ 75 Mo)
+python main.py                        # toute la chaîne en 8 étapes (voir plus bas)
 type sortie.txt                       # le résumé, comme dans projet_ci du cours
 python -m pytest -q                   # les tests
 ruff check .                          # la qualité du code
 ```
 
 Les résultats arrivent dans `data\traite\` (DataFrames en Parquet), `docs\figures\` (graphiques) et `rapports\` (rapport, SQL).
+
+`python main.py` lance tout : collecte, graphiques, SQL, Kafka, S3, Glue, Athena et rapport. Pour que les étapes Kafka et AWS tournent aussi, il faut avant :
+
+- Docker Desktop ouvert et `docker compose up -d kafka` ;
+- le lab AWS démarré et le bloc « AWS CLI » collé dans `C:\Users\rabim\.aws\credentials`.
+
+Sinon, `main.py` saute ces étapes avec un avertissement jaune (WARN) et fait le reste. Options utiles : `--sans-aws`, `--sans-kafka`, `--sans-job-glue` (AWS sans relancer le job Glue ni le crawler, 4 minutes de moins).
 
 ## 5. Kafka avec Docker Desktop
 
@@ -51,14 +58,19 @@ docker compose down
 
 ## 6. AWS : l'ETL de base
 
-Dans AWS Academy : **Start Lab**, attendre que le voyant soit vert, puis **AWS Details → AWS CLI : Show**. Copier les trois valeurs dans PowerShell (elles changent à chaque démarrage du lab) :
+Dans AWS Academy : **Start Lab**, attendre que le voyant soit vert, puis **AWS Details → AWS CLI : Show**. Copier tout le bloc (il commence par `[default]`) dans le fichier de clés. Les valeurs changent à chaque démarrage du lab : on remplace le bloc à chaque séance.
 
 ```powershell
-$env:AWS_ACCESS_KEY_ID="..."
-$env:AWS_SECRET_ACCESS_KEY="..."
-$env:AWS_SESSION_TOKEN="..."
-$env:AWS_DEFAULT_REGION="us-east-1"
+New-Item -ItemType Directory -Force "$HOME\.aws" | Out-Null
+notepad "$HOME\.aws\credentials"      # coller le bloc, Ctrl+S
+python -c "import boto3; print(boto3.client('sts', region_name='us-east-1').get_caller_identity()['Arn'])"
+```
 
+Attention : Bloc-notes peut enregistrer le fichier sous `credentials.txt`. Il doit s'appeler `credentials`, sans extension (`Rename-Item "$HOME\.aws\credentials.txt" credentials`).
+
+Ensuite, soit `python main.py` fait tout, soit on lance les étapes une à une. Le rôle du lab pour Glue est `CapstoneGlueRole` (valeur par défaut des scripts) :
+
+```powershell
 python aws\envoyer_s3.py               # buckets -input et -output, données et script Glue
 python aws\glue_catalogue.py --lancer  # job c71-etl-job, puis crawler c71-s3-crawler
 python aws\athena_executer.py          # requêtes, puis relecture du CSV d'Athena -> rapports\athena\

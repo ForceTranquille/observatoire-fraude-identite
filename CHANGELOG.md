@@ -1,0 +1,50 @@
+# Journal des versions
+
+Chaque version est une étiquette Git (`git tag`). À partir de la v1.0.0, pousser une
+étiquette lance le workflow `release.yaml` : GitHub Actions refait toute la chaîne et
+publie le livrable dans l'onglet **Releases** du dépôt. Les versions 0.x marquent les
+grandes étapes du TP dans l'historique.
+
+## [v1.0.0] - 2026-12-07
+
+Une seule commande lance tout le projet.
+
+- `main.py` enchaîne les 8 étapes : collecte (fichier, 2 API, scraping), graphiques,
+  SQL local, Kafka (producer puis consumer), S3, Glue (job ETL et crawler), Athena,
+  puis rapport. Kafka et AWS sont sautés avec un avertissement s'ils ne sont pas démarrés.
+- Versionnement du livrable : workflow `release.yaml` déclenché par une étiquette de version (`v1.0.0` et suivantes),
+  qui publie les données, graphiques, rapports et la documentation dans une Release.
+- La CI produit des artefacts : résultats des tests (`pytest.xml`), rapports et `sortie.txt`
+  (`ci.yaml`), livrable de la collecte (`cml.yaml`) et livrable versionné (`release.yaml`).
+- `ci.yaml` et `cml.yaml` démarrent Kafka dans Docker : `main.py` fait aussi l'étape Kafka
+  sur GitHub.
+
+## [v0.4.0] - 2026-12-07
+
+- Affichage de la console dans le style du TP Observatoire énergétique QC (rich) :
+  bandeau, étapes OK/ERR, tableaux en français.
+- La collecte se relance à chaque push sur `main`, comme le `cml.yaml` du cours;
+  commentaire CML avec `sortie.txt` sous « ## Message: ».
+- Chaîne AWS exécutée dans le lab : buckets S3, job Glue `c71-etl-job`, crawler,
+  9 requêtes Athena. La table du job Glue et celle de pandas donnent les mêmes chiffres.
+- Kafka exécuté sur ma machine avec Docker : 5 000 signalements, 1 995 alertes.
+
+## [v0.3.0] - 2026-12-07
+
+- ETL de base AWS du cours du 7 décembre : script Glue en PySpark, job lancé avec le rôle,
+  workflow (job le lundi, puis crawler), relecture des résultats Athena en Python.
+- Guide pour travailler sur ma machine Windows (`docs/travailler_en_local.md`).
+
+## [v0.2.0] - 2026-12-07
+
+- Recentrage sur le contenu du cours : collecte, Kafka, AWS, SQL et CI.
+- Noms des ressources repris des laboratoires (buckets `-input`/`-output`, `c71_glue_db`,
+  `c71-s3-crawler`, `c71-glue-workflow`).
+- Chaîne CI en six étapes : notification (commentaire CML, résumé), livrable en artefact,
+  qualité du code avec ruff.
+
+## [v0.1.0] - 2026-12-06
+
+- Première version du pipeline : fichier du Centre antifraude, API de Statistique Canada
+  et des fuites de données, scraping du site du Centre antifraude, DataFrames, Kafka.
+- Documentation : README, dossier de conception, rapport, schéma du workflow.

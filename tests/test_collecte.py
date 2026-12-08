@@ -42,3 +42,19 @@ def test_fuite_expose_identite():
     commune = dict(nom="x", date_fuite=date(2024, 1, 1), date_ajout=date(2024, 2, 1), comptes_exposes=10)
     assert FuiteDonnees(**commune, types_donnees=("Email addresses", "Dates of birth")).expose_identite
     assert not FuiteDonnees(**commune, types_donnees=("Email addresses", "Passwords")).expose_identite
+
+
+def test_accents_lus_en_utf8_sans_charset_declare():
+    """Le site du Centre antifraude n'annonce pas de charset : sans correction, « identité » devient « identitÃ© »."""
+    import requests
+
+    from fraude.collecte import http
+
+    reponse = requests.Response()
+    reponse._content = "Vol d'identité et fraude à l'identité".encode()
+    reponse.headers["Content-Type"] = "text/html"
+    reponse.encoding = "ISO-8859-1"  # ce que requests choisit quand le charset manque
+    assert http.corriger_encodage(reponse).text == "Vol d'identité et fraude à l'identité"
+    reponse.headers["Content-Type"] = "text/html; charset=windows-1252"
+    reponse.encoding = "windows-1252"
+    assert http.corriger_encodage(reponse).encoding == "windows-1252"  # un charset déclaré est respecté

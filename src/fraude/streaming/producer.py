@@ -94,6 +94,20 @@ def publier_derniere_fuite(producer: KafkaProducer) -> None:
     log.info("Fuite publiée : %s (%d comptes)", fuite.nom, fuite.comptes_exposes)
 
 
+def executer(serveur: str = config.KAFKA_BOOTSTRAP, vitesse: float = 0, limite: int | None = None,
+             avec_fuite: bool = True) -> dict:
+    """Publie la dernière fuite et les signalements; retourne ce qui a été publié."""
+    producer = connecter(serveur)
+    try:
+        if avec_fuite:
+            publier_derniere_fuite(producer)
+        total = publier_signalements(producer, vitesse, limite)
+    finally:
+        producer.close()
+    log.info("Terminé : %d signalements publiés sur %s", total, config.TOPIC_SIGNALEMENTS)
+    return {"publies": total, "topic": config.TOPIC_SIGNALEMENTS}
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
     p = argparse.ArgumentParser()
@@ -103,12 +117,7 @@ def main() -> None:
     p.add_argument("--sans-fuites", action="store_true", help="ne pas interroger le catalogue des fuites")
     args = p.parse_args()
 
-    producer = connecter(args.serveur)
-    if not args.sans_fuites:
-        publier_derniere_fuite(producer)
-    total = publier_signalements(producer, args.vitesse, args.limite)
-    log.info("Terminé : %d signalements publiés sur %s", total, config.TOPIC_SIGNALEMENTS)
-    producer.close()
+    executer(args.serveur, args.vitesse, args.limite, avec_fuite=not args.sans_fuites)
 
 
 if __name__ == "__main__":

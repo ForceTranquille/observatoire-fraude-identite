@@ -1,0 +1,93 @@
+name: Version et livrable
+
+# Versionnement du livrable (« Repository → Version » au tableau du cours) :
+# quand je pousse une étiquette de version (git tag v1.0.0 puis git push origin v1.0.0),
+# GitHub Actions refait toute la chaîne puis publie une version (Release) avec
+# le livrable en pièces jointes : données, graphiques, rapports et documentation.
+#
+#   git tag -a v1.1.0 -m "Description de la version"
+#   git push origin v1.1.0
+
+on:
+  push:
+    tags: ["v[1-9]*"]   # v1.0.0 et suivantes; les v0.x marquent seulement l'historique
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Étiquette existante à publier (ex. v1.0.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  livrable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VERSION: ${{ github.event.inputs.version || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Vérifier que l'étiquette correspond à la version du code
+        run: |
+          CODE=$(python -c "import sys; sys.path.insert(0, 'src'); import fraude; print(fraude.__version__)")
+          echo "Étiquette : $VERSION, version du code : $CODE"
+          test "v$CODE" = "$VERSION"
+
+      - name: Qualité et tests
+        run: |
+          ruff check .
+          python -m pytest -q
+
+      - name: Démarrer Kafka (Docker)
+        run: docker compose up -d --wait kafka
+
+      - name: "Build : toute la chaîne avec main.py"
+        run: python main.py --sans-aws
+
+      - name: Préparer le livrable
+        run: |
+          mkdir -p livrable
+          zip -qr "livrable/donnees-$VERSION.zip" data/traite rapports sortie.txt
+          zip -qr "livrable/graphiques-$VERSION.zip" docs/figures
+          zip -qr "livrable/documentation-$VERSION.zip" README.md docs/dossier_conception.md docs/rapport.md \
+            docs/travailler_en_local.md docs/presentation.pptx docs/diagrammes
+          cp sortie.txt "livrable/sortie-$VERSION.txt"
+          ls -lh livrable
+
+      - name: Artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: livrable-${{ env.VERSION }}
+          path: livrable/
+          retention-days: 90
+
+      - name: Publier la version sur GitHub (Releases)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Notes de version : la section de CHANGELOG.md qui porte cette étiquette
+          awk -v v="## [$VERSION]" 'index($0, v)==1 {ok=1; next} ok && /^## \[/ {exit} ok' CHANGELOG.md > notes.md
+          echo "" >> notes.md
+          echo "### Résultat de l'exécution" >> notes.md
+          echo '```' >> notes.md
+          cat sortie.txt >> notes.md
+          echo '```' >> notes.md
+          if gh release view "$VERSION" > /dev/null 2>&1; then
+            gh release upload "$VERSION" livrable/* --clobber
+          else
+            gh release create "$VERSION" livrable/* --title "Observatoire $VERSION" --notes-file notes.md
+          fi
+          echo "### Version $VERSION publiée" >> "$GITHUB_STEP_SUMMARY"
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
+
+      - if: always()
+        run: docker compose down -v

@@ -1,18 +1,18 @@
 flowchart LR
     DEV["Développeur<br/>(Rabi)<br/>branche main"]
     subgraph GCS["Gestionnaire de code source : GitHub.com"]
-        REPO[("Dépôt<br/>observatoire-fraude-identite<br/>versions (commits)")]
+        REPO[("Dépôt<br/>observatoire-fraude-identite<br/>versions : commits et étiquettes v1.0.0")]
     end
     subgraph SRV["Serveur CI : GitHub Actions + CML"]
-        YML["Déclenchement<br/>ci.yaml · cml.yaml"]
-        BUILD["④ Build<br/>pip install · pytest<br/>python main.py<br/>Kafka dans Docker"]
+        YML["③ Déclenchement<br/>ci.yaml · cml.yaml · release.yaml"]
+        BUILD["④ Build<br/>ruff · pytest<br/>python main.py<br/>(collecte, SQL, Kafka dans Docker)"]
     end
     NOTIF["⑤ Notification<br/>commentaire CML sur le commit<br/>résumé de l'exécution<br/>courriel si échec"]
-    SORTIE[("⑥ Sortie : livrable<br/>artefact livrable-collecte<br/>Parquet, graphiques,<br/>rapports, sortie.txt")]
+    SORTIE[("⑥ Sortie : livrable<br/>artefacts (tests, données, graphiques, rapports)<br/>Release versionnée v1.0.0")]
 
     REPO -- "① pull / checkout" --> DEV
-    DEV -- "② push / check-in" --> REPO
-    REPO -- "③ push ou horaire (lundi)" --> YML
+    DEV -- "② push / check-in<br/>git tag" --> REPO
+    REPO -- "push, étiquette<br/>ou horaire (lundi)" --> YML
     YML --> BUILD
     BUILD --> NOTIF
     BUILD --> SORTIE

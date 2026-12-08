@@ -38,11 +38,21 @@ def _patienter(hote: str) -> None:
     _dernier_appel[hote] = time.monotonic()
 
 
+def corriger_encodage(reponse: requests.Response) -> requests.Response:
+    """Le site du Centre antifraude n'annonce pas de charset dans son en-tête HTTP.
+    requests applique alors la norme HTTP (ISO-8859-1) et les accents deviennent
+    « IdentitÃ© ». Sans charset déclaré, on lit la page en UTF-8, ce qu'elle est."""
+    type_contenu = reponse.headers.get("Content-Type", "").lower()
+    if "text/" in type_contenu and "charset" not in type_contenu:
+        reponse.encoding = "utf-8"
+    return reponse
+
+
 def get(url: str, **kwargs) -> requests.Response:
     _patienter(urlparse(url).netloc)
     reponse = session().get(url, timeout=kwargs.pop("timeout", 60), **kwargs)
     reponse.raise_for_status()
-    return reponse
+    return corriger_encodage(reponse)
 
 
 def post(url: str, **kwargs) -> requests.Response:

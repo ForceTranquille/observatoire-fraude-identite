@@ -144,6 +144,22 @@ def lancer_crawler(glue) -> None:
     log.info("Tables cataloguées : %s", ", ".join(t["Name"] for t in tables))
 
 
+def executer(bucket_input: str = config.S3_BUCKET_INPUT, role: str = config.GLUE_ROLE,
+             region: str = config.AWS_REGION, lancer: bool = True) -> list[str]:
+    """Crée ou met à jour base, job, crawler et workflow; lance le job puis le crawler.
+    Retourne la liste des tables du catalogue."""
+    glue = boto3.client("glue", region_name=region)
+    role = arn_du_role(role, region)
+    creer_base(glue)
+    creer_job(glue, bucket_input, role)
+    creer_crawler(glue, bucket_input, role)
+    creer_workflow(glue)
+    if lancer:
+        lancer_job(glue)
+        lancer_crawler(glue)
+    return [t["Name"] for t in glue.get_tables(DatabaseName=config.GLUE_DATABASE)["TableList"]]
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s : %(message)s")
     p = argparse.ArgumentParser()
@@ -153,15 +169,7 @@ def main() -> None:
     p.add_argument("--lancer", action="store_true", help="lance le job, puis le crawler")
     args = p.parse_args()
 
-    glue = boto3.client("glue", region_name=args.region)
-    role = arn_du_role(args.role, args.region)
-    creer_base(glue)
-    creer_job(glue, args.bucket_input, role)
-    creer_crawler(glue, args.bucket_input, role)
-    creer_workflow(glue)
-    if args.lancer:
-        lancer_job(glue)
-        lancer_crawler(glue)
+    executer(args.bucket_input, args.role, args.region, args.lancer)
 
 
 if __name__ == "__main__":

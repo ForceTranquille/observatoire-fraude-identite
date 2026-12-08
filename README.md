@@ -40,7 +40,7 @@ Le scraper lit le `robots.txt` avant chaque page et attend deux secondes entre d
 5. **Kafka** (`src/fraude/streaming/`, `docker-compose.yml`) : `producer.py` publie les signalements et la dernière fuite, `consumer.py` s'abonne aux topics, tient des compteurs, publie des alertes et écrit des lots JSON prêts pour S3.
 6. **AWS** (`aws/`) : buckets `observatoire-fraude-identite-input` et `observatoire-fraude-identite-output`, base Glue `c71_glue_db`, crawler `c71-s3-crawler`, workflow `c71-glue-workflow`, requêtes Athena.
 7. **SQL local** (`src/fraude/sql_local.py`) : les mêmes analyses dans SQLite, sans compte AWS.
-8. **Chaîne CI** (`.github/workflows/`) : `ci.yaml` lance les tests et un vrai Kafka à chaque envoi de code. `cml.yaml` relance la collecte à chaque push de code sur `main` et chaque lundi, publie le rapport CML en commentaire (notification) et dépose les données, graphiques et rapports dans un artefact téléchargeable, `livrable-collecte-N` (sortie). Les six étapes sont détaillées dans le [dossier de conception](docs/dossier_conception.md#7-chaîne-dintégration-continue).
+8. **Chaîne CI** (`.github/workflows/`) : `ci.yaml` lance ruff, les tests et `main.py` avec un vrai Kafka à chaque envoi de code, puis dépose les résultats des tests en artefact. `release.yaml` publie une version (Release) avec le livrable quand je pousse une étiquette `v1.0.0`. Les versions sont décrites dans [CHANGELOG.md](CHANGELOG.md). `cml.yaml` relance la collecte à chaque push de code sur `main` et chaque lundi, publie le rapport CML en commentaire (notification) et dépose les données, graphiques et rapports dans un artefact téléchargeable, `livrable-collecte-N` (sortie). Les six étapes sont détaillées dans le [dossier de conception](docs/dossier_conception.md#7-chaîne-dintégration-continue).
 
 ## Ce que montrent les données
 
@@ -61,7 +61,7 @@ Pour travailler sur Windows et pousser avec GitHub Desktop, le guide pas à pas 
 python -m venv .venv && source .venv/bin/activate      # Windows : .venv\Scripts\activate
 pip install -r requirements.txt
 
-python main.py                  # tout le pipeline : collecte, graphiques, SQL, rapport -> sortie.txt
+python main.py                  # toute la chaîne : collecte, graphiques, SQL, Kafka, S3, Glue, Athena, rapport
 python main.py --echantillon    # démo rapide avec les 3 000 vrais signalements de data/echantillon/
 python -m pytest -q             # tests
 ```
@@ -90,7 +90,8 @@ Les identifiants viennent de `aws configure` ou des variables d'environnement, j
 ## Structure
 
 ```
-├── main.py                point d'entrée : collecte, graphiques, SQL, rapport -> sortie.txt
+├── main.py                point d'entrée : lance toute la chaîne en 8 étapes -> sortie.txt
+├── CHANGELOG.md           journal des versions (étiquettes Git v0.1.0 à v1.0.0)
 ├── src/fraude/
 │   ├── collecte/          fichier_cafc, api_statcan, api_fuites, scraping_cafc, http
 │   ├── streaming/         producer.py, consumer.py (Kafka)

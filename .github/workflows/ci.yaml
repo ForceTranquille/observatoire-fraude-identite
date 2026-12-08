@@ -24,9 +24,32 @@ jobs:
           ruff check . --output-format=github
           echo "### Qualité du code : aucune remarque de ruff" >> "$GITHUB_STEP_SUMMARY"
       - name: Tests unitaires
-        run: python -m pytest -q
-      - name: Pipeline complet en mode échantillon
-        run: python main.py --echantillon
+        run: |
+          mkdir -p resultats-tests
+          python -m pytest -q --junitxml=resultats-tests/pytest.xml
+      - name: Démarrer Kafka (Docker)
+        run: docker compose up -d --wait kafka
+      # main.py enchaîne toute la chaîne : collecte, graphiques, SQL, Kafka et rapport.
+      # Pas de secrets AWS dans ce workflow : les étapes AWS sont sautées avec un avertissement.
+      - name: Pipeline complet avec main.py (échantillon, avec Kafka)
+        run: python main.py --echantillon --sans-aws --messages-kafka 2000
+      - name: Vérifier le bilan Kafka produit par main.py
+        run: |
+          python3 -c "import json; b=json.load(open('rapports/bilan_streaming.json')); assert b['signalements'] == 2000 and b.get('rejetes', 0) == 0, b"
+      - if: always()
+        run: docker compose down -v
+      # Étape 6 de la chaîne CI : sortie. Résultats des tests et de l'exécution, téléchargeables
+      # dans l'onglet Actions.
+      - name: Artefact (tests et résultats)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-tests-${{ github.run_number }}
+          path: |
+            resultats-tests/
+            rapports/
+            sortie.txt
+          retention-days: 14
 
   kafka:
     runs-on: ubuntu-latest

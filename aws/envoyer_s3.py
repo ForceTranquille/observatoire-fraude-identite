@@ -154,6 +154,25 @@ def envoyer_tables(s3, bucket: str) -> None:
             envoyer_dossier(s3, dossier, bucket, f"curated/{table}")
 
 
+def executer(bucket_input: str = config.S3_BUCKET_INPUT, bucket_output: str = config.S3_BUCKET_OUTPUT,
+             region: str = config.AWS_REGION, sans_brut: bool = False) -> dict:
+    """Crée les deux buckets et y dépose tout; retourne le nombre de fichiers par dossier."""
+    s3 = boto3.client("s3", region_name=region)
+    creer_bucket(s3, bucket_input, region)
+    creer_bucket(s3, bucket_output, region)
+    bilan = {"bruts": 0, "tables": 0, "flux": 0}
+    if not sans_brut and config.BRUT.exists():
+        bilan["bruts"] = envoyer_brut(s3, bucket_input)
+    envoyer_script_glue(s3, bucket_input)
+    envoyer_tables(s3, bucket_input)
+    bilan["tables"] = sum((config.TRAITE / f"{t}.parquet").exists() for t in TABLES)
+    flux = config.DONNEES / "flux"
+    if flux.exists():
+        envoyer_dossier(s3, flux, bucket_input, "flux")
+        bilan["flux"] = sum(1 for f in flux.rglob("*") if f.is_file())
+    return bilan
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s : %(message)s")
     p = argparse.ArgumentParser()
@@ -163,16 +182,7 @@ def main() -> None:
     p.add_argument("--sans-brut", action="store_true", help="ne pas envoyer data/brut (75 Mo)")
     args = p.parse_args()
 
-    s3 = boto3.client("s3", region_name=args.region)
-    creer_bucket(s3, args.bucket_input, args.region)
-    creer_bucket(s3, args.bucket_output, args.region)
-    if not args.sans_brut and config.BRUT.exists():
-        envoyer_brut(s3, args.bucket_input)
-    envoyer_script_glue(s3, args.bucket_input)
-    envoyer_tables(s3, args.bucket_input)
-    flux = config.DONNEES / "flux"
-    if flux.exists():
-        envoyer_dossier(s3, flux, args.bucket_input, "flux")
+    executer(args.bucket_input, args.bucket_output, args.region, args.sans_brut)
 
 
 if __name__ == "__main__":

@@ -77,17 +77,15 @@ def nom_fichier(numero: int, titre: str) -> str:
     return f"{numero:02d}_{court}.csv"
 
 
-def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s : %(message)s")
-    p = argparse.ArgumentParser()
-    p.add_argument("--bucket-output", default=config.S3_BUCKET_OUTPUT)
-    p.add_argument("--region", default=config.AWS_REGION)
-    args = p.parse_args()
-
-    athena = boto3.client("athena", region_name=args.region)
-    s3 = boto3.client("s3", region_name=args.region)
-    sortie = f"s3://{args.bucket_output}/athena/"
+def executer_tout(bucket_output: str = config.S3_BUCKET_OUTPUT, region: str = config.AWS_REGION
+                  ) -> list[tuple[str, pd.DataFrame | None]]:
+    """Exécute chaque requête, relit son CSV et le copie dans rapports/athena/.
+    Retourne (titre, résultat) pour chaque requête; None si elle a échoué."""
+    athena = boto3.client("athena", region_name=region)
+    s3 = boto3.client("s3", region_name=region)
+    sortie = f"s3://{bucket_output}/athena/"
     DOSSIER_RESULTATS.mkdir(parents=True, exist_ok=True)
+    resultats = []
     for numero, (titre, sql) in enumerate(requetes(FICHIER_SQL.read_text(encoding="utf-8")), start=1):
         log.info("Requête : %s", titre)
         try:
@@ -95,9 +93,24 @@ def main() -> None:
             resultat = lire_resultat(s3, emplacement)
         except (RuntimeError, ClientError, BotoCoreError, pd.errors.ParserError) as erreur:
             log.error("Échec : %s", erreur)
+            resultats.append((titre, None))
             continue
         resultat.to_csv(DOSSIER_RESULTATS / nom_fichier(numero, titre), index=False)
-        print(resultat.head(10).to_string(index=False))
+        resultats.append((titre, resultat))
+    return resultats
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s : %(message)s")
+    p = argparse.ArgumentParser()
+    p.add_argument("--bucket-output", default=config.S3_BUCKET_OUTPUT)
+    p.add_argument("--region", default=config.AWS_REGION)
+    args = p.parse_args()
+
+    for titre, resultat in executer_tout(args.bucket_output, args.region):
+        if resultat is not None:
+            print(f"\n--- {titre}")
+            print(resultat.head(10).to_string(index=False))
 
 
 if __name__ == "__main__":

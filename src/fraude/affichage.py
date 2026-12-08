@@ -1,7 +1,7 @@
 """Mise en forme de ce que main.py affiche dans la console.
 
 Même présentation que le TP Observatoire énergétique QC : bandeau d'en-tête,
-étapes [1/4] à [4/4] avec OK ou ERR pour chaque source, puis des tableaux rich
+étapes [1/8] à [8/8] avec OK ou ERR pour chaque source, puis des tableaux rich
 aux coins arrondis. Tout est écrit en mots complets : nombres à la française,
 montants en dollars au complet, catégories du Centre antifraude traduites.
 """
@@ -166,8 +166,9 @@ def origine(code: str) -> str:
 # --- Éléments d'affichage (même style que le TP Hydro-Québec) ---------------------
 
 def bandeau() -> Panel:
+    from fraude import __version__
     return Panel.fit(
-        "[bold white]OBSERVATOIRE DE LA FRAUDE ET DU VOL D'IDENTITÉ[/bold white]\n"
+        f"[bold white]OBSERVATOIRE DE LA FRAUDE ET DU VOL D'IDENTITÉ[/bold white]  [dim]v{__version__}[/dim]\n"
         "[cyan]Collecte multi-sources, SQL, Kafka, AWS et chaîne CI (420-C71-BB)[/cyan]",
         border_style="bright_cyan",
         padding=(0, 2),
@@ -361,6 +362,40 @@ def site_centre_antifraude(fiches: pd.DataFrame, nouvelles: pd.DataFrame) -> lis
     ]
 
 
+def kafka(bilan_kafka: dict) -> Table:
+    table = nouveau_tableau("Flux Kafka : producer -> topics -> consumer")
+    table.add_column("Indicateur", style="bold white", no_wrap=True)
+    table.add_column("Valeur", justify="right", style="bold", no_wrap=True)
+    for etiquette, valeur in [
+        ("Signalements publiés par le producer", entier(bilan_kafka.get("publies", 0))),
+        ("Signalements lus par le consumer", entier(bilan_kafka.get("signalements", 0))),
+        ("Messages rejetés", entier(bilan_kafka.get("rejetes", 0))),
+        ("Victimes", entier(bilan_kafka.get("victimes", 0))),
+        ("Alertes d'identité publiées (fraude.alertes)", entier(bilan_kafka.get("alertes_identite", 0))),
+        ("Débit du consumer", f"{decimal(bilan_kafka.get('debit_msg_s') or 0)} messages/s"),
+    ]:
+        table.add_row(etiquette, valeur)
+    return table
+
+
+def controle_glue(resultat: pd.DataFrame) -> Table:
+    """Requête Athena 9 : la table du job Glue contre celle de pandas."""
+    noms = {"annee": "Année", "signalements_glue": "Signalements (Glue)",
+            "signalements_pandas": "Signalements (pandas)", "atteintes_glue": "Atteintes (Glue)",
+            "atteintes_pandas": "Atteintes (pandas)"}
+    table = nouveau_tableau("Contrôle Athena : job Glue c71-etl-job contre pandas")
+    for colonne in resultat.columns:
+        table.add_column(noms.get(colonne, colonne), justify="left" if colonne == "annee" else "right",
+                         no_wrap=True)
+    table.add_column("Identique", justify="center", no_wrap=True)
+    for _, rangee in resultat.iterrows():
+        pareil = (rangee.get("signalements_glue") == rangee.get("signalements_pandas")
+                  and rangee.get("atteintes_glue") == rangee.get("atteintes_pandas"))
+        table.add_row(*[str(int(rangee[c])) if c == "annee" else entier(rangee[c]) for c in resultat.columns],
+                      "[bold green]oui[/bold green]" if pareil else "[bold red]non[/bold red]")
+    return table
+
+
 def lire_table(nom: str) -> pd.DataFrame | None:
     chemin = config.TRAITE / f"{nom}.parquet"
     return pd.read_parquet(chemin) if chemin.exists() else None
@@ -391,6 +426,13 @@ def resume(bilan: dict) -> str:
     if bilan.get("scraping"):
         lignes.append(("Pages lues sur le site", f"{bilan['scraping']['fiches']} fiches et "
                                                  f"{bilan['scraping']['nouvelles']} nouvelles"))
+    if bilan.get("kafka"):
+        lignes.append(("Messages Kafka traités", f"{entier(bilan['kafka'].get('signalements', 0))}, "
+                                                 f"{entier(bilan['kafka'].get('alertes_identite', 0))} alertes"))
+    if bilan.get("aws"):
+        aws = bilan["aws"]
+        lignes.append(("AWS (S3, Glue, Athena)", f"{aws.get('tables_glue', 0)} tables Glue, "
+                                                 f"{aws.get('requetes_ok', 0)} requêtes Athena réussies"))
     manquantes = bilan.get("sources_manquantes") or []
     lignes.append(("Sources manquantes", ", ".join(manquantes) if manquantes else "aucune"))
     return liste(lignes)

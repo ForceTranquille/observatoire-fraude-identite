@@ -128,11 +128,11 @@ Le projet suit la chaîne CI vue en cours. Ici, le livrable, ce sont les donnée
 | Étape du cours | Dans le projet |
 |---|---|
 | ① Pull / checkout | Je récupère la dernière version de la branche `main` (`git pull`), qui contient aussi les résultats poussés par le workflow du lundi |
-| ② Push / check-in | J'envoie mes changements sur GitHub (`git push`) |
-| ③ Le serveur CI est averti | GitHub Actions réagit à l'événement `push` sur `main` (`ci.yaml` et `cml.yaml`, comme le `cml.yaml` du cours) et, pour la collecte, à l'horaire du lundi 10 h 17 UTC. C'est un déclenchement par événement : pas besoin d'interroger le dépôt régulièrement (*polling*), comme le ferait un Jenkins configuré en *Poll SCM* |
-| ④ Build | Sur une machine Ubuntu : installation des dépendances, tests (`pytest`), pipeline complet (`python main.py`) et test de Kafka dans Docker |
+| ② Push / check-in | J'envoie mes changements sur GitHub (`git push`). Pour une version, j'ajoute une étiquette : `git tag -a v1.0.0` puis `git push origin v1.0.0` |
+| ③ Le serveur CI est averti | GitHub Actions réagit à l'événement `push` sur `main` (`ci.yaml` et `cml.yaml`, comme le `cml.yaml` du cours), à une étiquette de version (`release.yaml`) et, pour la collecte, à l'horaire du lundi 10 h 17 UTC. C'est un déclenchement par événement : pas besoin d'interroger le dépôt régulièrement (*polling*), comme le ferait un Jenkins configuré en *Poll SCM* |
+| ④ Build | Sur une machine Ubuntu : installation des dépendances, qualité (`ruff`), tests (`pytest`), puis toute la chaîne avec `python main.py`, Kafka compris (démarré dans Docker) |
 | ⑤ Notification | CML publie le rapport en commentaire sur le commit, le rapport s'affiche dans le résumé de l'exécution, et GitHub m'envoie un courriel si le workflow échoue (à la personne qui a poussé, ou à moi pour l'exécution du lundi, puisque c'est moi qui ai réglé l'horaire) |
-| ⑥ Sortie : livrable | L'artefact `livrable-collecte-N` (données Parquet, graphiques, rapports, `sortie.txt`) se télécharge pendant 30 jours depuis l'onglet Actions |
+| ⑥ Sortie : livrable | Trois artefacts dans l'onglet Actions : `ci-tests-N` (résultats des tests, rapports), `livrable-collecte-N` (données Parquet, graphiques, rapports, `sortie.txt`) et `livrable-vX.Y.Z`. Pour une étiquette de version, le livrable est aussi publié pour de bon dans l'onglet **Releases** (données, graphiques, documentation) |
 
 ### Les outils de la chaîne
 
@@ -146,14 +146,14 @@ Le projet suit la chaîne CI vue en cours. Ici, le livrable, ce sont les donnée
 
 | Composante du schéma du cours | Dans le projet |
 |---|---|
-| Gestionnaire de code source | GitHub.com, branche `main` |
+| Gestionnaire de code source | GitHub.com, branche `main`, versions marquées par des étiquettes (`CHANGELOG.md`) |
 | Serveur CI | GitHub Actions |
 | Poll | Remplacé par les événements `push` et `schedule` |
 | Scripts | `main.py`, `aws/*.py`, commandes des fichiers `.yaml` |
 | Build | Installation des dépendances et image Docker du producer et du consumer |
-| Tests unitaires | 11 tests `pytest` : nettoyage, scraping, Kafka, S3 simulé |
+| Tests unitaires | Tests `pytest` : nettoyage, scraping, Kafka, S3 et Glue simulés, affichage |
 | Suivi de la qualité du code | `ruff` à chaque envoi : le build échoue s'il trouve une erreur |
-| Publication automatique des artefacts | Artefact `livrable-collecte-N` à chaque exécution de `cml.yaml` |
+| Publication automatique des artefacts | `ci-tests-N`, `livrable-collecte-N`, et une Release versionnée à chaque étiquette (`release.yaml`) |
 | Système de notification | Commentaire CML, résumé de l'exécution, courriel en cas d'échec |
 | Serveur de test | Machine Ubuntu de GitHub Actions, où le pipeline tourne d'abord sur l'échantillon, puis avec un vrai Kafka |
 
