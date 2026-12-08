@@ -40,7 +40,7 @@ Le scraper lit le `robots.txt` avant chaque page et attend deux secondes entre d
 5. **Kafka** (`src/fraude/streaming/`, `docker-compose.yml`) : `producer.py` publie les signalements et la dernière fuite, `consumer.py` s'abonne aux topics, tient des compteurs, publie des alertes et écrit des lots JSON prêts pour S3.
 6. **AWS** (`aws/`) : buckets `observatoire-fraude-identite-input` et `observatoire-fraude-identite-output`, base Glue `c71_glue_db`, crawler `c71-s3-crawler`, workflow `c71-glue-workflow`, requêtes Athena.
 7. **SQL local** (`src/fraude/sql_local.py`) : les mêmes analyses dans SQLite, sans compte AWS.
-8. **Chaîne CI** (`.github/workflows/`) : `ci.yaml` lance les tests et un vrai Kafka à chaque envoi de code. `cml.yaml` relance la collecte chaque lundi, publie le rapport CML en commentaire (notification) et dépose les données, graphiques et rapports dans un artefact téléchargeable, `livrable-collecte-N` (sortie). Les six étapes sont détaillées dans le [dossier de conception](docs/dossier_conception.md#6-chaîne-dintégration-continue).
+8. **Chaîne CI** (`.github/workflows/`) : `ci.yaml` lance les tests et un vrai Kafka à chaque envoi de code. `cml.yaml` relance la collecte chaque lundi, publie le rapport CML en commentaire (notification) et dépose les données, graphiques et rapports dans un artefact téléchargeable, `livrable-collecte-N` (sortie). Les six étapes sont détaillées dans le [dossier de conception](docs/dossier_conception.md#7-chaîne-dintégration-continue).
 
 ## Ce que montrent les données
 
@@ -54,6 +54,8 @@ Chiffres de la collecte du 6 décembre 2026. Ils sont mis à jour chaque semaine
 L'analyse complète est dans [`docs/rapport.md`](docs/rapport.md), la conception dans [`docs/dossier_conception.md`](docs/dossier_conception.md) et la présentation dans [`docs/presentation.pptx`](docs/presentation.pptx).
 
 ## Lancer le projet
+
+Pour travailler sur Windows et pousser avec GitHub Desktop, le guide pas à pas est dans [`docs/travailler_en_local.md`](docs/travailler_en_local.md), avec un plan B dans la console AWS si Python est bloqué dans le compte du labo.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows : .venv\Scripts\activate
@@ -78,9 +80,9 @@ Le cours présente Kafka avec Zookeeper. Les versions récentes fonctionnent san
 ### AWS
 
 ```bash
-python aws/envoyer_s3.py                 # crée les buckets -input et -output, envoie raw/ curated/ flux/
-python aws/glue_catalogue.py --lancer    # c71_glue_db, c71-s3-crawler, c71-glue-workflow (lundi 12 h UTC)
-python aws/athena_executer.py            # requêtes de aws/athena_requetes.sql -> bucket -output
+python aws/envoyer_s3.py                 # buckets -input et -output : raw/, curated/, flux/, scripts/
+python aws/glue_catalogue.py --lancer    # job c71-etl-job (script Glue), puis crawler c71-s3-crawler
+python aws/athena_executer.py            # requêtes Athena, puis relecture du CSV de sortie -> rapports/athena/
 ```
 
 Les identifiants viennent de `aws configure` ou des variables d'environnement, jamais du code. Les buckets sont créés privés, versionnés et refusent les connexions sans TLS. Le crawler utilise le rôle `CapstoneGlueRole` du labo.

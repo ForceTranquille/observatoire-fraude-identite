@@ -3,7 +3,8 @@
 Deux buckets, comme au cours (S3_C71_input / S3_C71_output) :
 
     s3://observatoire-fraude-identite-input/
-        raw/        copies brutes (CSV du CAFC, JSON des fuites, pages HTML)
+        raw/        copies brutes : raw/cafc/ (CSV), raw/fuites/ (JSON), raw/pages/ (HTML)
+        scripts/    script du job Glue (glue_job_etl.py)
         curated/    tables nettoyées en Parquet (signalements partitionnés par année)
         flux/       lots JSON Lines écrits par le consumer Kafka
     s3://observatoire-fraude-identite-output/
@@ -97,6 +98,31 @@ def envoyer_dossier(s3, local: Path, bucket: str, prefixe: str) -> int:
     return n
 
 
+# Rangement des copies brutes dans raw/ : un dossier par source, pour que
+# le job Glue lise seulement le CSV du Centre antifraude.
+RANGEMENT_BRUT = {".csv": "raw/cafc", ".json": "raw/fuites", ".html": "raw/pages"}
+SCRIPT_GLUE = Path(__file__).with_name("glue_job_etl.py")
+
+
+def envoyer_brut(s3, bucket: str, dossier: Path = config.BRUT) -> int:
+    n = 0
+    for fichier in sorted(p for p in dossier.iterdir() if p.is_file()):
+        prefixe = RANGEMENT_BRUT.get(fichier.suffix.lower())
+        if prefixe is None:
+            continue
+        s3.upload_file(str(fichier), bucket, f"{prefixe}/{fichier.name}")
+        n += 1
+    log.info("%d copies brutes -> s3://%s/raw/", n, bucket)
+    return n
+
+
+def envoyer_script_glue(s3, bucket: str) -> str:
+    cle = f"scripts/{SCRIPT_GLUE.name}"
+    s3.upload_file(str(SCRIPT_GLUE), bucket, cle)
+    log.info("Script Glue -> s3://%s/%s", bucket, cle)
+    return f"s3://{bucket}/{cle}"
+
+
 def envoyer_tables(s3, bucket: str) -> None:
     """Réécrit chaque table en Parquet, puis remplace sa version dans curated/."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -134,7 +160,8 @@ def main() -> None:
     creer_bucket(s3, args.bucket_input, args.region)
     creer_bucket(s3, args.bucket_output, args.region)
     if not args.sans_brut and config.BRUT.exists():
-        envoyer_dossier(s3, config.BRUT, args.bucket_input, "raw")
+        envoyer_brut(s3, args.bucket_input)
+    envoyer_script_glue(s3, args.bucket_input)
     envoyer_tables(s3, args.bucket_input)
     flux = config.DONNEES / "flux"
     if flux.exists():

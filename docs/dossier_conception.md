@@ -103,7 +103,23 @@ Les objets métier sont dans `src/fraude/modeles.py` :
 | Scripts Kafka | `producer.py`, `consumer.py` |
 | Workflow CML | `.github/workflows/cml.yaml` |
 
-## 6. Chaîne d'intégration continue
+## 6. L'ETL de base dans AWS
+
+Le projet suit le schéma « AWS – ETL de base » vu en cours le 7 décembre.
+
+| Étape du schéma | Dans le projet |
+|---|---|
+| Réception des données (CSV, JSON...) et sauvegarde | `main.py` collecte et garde les copies brutes dans `data/brut/` |
+| Envoi avec Python et boto3 vers le bucket source | `aws/envoyer_s3.py` : `raw/cafc/` (CSV), `raw/fuites/` (JSON), `raw/pages/` (HTML) dans `observatoire-fraude-identite-input` |
+| Script Glue, lancé avec l'ARN du rôle | `aws/glue_job_etl.py`, job `c71-etl-job` : extraction du CSV brut, transformation (colonnes en français, montants, âges), chargement en Parquet dans `curated/signalements_glue/` |
+| Destination : base de données (tables) | Le crawler `c71-s3-crawler` crée les tables de `c71_glue_db` |
+| Requêtes SQL avec Athena | `aws/athena_requetes.sql`, lancées par `aws/athena_executer.py` |
+| Résultat CSV dans le bucket de sortie | `s3://observatoire-fraude-identite-output/athena/` |
+| Script Python qui relit le CSV | `aws/athena_executer.py` relit chaque CSV avec boto3 dans un DataFrame et le copie dans `rapports/athena/` |
+
+Le workflow `c71-glue-workflow` enchaîne le tout chaque lundi : un déclencheur planifié lance le job, puis un déclencheur conditionnel lance le crawler quand le job a réussi. Si Python est bloqué vers S3 dans le compte du labo, les mêmes étapes se font à la main dans la console (plan B dans `docs/travailler_en_local.md`).
+
+## 7. Chaîne d'intégration continue
 
 Le projet suit la chaîne CI vue en cours. Ici, le livrable, ce sont les données : chaque exécution produit un artefact qui contient les données collectées, les graphiques et les rapports.
 
@@ -141,7 +157,7 @@ Le projet suit la chaîne CI vue en cours. Ici, le livrable, ce sont les donnée
 | Système de notification | Commentaire CML, résumé de l'exécution, courriel en cas d'échec |
 | Serveur de test | Machine Ubuntu de GitHub Actions, où le pipeline tourne d'abord sur l'échantillon, puis avec un vrai Kafka |
 
-## 7. Respect des sites et éthique
+## 8. Respect des sites et éthique
 
 - Lecture du `robots.txt` avant chaque page scrapée. Si la réponse est illisible, le scraper s'arrête.
 - Deux secondes minimum entre deux requêtes vers le même site, et un user-agent qui dit qui on est.

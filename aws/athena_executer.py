@@ -1,7 +1,10 @@
-"""Étape AWS 3 : exécuter les requêtes Athena de athena_requetes.sql.
+"""Étape AWS 3 : exécuter les requêtes Athena, puis relire leurs résultats en Python.
 
-Les résultats sont écrits dans s3://observatoire-fraude-identite-output/athena/,
-comme le bucket de sortie du schéma vu en cours, et un résumé est affiché.
+Comme dans le schéma « AWS – ETL de base » du cours :
+1. Athena exécute chaque requête de athena_requetes.sql sur les tables Glue;
+2. Athena écrit le résultat en CSV dans s3://observatoire-fraude-identite-output/athena/;
+3. ce script relit le CSV depuis le bucket de sortie avec boto3, le charge dans
+   un DataFrame pandas et le copie dans rapports/athena/.
 
     python aws/athena_executer.py
 """
@@ -9,12 +12,17 @@ comme le bucket de sortie du schéma vu en cours, et un résumé est affiché.
 from __future__ import annotations
 
 import argparse
+import io
 import logging
+import re
 import sys
 import time
+import unicodedata
 from pathlib import Path
+from urllib.parse import urlparse
 
 import boto3
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from fraude import config  # noqa: E402
@@ -22,6 +30,7 @@ from fraude import config  # noqa: E402
 log = logging.getLogger("aws.athena")
 
 FICHIER_SQL = Path(__file__).with_name("athena_requetes.sql")
+DOSSIER_RESULTATS = config.RAPPORTS / "athena"
 
 
 def requetes(texte: str) -> list[tuple[str, str]]:
@@ -38,19 +47,33 @@ def requetes(texte: str) -> list[tuple[str, str]]:
     return resultat
 
 
-def executer(athena, sql: str, sortie: str) -> list[list[str]]:
+def executer(athena, sql: str, sortie: str) -> str:
+    """Lance la requête et retourne l'emplacement S3 du CSV de résultats."""
     qid = athena.start_query_execution(
         QueryString=sql, QueryExecutionContext={"Database": config.GLUE_DATABASE},
         ResultConfiguration={"OutputLocation": sortie})["QueryExecutionId"]
     while True:
-        etat = athena.get_query_execution(QueryExecutionId=qid)["QueryExecution"]["Status"]
+        execution = athena.get_query_execution(QueryExecutionId=qid)["QueryExecution"]
+        etat = execution["Status"]
         if etat["State"] in ("SUCCEEDED", "FAILED", "CANCELLED"):
             break
         time.sleep(1)
     if etat["State"] != "SUCCEEDED":
         raise RuntimeError(etat.get("StateChangeReason", etat["State"]))
-    lignes = athena.get_query_results(QueryExecutionId=qid, MaxResults=20)["ResultSet"]["Rows"]
-    return [[c.get("VarCharValue", "") for c in r["Data"]] for r in lignes]
+    return execution["ResultConfiguration"]["OutputLocation"]
+
+
+def lire_resultat(s3, emplacement: str) -> pd.DataFrame:
+    """Relit un CSV de résultats Athena (s3://bucket/cle.csv) dans un DataFrame."""
+    url = urlparse(emplacement)
+    objet = s3.get_object(Bucket=url.netloc, Key=url.path.lstrip("/"))
+    return pd.read_csv(io.BytesIO(objet["Body"].read()))
+
+
+def nom_fichier(numero: int, titre: str) -> str:
+    sans_accents = unicodedata.normalize("NFKD", titre).encode("ascii", "ignore").decode()
+    court = re.sub(r"[^a-z0-9]+", "_", sans_accents.lower()).strip("_")[:50]
+    return f"{numero:02d}_{court}.csv"
 
 
 def main() -> None:
@@ -61,14 +84,19 @@ def main() -> None:
     args = p.parse_args()
 
     athena = boto3.client("athena", region_name=args.region)
+    s3 = boto3.client("s3", region_name=args.region)
     sortie = f"s3://{args.bucket_output}/athena/"
-    for titre, sql in requetes(FICHIER_SQL.read_text(encoding="utf-8")):
+    DOSSIER_RESULTATS.mkdir(parents=True, exist_ok=True)
+    for numero, (titre, sql) in enumerate(requetes(FICHIER_SQL.read_text(encoding="utf-8")), start=1):
         log.info("Requête : %s", titre)
         try:
-            for ligne in executer(athena, sql, sortie)[:11]:
-                print("   " + " | ".join(ligne))
+            emplacement = executer(athena, sql, sortie)
         except RuntimeError as erreur:
             log.error("Échec : %s", erreur)
+            continue
+        resultat = lire_resultat(s3, emplacement)
+        resultat.to_csv(DOSSIER_RESULTATS / nom_fichier(numero, titre), index=False)
+        print(resultat.head(10).to_string(index=False))
 
 
 if __name__ == "__main__":

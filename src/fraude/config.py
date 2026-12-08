@@ -84,6 +84,8 @@ GLUE_DATABASE = "c71_glue_db"
 GLUE_CRAWLER = "c71-s3-crawler"
 GLUE_WORKFLOW = "c71-glue-workflow"
 GLUE_TRIGGER = "c71-glue-trigger"
+GLUE_TRIGGER_CRAWLER = "c71-crawler-trigger"
+GLUE_JOB = "c71-etl-job"
 GLUE_ROLE = "CapstoneGlueRole"
 AWS_REGION = "us-east-1"
 
