@@ -1,4 +1,15 @@
-"""Construit rapports/report.md à partir du bilan de collecte (publié par CML).
+"""Construit rapports/report.md, le rapport publié par CML.
+
+C'est ce qu'on lit dans le commentaire sur le commit, dans le résumé de
+l'exécution GitHub Actions et dans le courriel de notification. Il est donc
+pensé pour être lu vite, sur un téléphone comme sur un écran :
+
+1. un verdict d'une ligne (tout va bien, ou ce qui manque);
+2. les chiffres clés, en gros;
+3. ce qu'il faut retenir, en trois phrases;
+4. l'évolution par année, avec une barre pour voir la tendance sans graphique;
+5. l'état de chaque étape de la chaîne;
+6. le détail des sources et des fichiers, replié par défaut.
 
     python -m io_d.mod_rapport
 """
@@ -12,6 +23,22 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from utils import mod_config as config
+from utils.mod_affichage import dollars, entier, pourcentage
+
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
+        "novembre", "décembre"]
+PROVENANCE = {
+    "telechargement": "Téléchargé en direct",
+    "api": "API interrogée en direct",
+    "site": "Site lu en direct",
+    "fichier_local": "Copie locale",
+    "copie_brute": "Copie locale",
+    "instantane": "Copie de secours (API injoignable)",
+    "echantillon": "Échantillon de démonstration",
+}
+NOMS_SOURCES = {"cafc": "Centre antifraude", "statcan": "Statistique Canada",
+                "fuites": "catalogue des fuites", "scraping": "site du Centre antifraude"}
+LARGEUR_BARRE = 12
 
 
 def _image(nom: str) -> str:
@@ -23,69 +50,197 @@ def _image(nom: str) -> str:
     return f"../docs/figures/{nom}"
 
 
-def _n(x) -> str:
-    return f"{x:,}".replace(",", " ") if isinstance(x, int) else str(x)
+def date_en_francais(moment: datetime) -> str:
+    """2026-12-08 04:48 -> « 8 décembre 2026 à 4 h 48 UTC »."""
+    return f"{moment.day} {MOIS[moment.month - 1]} {moment.year} à {moment.hour} h {moment:%M} UTC"
 
 
-def construire() -> str:
-    """Rédige le rapport Markdown publié par CML : sources, chiffres clés, résultats Kafka."""
-    bilan = json.loads((config.RAPPORTS / "bilan_collecte.json").read_text(encoding="utf-8"))
+def barre(valeur: float, maximum: float) -> str:
+    """Petite barre horizontale en caractères, lisible dans un courriel comme sur GitHub."""
+    if not maximum:
+        return ""
+    pleins = round(LARGEUR_BARRE * valeur / maximum)
+    return "█" * pleins + "░" * (LARGEUR_BARRE - pleins)
+
+
+def pluriel(nombre: int, mot: str) -> str:
+    """pluriel(0, "message rejeté") -> « 0 message rejeté »; pluriel(3, ...) -> « 3 messages rejetés »."""
+    if nombre < 2:
+        return f"{entier(nombre)} {mot}"
+    return f"{entier(nombre)} " + " ".join(m + "s" for m in mot.split())
+
+
+def _verdict(bilan: dict) -> list[str]:
+    manquantes = bilan.get("sources_manquantes") or []
+    recues = [cle for cle in NOMS_SOURCES if bilan.get(cle)]
+    secours = [cle for cle in recues if bilan[cle].get("origine") in ("instantane", "copie_brute", "fichier_local")]
+    nuance = f", dont {pluriel(len(secours), 'copie locale')} ({', '.join(NOMS_SOURCES[c] for c in secours)})" \
+        if secours else ""
+    if manquantes:
+        return [f"> ⚠️ **Collecte incomplète** : {pluriel(len(recues), 'source reçue')} sur 4, "
+                f"il manque {', '.join(NOMS_SOURCES.get(m, m) for m in manquantes)}. "
+                "Les chiffres ci-dessous portent sur ce qui a été reçu."]
+    if len(recues) < 4:
+        return [f"> ✅ **Collecte terminée** : {pluriel(len(recues), 'source')} sur 4{nuance}."]
+    return [f"> ✅ **Collecte complète** : 4 sources sur 4{nuance}."]
+
+
+def _annee_partielle(fin) -> bool:
+    return hasattr(fin, "month") and (fin.month, fin.day) != (12, 31)
+
+
+def _par_annee() -> pd.DataFrame | None:
+    chemin = config.TRAITE / "signalements.parquet"
+    if not chemin.exists():
+        return None
+    df = pd.read_parquet(chemin, columns=["annee", "atteinte_identite", "date_recue"])
+    table = df.groupby("annee").agg(signalements=("atteinte_identite", "size"),
+                                    identite=("atteinte_identite", "sum"),
+                                    part=("atteinte_identite", "mean"),
+                                    dernier=("date_recue", "max"))
+    return table
+
+
+def _a_retenir(cafc: dict, annees: pd.DataFrame | None, kafka: dict | None) -> list[str]:
+    points = []
+    if annees is not None and len(annees) >= 2:
+        premiere, derniere = annees.index[0], annees.index[-1]
+        fin = annees.loc[derniere, "dernier"]
+        partiel = f" (jusqu'au {fin:%d}/{fin:%m})" if _annee_partielle(fin) else ""
+        debut_part = pourcentage(annees.loc[premiere, "part"] * 100)
+        fin_part = pourcentage(annees.loc[derniere, "part"] * 100)
+        points.append(f"La part des atteintes à l'identité passe de **{debut_part}** en {premiere} "
+                      f"à **{fin_part}** en {derniere}{partiel}.")
+    part_qc = cafc["signalements_quebec"] / cafc["signalements"] * 100 if cafc["signalements"] else 0
+    points.append(f"Le Québec compte **{entier(cafc['signalements_quebec'])}** signalements, "
+                  f"soit {pourcentage(part_qc)} de l'ensemble des signalements.")
+    points.append(f"**{pourcentage(cafc['part_victimes_avec_perte'] * 100)}** des victimes ont perdu de l'argent; "
+                  f"les pertes déclarées atteignent {dollars(cafc['pertes_totales'])}.")
+    if kafka:
+        points.append(f"Dans Kafka, {entier(kafka.get('signalements', 0))} signalements ont été rejoués : "
+                      f"{pluriel(kafka.get('alertes_identite', 0), 'alerte')} d'identité, "
+                      f"{pluriel(kafka.get('rejetes', 0), 'message rejeté')}.")
+    return [f"- {p}" for p in points]
+
+
+def _etat_chaine(bilan: dict, kafka: dict | None) -> list[str]:
+    manquantes = bilan.get("sources_manquantes") or []
+    sources = sum(1 for cle in ("cafc", "statcan", "fuites", "scraping") if bilan.get(cle))
+    lignes = ["| Étape | État | Détail |", "|---|:---:|---|"]
+    manque = ", il manque " + ", ".join(NOMS_SOURCES.get(m, m) for m in manquantes) if manquantes else ""
+    lignes.append(f"| Collecte (fichier, API, scraping) | {'⚠️' if manquantes else '✅'} | "
+                  f"{pluriel(sources, 'source')}{manque} |")
+    lignes.append("| Nettoyage et DataFrames | ✅ | Tables Parquet dans `donnees/processed/` |")
+    lignes.append("| SQL local et graphiques | ✅ | `rapports/resultats_sql.md`, `docs/figures/` |")
+    if kafka:
+        rejets = kafka.get("rejetes", 0)
+        lignes.append(f"| Kafka | {'⚠️' if rejets else '✅'} | {entier(kafka.get('signalements', 0))} messages lus, "
+                      f"{pluriel(rejets, 'rejeté')}, {pluriel(kafka.get('alertes_identite', 0), 'alerte')} |")
+    else:
+        lignes.append("| Kafka | ➖ | Non lancé pendant cette exécution |")
+    aws = bilan.get("aws")
+    if aws is not None:
+        erreurs = aws.get("erreurs") or []
+        detail = (f"{aws.get('tables_glue', 0)} tables Glue, {aws.get('requetes_ok', 0)} requêtes Athena réussies"
+                  + (f"; erreur : {', '.join(erreurs)}" if erreurs else ""))
+        lignes.append(f"| AWS (S3, Glue, Athena) | {'⚠️' if erreurs else '✅'} | {detail} |")
+    else:
+        lignes.append("| AWS (S3, Glue, Athena) | ➖ | Non lancé pendant cette exécution (lab du cours) |")
+    return lignes
+
+
+def _sources(bilan: dict) -> list[str]:
+    lignes = ["| Source | Collecte | Volume | Période | Provenance |", "|---|---|---:|---|---|"]
     cafc = bilan["cafc"]
-    ou = "par GitHub Actions" if os.getenv("GITHUB_ACTIONS") else "en local"
-    lignes = [
-        "# Rapport de collecte : fraude et vol d'identité",
-        f"_Généré le {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC {ou}._",
-        "",
-        "## Sources",
-        "",
-        "| Source | Type | Volume | Origine |",
-        "|---|---|---|---|",
-        f"| Centre antifraude du Canada | Fichier CSV | {_n(cafc['signalements'])} signalements "
-        f"({cafc['periode'][0]} au {cafc['periode'][1]}) | {cafc.get('origine', '-')} |",
-    ]
-    if "statcan" in bilan:
+    lignes.append(f"| Centre antifraude du Canada | Fichier CSV | {entier(cafc['signalements'])} signalements | "
+                  f"{cafc['periode'][0]} au {cafc['periode'][1]} | {PROVENANCE.get(cafc.get('origine'), '-')} |")
+    if bilan.get("statcan"):
         s = bilan["statcan"]
-        lignes.append(f"| Statistique Canada | API | {s['valeurs']} valeurs ({s['annees'][0]} à {s['annees'][1]}) "
-                      f"| {s.get('origine', '-')} |")
-    if "fuites" in bilan:
+        lignes.append(f"| Statistique Canada (35-10-0177) | API | {entier(s['valeurs'])} valeurs | "
+                      f"{s['annees'][0]} à {s['annees'][1]} | {PROVENANCE.get(s.get('origine'), '-')} |")
+    if bilan.get("fuites"):
         f = bilan["fuites"]
-        lignes.append(f"| Catalogue des fuites | API | {f['fuites']} fuites, dont {f['touchant_identite']} "
-                      f"exposant l'identité | {f.get('origine', '-')} |")
-    if "scraping" in bilan:
+        lignes.append(f"| Catalogue des fuites (Have I Been Pwned) | API | {entier(f['fuites'])} fuites | — | "
+                      f"{PROVENANCE.get(f.get('origine'), '-')} |")
+    if bilan.get("scraping"):
         s = bilan["scraping"]
         lignes.append(f"| Site du Centre antifraude | Scraping | {s['fiches']} fiches, {s['nouvelles']} nouvelles "
-                      f"| {s.get('origine', '-')} |")
-    if bilan.get("sources_manquantes"):
-        lignes += ["", f"**Sources manquantes : {', '.join(bilan['sources_manquantes'])}**"]
+                      f"| — | {PROVENANCE.get(s.get('origine'), '-')} |")
+    return lignes
+
+
+def construire(execution: dict | None = None) -> str:
+    """Rédige le rapport Markdown publié par CML.
+
+    execution : le bilan de mod_main.py (avec Kafka et AWS quand ils ont tourné).
+    Sans lui, on relit rapports/bilan_collecte.json et le dernier bilan Kafka.
+    """
+    bilan = execution or json.loads((config.RAPPORTS / "bilan_collecte.json").read_text(encoding="utf-8"))
+    kafka = bilan.get("kafka")
+    fichier_kafka = config.RAPPORTS / "bilan_streaming.json"
+    if kafka is None and execution is None and fichier_kafka.exists():
+        kafka = json.loads(fichier_kafka.read_text(encoding="utf-8"))
+    cafc = bilan["cafc"]
+    annees = _par_annee()
+    ou = "GitHub Actions" if os.getenv("GITHUB_ACTIONS") else "exécution locale"
+
+    lignes = [
+        "# 🛡️ Observatoire de la fraude et du vol d'identité",
+        "",
+        f"**Rapport de collecte** · {date_en_francais(datetime.now(timezone.utc))} · {ou} · v{config.VERSION}",
+        "",
+        *_verdict(bilan),
+        "",
+        "## En bref",
+        "",
+        "| Indicateur | Valeur |",
+        "|---|---:|",
+        f"| Signalements au Centre antifraude | **{entier(cafc['signalements'])}** |",
+        f"| Atteintes à l'identité | **{entier(cafc['atteintes_identite'])}** · "
+        f"{pourcentage(cafc['part_identite'] * 100)} |",
+        f"| Victimes · tentatives | {entier(cafc['victimes'])} · {entier(cafc['tentatives'])} |",
+        f"| Pertes déclarées par les victimes | **{dollars(cafc['pertes_totales'])}** |",
+        f"| Signalements venant du Québec | {entier(cafc['signalements_quebec'])} |",
+    ]
+    if bilan.get("fuites"):
+        f = bilan["fuites"]
+        lignes.append(f"| Fuites de données exposant l'identité | {entier(f['touchant_identite'])} "
+                      f"sur {entier(f['fuites'])} |")
+
+    lignes += ["", "## À retenir", "", *_a_retenir(cafc, annees, kafka)]
+
+    if annees is not None:
+        maximum = annees["signalements"].max()
+        lignes += ["", "## Évolution par année", "",
+                   "| Année | Signalements | | Atteintes à l'identité | Part |", "|---|---:|---|---:|---:|"]
+        for annee, r in annees.iterrows():
+            lignes.append(f"| {annee} | {entier(r['signalements'])} | `{barre(r['signalements'], maximum)}` | "
+                          f"{entier(r['identite'])} | {pourcentage(r['part'] * 100)} |")
+        fin = annees["dernier"].iloc[-1]
+        if _annee_partielle(fin):
+            lignes += ["", f"_{annees.index[-1]} : année partielle, données jusqu'au {fin:%Y-%m-%d}._"]
+        lignes += ["", f"![Signalements reçus par mois]({_image('01_signalements_mensuels.png')})"]
+
+    lignes += ["", "## État de la chaîne", "", *_etat_chaine(bilan, kafka)]
 
     lignes += [
-        "", "## Chiffres clés", "",
-        f"- Atteintes à l'identité : {_n(cafc['atteintes_identite'])} ({cafc['part_identite']:.1%} des signalements)",
-        f"- Victimes : {_n(cafc['victimes'])}, tentatives : {_n(cafc['tentatives'])}",
-        f"- Pertes déclarées : {cafc['pertes_totales'] / 1e9:.2f} milliard $",
-        f"- Signalements au Québec : {_n(cafc['signalements_quebec'])}",
-        "", f"![Signalements mensuels]({_image('01_signalements_mensuels.png')})",
+        "", "<details>", "<summary><b>Sources et fichiers produits</b></summary>", "",
+        *_sources(bilan), "",
+        "**Fichiers** : `donnees/processed/*.parquet` · `rapports/resultats_sql.md` · `rapports/bilan_collecte.json` · "
+        "`docs/figures/` · `sortie.txt`. L'artefact de l'exécution les contient tous (onglet Actions).",
+        "", "</details>",
+        "",
+        "---",
+        "<sub>Données publiques : Centre antifraude du Canada (signalements anonymisés), Statistique Canada, "
+        "catalogue Have I Been Pwned. Aucune donnée personnelle n'est collectée. Projet 420-C71-BB, "
+        "Collège de Bois-de-Boulogne.</sub>",
     ]
-    chemin = config.TRAITE / "signalements.parquet"
-    if chemin.exists():
-        df = pd.read_parquet(chemin, columns=["annee", "atteinte_identite"])
-        t = df.groupby("annee")["atteinte_identite"].agg(["size", "sum", "mean"])
-        lignes += ["", "## Par année", "",
-                   "| Année | Signalements | Atteintes à l'identité | Part |", "|---|---|---|---|"]
-        lignes += [f"| {a} | {_n(int(r['size']))} | {_n(int(r['sum']))} | {r['mean']:.1%} |"
-                   for a, r in t.iterrows()]
-    streaming = config.RAPPORTS / "bilan_streaming.json"
-    if streaming.exists():
-        b = json.loads(streaming.read_text(encoding="utf-8"))
-        lignes += ["", "## Dernier passage Kafka", "",
-                   f"- {b.get('signalements', 0)} signalements consommés, "
-                   f"{b.get('alertes_identite', 0)} alertes identité, {b.get('rejetes', 0)} rejetés"]
     return "\n".join(lignes) + "\n"
 
 
-def main(afficher: bool = True) -> None:
+def main(afficher: bool = True, execution: dict | None = None) -> None:
     """Écrit rapports/report.md et l'affiche au besoin."""
-    texte = construire()
+    texte = construire(execution)
     (config.RAPPORTS / "report.md").write_text(texte, encoding="utf-8")
     if afficher:
         print(texte)

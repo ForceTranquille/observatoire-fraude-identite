@@ -43,3 +43,17 @@ def test_crochets_des_donnees_ne_sont_pas_du_balisage():
                        "titre": ["[Mise à jour] Alerte", "Fraude [/b] test"]})
     texte = affichage.en_texte(affichage.tableau("Nouvelles", df))
     assert "[Mise à jour] Alerte" in texte and "Fraude [/b] test" in texte
+
+
+def test_rapport_cml_lisible():
+    from io_d import mod_rapport
+
+    bilan = {"cafc": {"signalements": 10, "periode": ["2021-01-02", "2025-09-29"], "atteintes_identite": 4,
+                      "part_identite": 0.4, "victimes": 6, "tentatives": 4, "pertes_totales": 1200.0,
+                      "part_victimes_avec_perte": 0.5, "signalements_quebec": 2, "origine": "telechargement"},
+             "sources_manquantes": ["fuites"], "kafka": {"signalements": 10, "rejetes": 0, "alertes_identite": 4}}
+    texte = mod_rapport.construire(bilan)
+    assert "⚠️ **Collecte incomplète**" in texte and "il manque catalogue des fuites" in texte
+    assert "1 200 $" in texte and "40,0 %" in texte and "Téléchargé en direct" in texte
+    assert "4 alertes" in texte and "0 message rejeté" in texte
+    assert mod_rapport.barre(5, 10) == "██████░░░░░░"

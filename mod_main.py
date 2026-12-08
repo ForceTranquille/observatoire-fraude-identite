@@ -123,6 +123,7 @@ def etapes_aws(args, bilan: dict, erreurs: list[str]) -> list:
     except Exception as erreur:  # noqa: BLE001
         console.print(affichage.erreur("S3", str(erreur)[:120]))
         erreurs.append("s3")
+        bilan["aws"] = {"erreurs": ["s3"]}
         return []
 
     console.print(affichage.etape(6, TOTAL, titres[6]))
@@ -163,6 +164,7 @@ def etapes_aws(args, bilan: dict, erreurs: list[str]) -> list:
     except Exception as erreur:  # noqa: BLE001
         console.print(affichage.erreur("Athena", str(erreur)[:120]))
         erreurs.append("athena")
+    aws["erreurs"] = [e for e in erreurs if e in ("s3", "glue", "athena")]
     bilan["aws"] = aws
     return resultats
 
@@ -244,7 +246,7 @@ def main() -> None:
     resultats_athena = etapes_aws(args, bilan, erreurs)
 
     console.print(affichage.etape(8, TOTAL, "Rapport et fichiers produits"))
-    rapport_cml.main(afficher=False)
+    rapport_cml.main(afficher=False, execution=bilan)
     duree = time.time() - debut
     ecrire_sortie(bilan, duree)
     fichiers = [("Rapport de la chaîne CI", config.RAPPORTS / "report.md", True),
@@ -261,7 +263,8 @@ def main() -> None:
 
     manquantes = bilan["sources_manquantes"]
     sources = sum(1 for cle in ("cafc", "statcan", "fuites", "scraping") if bilan.get(cle))
-    services_ok = [nom for nom, cle in (("Kafka", "kafka"), ("AWS", "aws")) if bilan.get(cle)]
+    services_ok = [nom for nom, cle in (("Kafka", "kafka"), ("AWS", "aws"))
+                   if bilan.get(cle) and not bilan[cle].get("erreurs")]
     console.print(
         f"\n[bold green]Terminé[/bold green] en {duree:.0f} s — "
         f"Sources : [bold]{sources}[/bold] | "
