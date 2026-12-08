@@ -15,7 +15,7 @@ import envoyer_s3  # noqa: E402
 
 def test_decoupage_des_requetes_athena():
     requetes = athena_executer.requetes(athena_executer.FICHIER_SQL.read_text(encoding="utf-8"))
-    assert len(requetes) == 8
+    assert len(requetes) == 9
     for titre, sql in requetes:
         assert titre and sql.lstrip().upper().startswith("SELECT")
         assert "c71_glue_db." in sql and not sql.rstrip().endswith(";")
@@ -47,7 +47,8 @@ def test_envoi_s3_sans_doublons(tables_echantillon, monkeypatch):
 
 @mock_aws
 def test_copies_brutes_rangees_par_source(tmp_path):
-    for nom in ("cafc-open-gouv-database.csv", "hibp_breaches.json", "cafc_index_az.html", "notes.txt"):
+    for nom in ("cafc-open-gouv-database.csv", "autre_extraction.csv", "hibp_breaches.json", "cafc_index_az.html",
+                "notes.txt"):
         (tmp_path / nom).write_text("x", encoding="utf-8")
     s3 = boto3.client("s3", region_name="us-east-1")
     s3.create_bucket(Bucket="entree")
@@ -84,3 +85,17 @@ def test_job_glue_et_workflow():
     assert job["DefaultArguments"]["--BUCKET_INPUT"] == "entree"
     conditionnel = glue.get_trigger(Name=config.GLUE_TRIGGER_CRAWLER)["Trigger"]
     assert conditionnel["Actions"] == [{"CrawlerName": config.GLUE_CRAWLER}]
+
+
+@mock_aws
+def test_declencheur_existant_remis_a_jour():
+    """Une ancienne version lançait le crawler depuis le déclencheur planifié : il doit maintenant lancer le job."""
+    import glue_catalogue
+
+    glue = boto3.client("glue", region_name="us-east-1")
+    glue.create_workflow(Name=config.GLUE_WORKFLOW)
+    glue.create_trigger(Name=config.GLUE_TRIGGER, WorkflowName=config.GLUE_WORKFLOW, Type="SCHEDULED",
+                        Schedule="cron(0 12 ? * MON *)", Actions=[{"CrawlerName": config.GLUE_CRAWLER}])
+    glue_catalogue.creer_workflow(glue)
+    planifie = glue.get_trigger(Name=config.GLUE_TRIGGER)["Trigger"]
+    assert planifie["Actions"] == [{"JobName": config.GLUE_JOB}]

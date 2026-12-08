@@ -111,7 +111,7 @@ Le projet suit le schéma « AWS – ETL de base » vu en cours le 7 décembre.
 |---|---|
 | Réception des données (CSV, JSON...) et sauvegarde | `main.py` collecte et garde les copies brutes dans `data/brut/` |
 | Envoi avec Python et boto3 vers le bucket source | `aws/envoyer_s3.py` : `raw/cafc/` (CSV), `raw/fuites/` (JSON), `raw/pages/` (HTML) dans `observatoire-fraude-identite-input` |
-| Script Glue, lancé avec l'ARN du rôle | `aws/glue_job_etl.py`, job `c71-etl-job` : extraction du CSV brut, transformation (colonnes en français, montants, âges), chargement en Parquet dans `curated/signalements_glue/` |
+| Script Glue, lancé avec l'ARN du rôle | `aws/glue_job_etl.py`, job `c71-etl-job` : extraction du CSV brut, transformation (colonnes en français, montants, âges, provinces, valeurs inconnues, avec les mêmes règles que `nettoyage.py`), chargement en Parquet dans `curated/signalements_glue/`. La requête Athena 9 compare cette table à celle de pandas |
 | Destination : base de données (tables) | Le crawler `c71-s3-crawler` crée les tables de `c71_glue_db` |
 | Requêtes SQL avec Athena | `aws/athena_requetes.sql`, lancées par `aws/athena_executer.py` |
 | Résultat CSV dans le bucket de sortie | `s3://observatoire-fraude-identite-output/athena/` |

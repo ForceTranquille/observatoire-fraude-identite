@@ -25,7 +25,7 @@ import time
 from pathlib import Path
 
 import boto3
-from botocore.exceptions import ClientError
+from botocore.exceptions import BotoCoreError, ClientError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from fraude import config  # noqa: E402
@@ -42,8 +42,8 @@ def arn_du_role(role: str, region: str) -> str:
         return role
     try:
         return boto3.client("iam", region_name=region).get_role(RoleName=role)["Role"]["Arn"]
-    except ClientError as erreur:
-        log.warning("ARN du rôle introuvable (%s) : on utilise le nom %s", erreur.response["Error"]["Code"], role)
+    except (ClientError, BotoCoreError) as erreur:
+        log.warning("ARN du rôle introuvable (%s) : on utilise le nom %s", erreur, role)
         return role
 
 
@@ -58,6 +58,7 @@ def creer_base(glue) -> None:
 
 def creer_job(glue, bucket: str, role: str) -> None:
     definition = dict(
+        Description="ETL de base : CSV brut -> Parquet",
         Role=role,
         Command={"Name": "glueetl", "ScriptLocation": f"s3://{bucket}/scripts/glue_job_etl.py",
                  "PythonVersion": "3"},
@@ -65,7 +66,7 @@ def creer_job(glue, bucket: str, role: str) -> None:
         GlueVersion="4.0", WorkerType="G.1X", NumberOfWorkers=2, Timeout=30,
     )
     try:
-        glue.create_job(Name=config.GLUE_JOB, Description="ETL de base : CSV brut -> Parquet", **definition)
+        glue.create_job(Name=config.GLUE_JOB, **definition)
         log.info("Job créé : %s", config.GLUE_JOB)
     except glue.exceptions.AlreadyExistsException:
         glue.update_job(JobName=config.GLUE_JOB, JobUpdate=definition)
@@ -104,7 +105,11 @@ def creer_workflow(glue) -> None:
             glue.create_trigger(WorkflowName=config.GLUE_WORKFLOW, StartOnCreation=True, **declencheur)
             log.info("Déclencheur créé : %s", declencheur["Name"])
         except glue.exceptions.AlreadyExistsException:
-            log.info("Déclencheur existant : %s", declencheur["Name"])
+            # Une version précédente a pu créer ce déclencheur avec une autre action
+            # (le crawler au lieu du job) : on remet la bonne définition.
+            mise_a_jour = {k: v for k, v in declencheur.items() if k in ("Schedule", "Predicate", "Actions")}
+            glue.update_trigger(Name=declencheur["Name"], TriggerUpdate=mise_a_jour)
+            log.info("Déclencheur mis à jour : %s", declencheur["Name"])
 
 
 def lancer_job(glue) -> None:

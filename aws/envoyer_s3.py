@@ -101,14 +101,21 @@ def envoyer_dossier(s3, local: Path, bucket: str, prefixe: str) -> int:
 # Rangement des copies brutes dans raw/ : un dossier par source, pour que
 # le job Glue lise seulement le CSV du Centre antifraude.
 RANGEMENT_BRUT = {".csv": "raw/cafc", ".json": "raw/fuites", ".html": "raw/pages"}
+PREFIXE_CAFC = "cafc-open-gouv"
 SCRIPT_GLUE = Path(__file__).with_name("glue_job_etl.py")
 
 
 def envoyer_brut(s3, bucket: str, dossier: Path = config.BRUT) -> int:
+    """Dépose les copies brutes dans raw/. Le job Glue lit tout raw/cafc/ :
+    on n'y met donc que le CSV du Centre antifraude, après avoir vidé le dossier."""
+    vider_prefixe(s3, bucket, "raw/cafc/")
     n = 0
     for fichier in sorted(p for p in dossier.iterdir() if p.is_file()):
         prefixe = RANGEMENT_BRUT.get(fichier.suffix.lower())
         if prefixe is None:
+            continue
+        if prefixe == "raw/cafc" and not fichier.name.startswith(PREFIXE_CAFC):
+            log.info("CSV ignoré (pas une extraction du Centre antifraude) : %s", fichier.name)
             continue
         s3.upload_file(str(fichier), bucket, f"{prefixe}/{fichier.name}")
         n += 1

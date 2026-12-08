@@ -79,7 +79,7 @@ Les mêmes analyses tournent dans SQLite (`python -m fraude.sql_local`, résulta
 
 ## 9. AWS
 
-`aws/envoyer_s3.py` crée les deux buckets (`observatoire-fraude-identite-input` et `-output`), puis envoie les copies brutes dans `raw/`, les tables Parquet dans `curated/` et les lots Kafka dans `flux/`. Chaque table est remplacée à chaque envoi, pour éviter qu'Athena compte des lignes en double. `aws/glue_catalogue.py` crée la base `c71_glue_db`, le crawler `c71-s3-crawler` et le workflow `c71-glue-workflow`, dont le déclencheur relance le crawler chaque lundi. `aws/athena_executer.py` exécute les huit requêtes et écrit les résultats dans le bucket de sortie.
+`aws/envoyer_s3.py` crée les deux buckets (`observatoire-fraude-identite-input` et `-output`), puis envoie les copies brutes dans `raw/`, les tables Parquet dans `curated/` et les lots Kafka dans `flux/`. Chaque table est remplacée à chaque envoi, pour éviter qu'Athena compte des lignes en double. `aws/glue_catalogue.py` crée la base `c71_glue_db`, le job `c71-etl-job`, le crawler `c71-s3-crawler` et le workflow `c71-glue-workflow` : chaque lundi, un déclencheur lance le job, puis un second lance le crawler quand le job a réussi. `aws/athena_executer.py` exécute les neuf requêtes (la dernière compare la table du job Glue, `signalements_glue`, à celle de pandas) et écrit les résultats dans le bucket de sortie.
 
 ## 10. Limites
 

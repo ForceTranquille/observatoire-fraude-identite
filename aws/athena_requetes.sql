@@ -66,3 +66,18 @@ WHERE infraction = 'Fraude à l''identité'
   AND statistique = 'taux_100k'
   AND geographie IN ('Canada', 'Québec', 'Montréal')
 ORDER BY annee, geographie;
+
+-- 9. Contrôle de l'ETL Glue : la table du job c71-etl-job (signalements_glue) contre celle de pandas
+SELECT g.annee,
+       g.signalements                         AS signalements_glue,
+       p.signalements                         AS signalements_pandas,
+       g.atteintes_identite                   AS atteintes_glue,
+       p.atteintes_identite                   AS atteintes_pandas
+FROM (SELECT annee, COUNT(*) AS signalements,
+             SUM(CASE WHEN atteinte_identite THEN 1 ELSE 0 END) AS atteintes_identite
+      FROM c71_glue_db.signalements_glue GROUP BY annee) g
+LEFT JOIN (SELECT annee, COUNT(*) AS signalements,
+                  SUM(CASE WHEN atteinte_identite THEN 1 ELSE 0 END) AS atteintes_identite
+           FROM c71_glue_db.signalements GROUP BY annee) p
+  ON g.annee = p.annee
+ORDER BY g.annee;

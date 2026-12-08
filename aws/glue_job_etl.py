@@ -43,21 +43,59 @@ COLONNES = {
 }
 CATEGORIES_IDENTITE = ["Identity Fraud", "Personal Info", "Phishing", "Spear Phishing"]
 
+# Mêmes règles que src/fraude/nettoyage.py, pour que les tables signalements
+# (pandas) et signalements_glue (Glue) donnent les mêmes chiffres.
+INCONNU = "Inconnu"
+VALEURS_INCONNUES = ["", "Not Available", "Unknown", "Not Specified", "Other/unknown",
+                     "Not Available / non disponible", "Prefer not to say", "Incomplete"]
+PROVINCES_FR = {
+    "Ontario": "Ontario", "Quebec": "Québec", "British Columbia": "Colombie-Britannique",
+    "Alberta": "Alberta", "Manitoba": "Manitoba", "Saskatchewan": "Saskatchewan",
+    "Nova Scotia": "Nouvelle-Écosse", "New Brunswick": "Nouveau-Brunswick",
+    "Newfoundland And Labrador": "Terre-Neuve-et-Labrador",
+    "Prince Edward Island": "Île-du-Prince-Édouard", "Yukon": "Yukon",
+    "North West Territories": "Territoires du Nord-Ouest", "Nunavut": "Nunavut",
+}
+AGES = {"Not Available / non disponible": INCONNU, "Deceased / Décédé": "Décédé",
+        "Business / Entreprise": "Entreprise", "100 +": "100+"}
+
+
+def inconnus(colonne):
+    """Valeur vide ou « non disponible » -> « Inconnu »."""
+    valeur = F.trim(F.col(colonne))
+    return F.when(valeur.isNull() | valeur.isin(VALEURS_INCONNUES), F.lit(INCONNU)).otherwise(valeur)
+
+
+def province(colonne):
+    valeur = F.trim(F.col(colonne))
+    resultat = F.when(valeur.isNull() | valeur.isin(VALEURS_INCONNUES), F.lit(INCONNU))
+    for anglais, francais in PROVINCES_FR.items():
+        resultat = resultat.when(valeur == anglais, F.lit(francais))
+    return resultat.otherwise(F.lit("Hors Canada"))
+
 # --- Extraction ---
-brut = spark.read.option("header", True).option("encoding", "UTF-8").csv(f"s3://{bucket}/raw/cafc/")
+brut = (spark.read.option("header", True).option("encoding", "UTF-8")
+        .option("quote", '"').option("escape", '"')
+        .csv(f"s3://{bucket}/raw/cafc/"))
 
 # --- Transformation ---
 df = brut.select([F.col(f"`{source}`").alias(cible) for source, cible in COLONNES.items()])
+for colonne in ("canal", "methode", "genre", "langue", "categorie", "type_plainte"):
+    df = df.withColumn(colonne, inconnus(colonne))
 df = (
     df.withColumn("identifiant", F.col("identifiant").cast("long"))
     .withColumn("date_recue", F.to_date("date_recue", "yyyy-MM-dd"))
     .withColumn("perte", F.regexp_replace("perte", "[$,]", "").cast("double"))
     .withColumn("nb_victimes", F.col("nb_victimes").cast("int"))
-    .withColumn("tranche_age", F.regexp_replace(F.regexp_replace("tranche_age", "^'", ""), " - ", "-"))
+    .withColumn("tranche_age", F.trim(F.regexp_replace("tranche_age", "^'", "")))
+    .replace(AGES, subset=["tranche_age"])
+    .withColumn("tranche_age", F.regexp_replace("tranche_age", " - ", "-"))
+    .withColumn("province", province("province"))
     .withColumn("atteinte_identite", F.col("categorie").isin(CATEGORIES_IDENTITE))
     .withColumn("est_victime", F.col("type_plainte") == "Victim")
     .withColumn("annee", F.year("date_recue"))
     .fillna({"perte": 0.0, "nb_victimes": 0})
+    .withColumn("a_perte", F.col("perte") > 0)
     .dropna(subset=["identifiant", "date_recue"])
     .dropDuplicates(["identifiant"])
 )

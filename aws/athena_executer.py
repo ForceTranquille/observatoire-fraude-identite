@@ -23,6 +23,7 @@ from urllib.parse import urlparse
 
 import boto3
 import pandas as pd
+from botocore.exceptions import BotoCoreError, ClientError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from fraude import config  # noqa: E402
@@ -91,10 +92,10 @@ def main() -> None:
         log.info("Requête : %s", titre)
         try:
             emplacement = executer(athena, sql, sortie)
-        except RuntimeError as erreur:
+            resultat = lire_resultat(s3, emplacement)
+        except (RuntimeError, ClientError, BotoCoreError, pd.errors.ParserError) as erreur:
             log.error("Échec : %s", erreur)
             continue
-        resultat = lire_resultat(s3, emplacement)
         resultat.to_csv(DOSSIER_RESULTATS / nom_fichier(numero, titre), index=False)
         print(resultat.head(10).to_string(index=False))
 
