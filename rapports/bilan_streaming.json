@@ -1,0 +1,22 @@
+{
+  "signalements": 5000,
+  "alertes_identite": 1995,
+  "victimes": 3223,
+  "avec_perte": 1406,
+  "duree_s": 4.1,
+  "debit_msg_s": 1231.1,
+  "top_provinces": {
+    "Ontario": 1406,
+    "Québec": 1184,
+    "Inconnu": 966,
+    "Colombie-Britannique": 546,
+    "Alberta": 441
+  },
+  "top_categories": {
+    "Identity Fraud": 957,
+    "Personal Info": 502,
+    "Investments": 482,
+    "Phishing": 435,
+    "Service": 384
+  }
+}

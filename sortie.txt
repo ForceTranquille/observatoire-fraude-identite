@@ -1,5 +1,5 @@
 Observatoire de la fraude et du vol d'identité
-Exécution du 2026-12-08 à 01:23, en 13 secondes
+Exécution du 2026-12-08 à 04:42, en 22 secondes
 
   Signalements du Centre antifraude..  350 361
   Atteintes à l'identité.............  145 151 (41,4 %)
@@ -7,4 +7,5 @@ Exécution du 2026-12-08 à 01:23, en 13 secondes
   Valeurs de Statistique Canada......  660
   Fuites de données..................  1 001, dont 475 touchant l'identité
   Pages lues sur le site.............  81 fiches et 57 nouvelles
+  Messages Kafka traités.............  5 000, 1 995 alertes
   Sources manquantes.................  aucune

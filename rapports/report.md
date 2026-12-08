@@ -1,5 +1,5 @@
 # Rapport de collecte : fraude et vol d'identité
-_Généré le 2026-12-08 01:23 UTC par GitHub Actions._
+_Généré le 2026-12-08 04:42 UTC par GitHub Actions._
 
 ## Sources
 
@@ -28,3 +28,7 @@ _Généré le 2026-12-08 01:23 UTC par GitHub Actions._
 | 2023 | 64 016 | 24 813 | 38.8% |
 | 2024 | 51 728 | 18 379 | 35.5% |
 | 2025 | 33 730 | 12 943 | 38.4% |
+
+## Dernier passage Kafka
+
+- 5000 signalements consommés, 1995 alertes identité, 0 rejetés
