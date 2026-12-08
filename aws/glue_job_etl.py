@@ -73,6 +73,8 @@ def province(colonne):
         resultat = resultat.when(valeur == anglais, F.lit(francais))
     return resultat.otherwise(F.lit("Hors Canada"))
 
+
+
 # --- Extraction ---
 brut = (spark.read.option("header", True).option("encoding", "UTF-8")
         .option("quote", '"').option("escape", '"')
@@ -96,8 +98,8 @@ df = (
     .withColumn("annee", F.year("date_recue"))
     .fillna({"perte": 0.0, "nb_victimes": 0})
     .withColumn("a_perte", F.col("perte") > 0)
-    .dropna(subset=["identifiant", "date_recue"])
     .dropDuplicates(["identifiant"])
+    .dropna(subset=["identifiant", "date_recue"])
 )
 
 # --- Chargement ---

@@ -74,7 +74,10 @@ def creer_job(glue, bucket: str, role: str) -> None:
 
 
 def creer_crawler(glue, bucket: str, role: str) -> None:
-    cibles = {"S3Targets": [{"Path": f"s3://{bucket}/curated/"}]}
+    # Une cible par dossier : le crawler crée une table par dossier, même si deux
+    # tables (signalements et signalements_glue) ont presque le même schéma.
+    dossiers = ["signalements", "signalements_glue", "fuites", "police_identite", "fiches_fraudes", "nouvelles_cafc"]
+    cibles = {"S3Targets": [{"Path": f"s3://{bucket}/curated/{nom}/"} for nom in dossiers]}
     try:
         glue.create_crawler(Name=config.GLUE_CRAWLER, Role=role, DatabaseName=config.GLUE_DATABASE,
                             Targets=cibles, SchemaChangePolicy=POLITIQUE)
