@@ -13,8 +13,8 @@ Le principe suit le schéma GitHub Desktop du cours : je travaille dans un dép�
 
 ## 2. Mettre le projet sur ma machine
 
-1. Décompresser `observatoire-fraude-identite.zip` dans `C:\Users\rabi\source\`.
-2. Dans GitHub Desktop : **File → Add local repository**, puis choisir `C:\Users\rabi\source\observatoire-fraude-identite`. Le dépôt est déjà relié à `github.com/ForceTranquille/observatoire-fraude-identite`.
+1. Décompresser `observatoire-fraude-identite.zip` dans `C:\Users\rabim\source\`.
+2. Dans GitHub Desktop : **File → Add local repository**, puis choisir `C:\Users\rabim\source\observatoire-fraude-identite`. Le dépôt est déjà relié à `github.com/ForceTranquille/observatoire-fraude-identite`.
 3. Ouvrir le dossier dans VS Code, puis un terminal PowerShell (``Ctrl+` ``).
 
 ## 3. Préparer Python
