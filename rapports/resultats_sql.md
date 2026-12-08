@@ -86,6 +86,31 @@ SELECT tranche_age, COUNT(*) AS signalements
 | 80-89         |            636 |
 | 90-99         |             87 |
 
+## methodes_sollicitation
+
+```sql
+SELECT methode,
+               SUM(type_plainte = 'Attempt') AS tentatives,
+               SUM(type_plainte = 'Victim') AS victimes
+        FROM signalements GROUP BY methode ORDER BY victimes DESC
+```
+
+| methode                 |   tentatives |   victimes |
+|:------------------------|-------------:|-----------:|
+| Inconnu                 |         6262 |     108782 |
+| Internet-social network |         7529 |      31682 |
+| Direct call             |        49125 |      30966 |
+| Internet                |         5248 |      27682 |
+| Email                   |        24579 |      14344 |
+| Text message            |        18972 |       9123 |
+| Door to door/in person  |          490 |       3633 |
+| Mail                    |         2361 |        983 |
+| Video Call              |           49 |         90 |
+| Television              |           20 |         62 |
+| Print                   |           17 |         47 |
+| Fax                     |          156 |         12 |
+| Radio                   |            2 |          5 |
+
 ## intervalle_mars_2025
 
 ```sql
