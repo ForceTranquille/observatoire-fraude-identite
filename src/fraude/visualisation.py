@@ -40,6 +40,7 @@ def _milliers(x, _pos=None):
 
 
 def signalements_mensuels(df: pd.DataFrame) -> None:
+    """Figure 01 : signalements par mois, identité contre autres fraudes."""
     mois = (df.set_index("date_recue").groupby([pd.Grouper(freq="MS"), "atteinte_identite"])
             .size().unstack(fill_value=0).iloc[:-1])  # dernier mois incomplet
     fig, ax = plt.subplots(figsize=(10, 4.6))
@@ -56,6 +57,7 @@ def signalements_mensuels(df: pd.DataFrame) -> None:
 
 
 def police(table: pd.DataFrame) -> None:
+    """Figure 02 : fraude à l'identité déclarée par la police, pour 100 000 habitants."""
     t = table[(table.statistique == "taux_100k") & (table.infraction == "Fraude à l'identité")
               & table.geographie.isin(["Canada", "Québec", "Montréal"])]
     fig, ax = plt.subplots(figsize=(10, 4.6))
@@ -72,6 +74,7 @@ def police(table: pd.DataFrame) -> None:
 
 
 def fuites(table: pd.DataFrame) -> None:
+    """Figure 03 : comptes exposés par les fuites de données, par année."""
     f = table.copy()
     f["annee"] = pd.to_datetime(f["date_ajout"]).dt.year
     t = f.groupby(["annee", "expose_identite"])["comptes_exposes"].sum().unstack(fill_value=0) / 1e6
@@ -89,6 +92,7 @@ def fuites(table: pd.DataFrame) -> None:
 
 
 def provinces(df: pd.DataFrame) -> None:
+    """Figure 04 : atteintes à l'identité par province."""
     t = (df[df["atteinte_identite"] & ~df["province"].isin(["Inconnu", "Hors Canada"])]
          .groupby("province").size().sort_values())
     fig, ax = plt.subplots(figsize=(9, 5))
@@ -104,6 +108,7 @@ def provinces(df: pd.DataFrame) -> None:
 
 
 def ages(df: pd.DataFrame) -> None:
+    """Figure 05 : fraude à l'identité par tranche d'âge."""
     ordre = ["10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79", "80-89"]
     t = df[df["categorie"] == "Identity Fraud"]["tranche_age"].value_counts().reindex(ordre, fill_value=0)
     fig, ax = plt.subplots(figsize=(9, 4.4))
@@ -117,6 +122,7 @@ def ages(df: pd.DataFrame) -> None:
 
 
 def main() -> None:
+    """Produit les cinq figures dans docs/figures à partir des tables de data/traite."""
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
     config.preparer_dossiers()
     df = pd.read_parquet(config.TRAITE / "signalements.parquet")

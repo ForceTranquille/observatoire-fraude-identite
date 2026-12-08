@@ -18,6 +18,14 @@ Une seule commande lance tout le projet.
   (`ci.yaml`), livrable de la collecte (`cml.yaml`) et livrable versionné (`release.yaml`).
 - `ci.yaml` et `cml.yaml` démarrent Kafka dans Docker : `main.py` fait aussi l'étape Kafka
   sur GitHub.
+- Conception : 7 diagrammes UML 2 dans `docs/uml/` (cas d'utilisation, classes, séquence,
+  activité, composants, déploiement, états).
+- Présentation mise à jour (21 diapositives) : `main.py`, versions, UML 2, résultats AWS et Kafka réels.
+- Commentaires : chaque fonction publique a sa docstring.
+- Correction : le site du Centre antifraude n'annonce pas son encodage; les titres scrapés
+  sont maintenant lus en UTF-8 (« identité » au lieu de « identitÃ© »), ce qui fait aussi
+  remonter les fiches liées à l'identité de 3 à 5.
+- Kafka : le consumer de `main.py` ignore les anciens messages du groupe avant de publier.
 
 ## [v0.4.0] - 2026-12-07
 

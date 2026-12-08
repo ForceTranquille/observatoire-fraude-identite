@@ -1,0 +1,12 @@
+stateDiagram-v2
+    direction TB
+    [*] --> Recu : message Kafka
+    Recu --> Rejete : champ manquant ou invalide
+    Recu --> Valide : Signalement.depuis_message()
+    Valide --> Compte : statistiques par province et catégorie
+    Compte --> Alerte : atteinte_identite()
+    Compte --> EnLot : autre fraude
+    Alerte --> EnLot : publié dans fraude.alertes
+    EnLot --> Ecrit : lot plein (500) ou fin du flux
+    Ecrit --> [*] : data/flux/*.jsonl
+    Rejete --> [*] : compté dans « rejetes »

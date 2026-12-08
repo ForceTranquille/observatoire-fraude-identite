@@ -91,5 +91,6 @@ AWS_REGION = "us-east-1"
 
 
 def preparer_dossiers() -> None:
+    """Crée les dossiers de données et de rapports s'ils n'existent pas."""
     for dossier in (BRUT, TRAITE, RAPPORTS, FIGURES):
         dossier.mkdir(parents=True, exist_ok=True)

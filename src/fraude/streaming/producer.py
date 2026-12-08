@@ -53,6 +53,7 @@ def connecter(serveur: str, essais: int = 30) -> KafkaProducer:
 
 
 def charger_signalements() -> pd.DataFrame:
+    """Lit les signalements nettoyés (ou l'échantillon) à rejouer dans Kafka."""
     chemin = config.TRAITE / "signalements.parquet"
     if chemin.exists():
         return pd.read_parquet(chemin, columns=CHAMPS)
@@ -64,6 +65,7 @@ def charger_signalements() -> pd.DataFrame:
 
 
 def publier_signalements(producer: KafkaProducer, vitesse: float, limite: int | None) -> int:
+    """Publie les signalements un par un dans fraude.signalements, avec la province comme clé de partition."""
     df = charger_signalements().sort_values("date_recue")
     if limite:
         df = df.tail(limite)
@@ -80,6 +82,7 @@ def publier_signalements(producer: KafkaProducer, vitesse: float, limite: int | 
 
 
 def publier_derniere_fuite(producer: KafkaProducer) -> None:
+    """Publie la fuite la plus récente du catalogue dans fraude.fuites."""
     try:
         fuite = api_fuites.derniere_fuite()
     except Exception as erreur:  # noqa: BLE001
@@ -109,6 +112,7 @@ def executer(serveur: str = config.KAFKA_BOOTSTRAP, vitesse: float = 0, limite: 
 
 
 def main() -> None:
+    """Point d'entrée en ligne de commande (docker compose run producer)."""
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
     p = argparse.ArgumentParser()
     p.add_argument("--serveur", default=os.getenv("KAFKA_BOOTSTRAP", config.KAFKA_BOOTSTRAP))

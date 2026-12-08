@@ -72,6 +72,7 @@ def lire_resultat(s3, emplacement: str) -> pd.DataFrame:
 
 
 def nom_fichier(numero: int, titre: str) -> str:
+    """« 3. Pertes par catégorie » -> « 03_3_pertes_par_categorie.csv » (ASCII seulement)."""
     sans_accents = unicodedata.normalize("NFKD", titre).encode("ascii", "ignore").decode()
     court = re.sub(r"[^a-z0-9]+", "_", sans_accents.lower()).strip("_")[:50]
     return f"{numero:02d}_{court}.csv"
@@ -101,6 +102,7 @@ def executer_tout(bucket_output: str = config.S3_BUCKET_OUTPUT, region: str = co
 
 
 def main() -> None:
+    """Point d'entrée en ligne de commande."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s : %(message)s")
     p = argparse.ArgumentParser()
     p.add_argument("--bucket-output", default=config.S3_BUCKET_OUTPUT)

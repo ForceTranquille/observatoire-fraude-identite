@@ -28,6 +28,7 @@ def _n(x) -> str:
 
 
 def construire() -> str:
+    """Rédige le rapport Markdown publié par CML : sources, chiffres clés, résultats Kafka."""
     bilan = json.loads((config.RAPPORTS / "bilan_collecte.json").read_text(encoding="utf-8"))
     cafc = bilan["cafc"]
     ou = "par GitHub Actions" if os.getenv("GITHUB_ACTIONS") else "en local"
@@ -83,6 +84,7 @@ def construire() -> str:
 
 
 def main(afficher: bool = True) -> None:
+    """Écrit rapports/report.md et l'affiche au besoin."""
     texte = construire()
     (config.RAPPORTS / "report.md").write_text(texte, encoding="utf-8")
     if afficher:

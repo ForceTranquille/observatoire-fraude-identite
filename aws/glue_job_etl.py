@@ -67,6 +67,7 @@ def inconnus(colonne):
 
 
 def province(colonne):
+    """Province en français, « Inconnu » ou « Hors Canada », comme dans nettoyage.py."""
     valeur = F.trim(F.col(colonne))
     resultat = F.when(valeur.isNull() | valeur.isin(VALEURS_INCONNUES), F.lit(INCONNU))
     for anglais, francais in PROVINCES_FR.items():

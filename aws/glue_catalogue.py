@@ -48,6 +48,7 @@ def arn_du_role(role: str, region: str) -> str:
 
 
 def creer_base(glue) -> None:
+    """Crée la base c71_glue_db si elle n'existe pas."""
     try:
         glue.create_database(DatabaseInput={"Name": config.GLUE_DATABASE,
                                             "Description": "Fraude et vol d'identité (420-C71)"})
@@ -57,6 +58,7 @@ def creer_base(glue) -> None:
 
 
 def creer_job(glue, bucket: str, role: str) -> None:
+    """Crée ou met à jour le job c71-etl-job (Glue 4.0, PySpark)."""
     definition = dict(
         Description="ETL de base : CSV brut -> Parquet",
         Role=role,
@@ -76,6 +78,7 @@ def creer_job(glue, bucket: str, role: str) -> None:
 def creer_crawler(glue, bucket: str, role: str) -> None:
     # Une cible par dossier : le crawler crée une table par dossier, même si deux
     # tables (signalements et signalements_glue) ont presque le même schéma.
+    """Crée ou met à jour le crawler c71-s3-crawler, une cible par table de curated/."""
     dossiers = ["signalements", "signalements_glue", "fuites", "police_identite", "fiches_fraudes", "nouvelles_cafc"]
     cibles = {"S3Targets": [{"Path": f"s3://{bucket}/curated/{nom}/"} for nom in dossiers]}
     try:
@@ -116,6 +119,7 @@ def creer_workflow(glue) -> None:
 
 
 def lancer_job(glue) -> None:
+    """Lance le job et attend la fin en affichant son état."""
     execution = glue.start_job_run(JobName=config.GLUE_JOB)["JobRunId"]
     while True:
         etat = glue.get_job_run(JobName=config.GLUE_JOB, RunId=execution)["JobRun"]
@@ -129,6 +133,7 @@ def lancer_job(glue) -> None:
 
 
 def lancer_crawler(glue) -> None:
+    """Lance le crawler, attend la fin et affiche les tables cataloguées."""
     glue.start_crawler(Name=config.GLUE_CRAWLER)
     # On attend d'abord que le crawler démarre, puis qu'il revienne à READY.
     for _ in range(40):
@@ -161,6 +166,7 @@ def executer(bucket_input: str = config.S3_BUCKET_INPUT, role: str = config.GLUE
 
 
 def main() -> None:
+    """Point d'entrée en ligne de commande."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s : %(message)s")
     p = argparse.ArgumentParser()
     p.add_argument("--bucket-input", default=config.S3_BUCKET_INPUT)

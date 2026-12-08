@@ -1,0 +1,20 @@
+%% UML 2 - Diagramme d'activité de main.py
+flowchart TD
+    D((●)) --> A1[1. Collecte : fichier, API, scraping]
+    A1 --> Q1{Source manquante ?}
+    Q1 -- oui --> E1[Ligne ERR, la chaîne continue]
+    Q1 -- non --> A2
+    E1 --> A2[2. Graphiques]
+    A2 --> A3[3. Requêtes SQL locales]
+    A3 --> Q2{Kafka joignable ?}
+    Q2 -- oui --> A4[4. Producer puis consumer]
+    Q2 -- non --> W1[WARN : étape sautée]
+    A4 --> Q3
+    W1 --> Q3{Identifiants AWS valides ?}
+    Q3 -- oui --> A5[5. S3] --> A6[6. Glue : job puis crawler] --> A7[7. Athena et relecture du CSV]
+    Q3 -- non --> W2[WARN : étapes 5 à 7 sautées]
+    A7 --> A8
+    W2 --> A8[8. Rapport, sortie.txt, tableaux]
+    A8 --> Q4{Erreur ?}
+    Q4 -- oui --> F1((◉ code 1))
+    Q4 -- non --> F0((◉ code 0))

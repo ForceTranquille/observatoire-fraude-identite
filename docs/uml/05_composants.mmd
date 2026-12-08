@@ -1,0 +1,17 @@
+%% UML 2 - Diagramme de composants
+flowchart LR
+    subgraph APP["«composant» Application Python (src/fraude)"]
+        COL["«composant»<br/>collecte<br/>http · fichier_cafc<br/>api_statcan · api_fuites<br/>scraping_cafc"]
+        NET["«composant»<br/>nettoyage · modeles"]
+        PIPE["«composant»<br/>pipeline"]
+        ANA["«composant»<br/>sql_local · visualisation<br/>rapport_cml · affichage"]
+        STR["«composant»<br/>streaming<br/>producer · consumer"]
+        SVC["«composant»<br/>services"]
+    end
+    AWSC["«composant»<br/>aws/<br/>envoyer_s3 · glue_catalogue<br/>athena_executer · glue_job_etl"]
+    MAIN["«composant»<br/>main.py"]
+    MAIN --> PIPE & ANA & STR & SVC & AWSC
+    PIPE --> COL & NET
+    COL -- "HTTP" --> WEB[("«interface»<br/>Sites et API publics")]
+    STR -- "port 9092" --> KAFKA[("«interface»<br/>Broker Kafka")]
+    AWSC -- "boto3" --> AWS[("«interface»<br/>S3 · Glue · Athena")]

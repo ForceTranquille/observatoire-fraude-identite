@@ -38,14 +38,17 @@ class Signalement:
 
     @property
     def est_victime(self) -> bool:
+        """Vrai si la personne a été victime (et non seulement visée par une tentative)."""
         return self.type_plainte == "Victim"
 
     @property
     def a_perdu_de_l_argent(self) -> bool:
+        """Vrai si une perte en dollars a été déclarée."""
         return self.perte > 0
 
     @property
     def atteinte_identite(self) -> bool:
+        """Vrai si la catégorie touche l'identité (fraude à l'identité, renseignements personnels, hameçonnage)."""
         from fraude.config import CATEGORIES_IDENTITE
         return self.categorie in CATEGORIES_IDENTITE
 

@@ -20,6 +20,7 @@ _dernier_appel: dict[str, float] = {}
 
 
 def session() -> requests.Session:
+    """Session requests partagée : user-agent clair et reprises automatiques."""
     global _session
     if _session is None:
         s = requests.Session()
@@ -49,6 +50,7 @@ def corriger_encodage(reponse: requests.Response) -> requests.Response:
 
 
 def get(url: str, **kwargs) -> requests.Response:
+    """GET poli (délai entre requêtes), erreur levée si le statut n'est pas 2xx."""
     _patienter(urlparse(url).netloc)
     reponse = session().get(url, timeout=kwargs.pop("timeout", 60), **kwargs)
     reponse.raise_for_status()
@@ -56,6 +58,7 @@ def get(url: str, **kwargs) -> requests.Response:
 
 
 def post(url: str, **kwargs) -> requests.Response:
+    """POST poli : même délai entre requêtes et même contrôle du statut que get()."""
     _patienter(urlparse(url).netloc)
     reponse = session().post(url, timeout=kwargs.pop("timeout", 60), **kwargs)
     reponse.raise_for_status()

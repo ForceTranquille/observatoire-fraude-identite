@@ -1,0 +1,81 @@
+classDiagram
+    direction TB
+    class Signalement {
+        <<dataclass>>
+        +identifiant : int
+        +date_recue : date
+        +canal : str
+        +province : str
+        +categorie : str
+        +methode : str
+        +genre : str
+        +langue : str
+        +tranche_age : str
+        +type_plainte : str
+        +nb_victimes : int
+        +perte : float
+        +est_victime() bool
+        +a_perdu_de_l_argent() bool
+        +atteinte_identite() bool
+        +depuis_message(message: dict)$ Signalement
+    }
+    class FuiteDonnees {
+        <<dataclass>>
+        +nom : str
+        +date_fuite : date
+        +date_ajout : date
+        +comptes_exposes : int
+        +types_donnees : tuple
+        +verifiee : bool
+        +expose_identite() bool
+    }
+    class StatistiquePolice {
+        <<dataclass>>
+        +annee : int
+        +geographie : str
+        +infraction : str
+        +statistique : str
+        +valeur : float
+    }
+    class FicheFraude {
+        <<namedtuple>>
+        +titre
+        +lettre
+        +url
+    }
+    class Nouvelle {
+        <<namedtuple>>
+        +titre
+        +url
+        +date_publication
+    }
+    class Traitement {
+        +alertes : KafkaProducer
+        +stats : Counter
+        +par_province : Counter
+        +par_categorie : Counter
+        +lot : list
+        +recevoir(message: dict)
+        +vider()
+        +bilan(duree: float) dict
+    }
+    class pipeline {
+        <<module>>
+        +executer(echantillon, hors_ligne) dict
+    }
+    class producer {
+        <<module>>
+        +executer(serveur, limite) dict
+    }
+    class consumer {
+        <<module>>
+        +ignorer_arriere(serveur)
+        +executer(serveur, max_messages) dict
+    }
+    pipeline ..> FuiteDonnees : crée
+    pipeline ..> StatistiquePolice : crée
+    pipeline ..> FicheFraude : crée
+    pipeline ..> Nouvelle : crée
+    producer ..> consumer : messages JSON via Kafka
+    consumer *-- Traitement : utilise
+    Traitement ..> Signalement : valide

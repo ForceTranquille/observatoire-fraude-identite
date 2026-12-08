@@ -36,6 +36,7 @@ def montant(texte: pd.Series) -> pd.Series:
 
 
 def tranche_age(texte: pd.Series) -> pd.Series:
+    """Uniformise les tranches d'âge (« '30 - 39 » -> « 30-39 »)."""
     t = texte.astype(str).str.lstrip("'").str.strip()
     t = t.replace({"Not Available / non disponible": INCONNU, "Deceased / Décédé": "Décédé",
                    "Business / Entreprise": "Entreprise", "100 +": "100+"})
@@ -48,6 +49,7 @@ def _uniformiser_inconnus(serie: pd.Series) -> pd.Series:
 
 
 def nettoyer(brut: pd.DataFrame) -> pd.DataFrame:
+    """Convertit les types, uniformise les valeurs inconnues et ajoute les indicateurs d'identité."""
     df = brut.copy()
     avant = len(df)
     df = df.drop_duplicates(subset="identifiant")

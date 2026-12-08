@@ -55,6 +55,7 @@ class Traitement:
         self.lot: list[dict] = []
 
     def recevoir(self, message: dict) -> None:
+        """Valide un message, met à jour les compteurs et publie une alerte si l'identité est touchée."""
         try:
             s = Signalement.depuis_message(message)
         except (KeyError, TypeError, ValueError) as erreur:
@@ -78,10 +79,12 @@ class Traitement:
         self.lot.append(asdict(s))
 
     def vider(self) -> None:
+        """Écrit le lot courant en JSONL dans data/flux et le vide."""
         _ecrire_lot(self.lot, "signalements")
         self.lot = []
 
     def bilan(self, duree: float) -> dict:
+        """Statistiques du traitement : volumes, alertes, débit, provinces et catégories en tête."""
         return {
             **self.stats,
             "duree_s": round(duree, 1),
@@ -159,6 +162,7 @@ def executer(serveur: str = config.KAFKA_BOOTSTRAP, max_messages: int | None = N
 
 
 def main() -> None:
+    """Point d'entrée en ligne de commande (docker compose run consumer)."""
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
     p = argparse.ArgumentParser()
     p.add_argument("--serveur", default=os.getenv("KAFKA_BOOTSTRAP", config.KAFKA_BOOTSTRAP))

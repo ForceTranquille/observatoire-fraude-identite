@@ -42,6 +42,12 @@ Le scraper lit le `robots.txt` avant chaque page et attend deux secondes entre d
 7. **SQL local** (`src/fraude/sql_local.py`) : les mêmes analyses dans SQLite, sans compte AWS.
 8. **Chaîne CI** (`.github/workflows/`) : `ci.yaml` lance ruff, les tests et `main.py` avec un vrai Kafka à chaque envoi de code, puis dépose les résultats des tests en artefact. `release.yaml` publie une version (Release) avec le livrable quand je pousse une étiquette `v1.0.0`. Les versions sont décrites dans [CHANGELOG.md](CHANGELOG.md). `cml.yaml` relance la collecte à chaque push de code sur `main` et chaque lundi, publie le rapport CML en commentaire (notification) et dépose les données, graphiques et rapports dans un artefact téléchargeable, `livrable-collecte-N` (sortie). Les six étapes sont détaillées dans le [dossier de conception](docs/dossier_conception.md#7-chaîne-dintégration-continue).
 
+## Conception (UML 2)
+
+Sept diagrammes UML 2 dans [`docs/uml/`](docs/uml/README.md) : cas d'utilisation, classes, séquence, activité, composants, déploiement et états. GitHub les affiche directement; les images PNG servent à la présentation.
+
+![Déploiement](docs/uml/06_deploiement.png)
+
 ## Ce que montrent les données
 
 Chiffres de la collecte du 6 décembre 2026. Ils sont mis à jour chaque semaine dans [`rapports/report.md`](rapports/report.md).
@@ -92,6 +98,7 @@ Les identifiants viennent de `aws configure` ou des variables d'environnement, j
 ```
 ├── main.py                point d'entrée : lance toute la chaîne en 8 étapes -> sortie.txt
 ├── CHANGELOG.md           journal des versions (étiquettes Git v0.1.0 à v1.0.0)
+├── docs/uml/              7 diagrammes UML 2 (Mermaid et PNG)
 ├── src/fraude/
 │   ├── collecte/          fichier_cafc, api_statcan, api_fuites, scraping_cafc, http
 │   ├── streaming/         producer.py, consumer.py (Kafka)
@@ -99,16 +106,18 @@ Les identifiants viennent de `aws configure` ou des variables d'environnement, j
 │   ├── nettoyage.py       nettoyage et variables dérivées
 │   ├── pipeline.py        orchestration de la collecte
 │   ├── visualisation.py   graphiques
+│   ├── affichage.py       console : étapes OK/WARN/ERR et tableaux (rich)
+│   ├── services.py        vérifie si Kafka et AWS sont joignables
 │   ├── sql_local.py       requêtes SQL dans SQLite
 │   └── rapport_cml.py     rapport publié par CML
-├── aws/                   envoyer_s3.py, glue_catalogue.py, athena_executer.py, athena_requetes.sql
+├── aws/                   envoyer_s3.py, glue_job_etl.py, glue_catalogue.py, athena_executer.py, athena_requetes.sql
 ├── data/echantillon/      3 000 vrais signalements et le catalogue des fuites (démo, tests)
 ├── data/reference/        instantané StatCan, au cas où l'API ne répond pas
 ├── docs/                  dossier de conception, rapport, présentation, figures, schéma
 ├── rapports/              bilan de collecte, résultats SQL, rapport CML
-├── tests/                 tests (nettoyage, scraping, Kafka, S3 simulé)
+├── tests/                 tests (nettoyage, scraping, Kafka, S3 et Glue simulés, affichage, services)
 ├── docker-compose.yml     Kafka + producer + consumer
-└── .github/workflows/     ci.yaml et cml.yaml
+└── .github/workflows/     ci.yaml, cml.yaml et release.yaml
 ```
 
 ## Éthique et limites

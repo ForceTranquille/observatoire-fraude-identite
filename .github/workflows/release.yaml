@@ -59,7 +59,7 @@ jobs:
           zip -qr "livrable/donnees-$VERSION.zip" data/traite rapports sortie.txt
           zip -qr "livrable/graphiques-$VERSION.zip" docs/figures
           zip -qr "livrable/documentation-$VERSION.zip" README.md docs/dossier_conception.md docs/rapport.md \
-            docs/travailler_en_local.md docs/presentation.pptx docs/diagrammes
+            docs/travailler_en_local.md docs/presentation.pptx docs/diagrammes docs/uml CHANGELOG.md
           cp sortie.txt "livrable/sortie-$VERSION.txt"
           ls -lh livrable
 

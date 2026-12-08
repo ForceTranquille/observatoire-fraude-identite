@@ -38,6 +38,7 @@ def _etape(nom: str, fonction, *args):
 
 
 def executer(cafc: Path | None = None, echantillon: bool = False, hors_ligne: bool = False) -> dict:
+    """Lance la collecte des quatre sources, nettoie, enregistre en Parquet et retourne le bilan."""
     config.preparer_dossiers()
     bilan: dict = {}
 
@@ -108,6 +109,7 @@ def executer(cafc: Path | None = None, echantillon: bool = False, hors_ligne: bo
 
 
 def main() -> None:
+    """Point d'entrée en ligne de commande du pipeline seul."""
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
     parseur = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parseur.add_argument("--cafc", type=Path, help="CSV du CAFC déjà téléchargé")

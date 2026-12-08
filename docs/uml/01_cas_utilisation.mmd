@@ -1,0 +1,24 @@
+%% UML 2 - Diagramme de cas d'utilisation (acteurs à gauche et à droite, système au centre)
+flowchart LR
+    DEV(["👤 Développeur<br/>(Rabi)"])
+    PROF(["👤 Professeur<br/>(lecteur des livrables)"])
+    GH(["⚙️ GitHub Actions<br/>(acteur système)"])
+    subgraph SYS["Système : Observatoire de la fraude et du vol d'identité"]
+        UC1(["Collecter les données<br/>(fichier, API, scraping)"])
+        UC2(["Nettoyer et analyser<br/>(DataFrames, SQL)"])
+        UC3(["Diffuser les signalements<br/>en continu (Kafka)"])
+        UC4(["Charger dans le nuage<br/>(S3, Glue, Athena)"])
+        UC5(["Lancer toute la chaîne<br/>(python main.py)"])
+        UC6(["Publier une version<br/>(étiquette v1.0.0)"])
+        UC7(["Consulter le rapport,<br/>les artefacts et la Release"])
+    end
+    DEV --- UC5
+    DEV --- UC6
+    UC5 -. "«include»" .-> UC1
+    UC5 -. "«include»" .-> UC2
+    UC5 -. "«include»" .-> UC3
+    UC5 -. "«include»" .-> UC4
+    GH --- UC5
+    GH --- UC6
+    PROF --- UC7
+    DEV --- UC7

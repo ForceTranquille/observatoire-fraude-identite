@@ -143,10 +143,12 @@ ANNEES = {"annee"}
 # --- Nombres -----------------------------------------------------------------
 
 def entier(x) -> str:
+    """350361 -> « 350 361 »."""
     return f"{round(x):,}".replace(",", " ")
 
 
 def decimal(x, chiffres: int = 1) -> str:
+    """41.43 -> « 41,4 »."""
     return f"{x:,.{chiffres}f}".replace(",", " ").replace(".", ",")
 
 
@@ -156,16 +158,19 @@ def dollars(x) -> str:
 
 
 def pourcentage(x) -> str:
+    """41.43 -> « 41,4 % »."""
     return f"{decimal(x)} %"
 
 
 def origine(code: str) -> str:
+    """Code de provenance du bilan -> libellé lisible."""
     return ORIGINES.get(code, code)
 
 
 # --- Éléments d'affichage (même style que le TP Hydro-Québec) ---------------------
 
 def bandeau() -> Panel:
+    """Panneau d'en-tête de la console."""
     from fraude import __version__
     return Panel.fit(
         f"[bold white]OBSERVATOIRE DE LA FRAUDE ET DU VOL D'IDENTITÉ[/bold white]  [dim]v{__version__}[/dim]\n"
@@ -176,28 +181,34 @@ def bandeau() -> Panel:
 
 
 def etape(numero: int, total: int, texte: str) -> str:
+    """Titre d'étape « [n/total] texte » en cyan."""
     return f"\n[bold cyan][{numero}/{total}] {texte}[/bold cyan]"
 
 
 def ok(etiquette: str, *details: str) -> str:
+    """Ligne verte OK avec des détails séparés par des barres."""
     suite = "".join(f" [dim]|[/dim] {d}" for d in details)
     return f"  [bold green]OK[/bold green]  {etiquette:<30}{suite}"
 
 
 def avertissement(etiquette: str, message: str) -> str:
+    """Ligne jaune WARN : étape sautée ou incomplète."""
     return f"  [yellow]WARN[/yellow] {etiquette:<30} [dim]|[/dim] [yellow]{message}[/yellow]"
 
 
 def erreur(etiquette: str, message: str) -> str:
+    """Ligne rouge ERR."""
     return f"  [bold red]ERR[/bold red] {etiquette:<30} [dim]|[/dim] [red]{message}[/red]"
 
 
 def section(texte: str) -> str:
+    """Titre d'une section de résultats."""
     return f"\n[bold cyan]{texte}[/bold cyan]"
 
 
 def nouveau_tableau(titre: str) -> Table:
     # min_width : le titre tient sur une ligne même au-dessus d'un tableau étroit.
+    """Tableau rich aux coins arrondis, même style que le TP Hydro-Québec."""
     return Table(title=titre, box=box.ROUNDED, border_style="bright_blue", header_style="bold cyan",
                  title_style="bold white", expand=False, min_width=len(titre) + 4)
 
@@ -255,6 +266,7 @@ def _debut_tranche(tranche: str) -> int:
 
 
 def requete(nom: str, df: pd.DataFrame) -> Table:
+    """Met en forme le résultat d'une requête SQL locale (tranches d'âge triées et écrites en mots)."""
     if nom == "ages_fraude_identite":
         df = df.assign(_ordre=df["tranche_age"].map(_debut_tranche)).sort_values("_ordre").drop(columns="_ordre")
         texte = df["tranche_age"].str.replace("-", " à ", regex=False)
@@ -297,6 +309,7 @@ def lignes_collecte(bilan: dict) -> list[str]:
 
 
 def chiffres_cles(cafc: dict) -> Table:
+    """Tableau des chiffres clés du Centre antifraude."""
     table = nouveau_tableau("Chiffres clés du Centre antifraude")
     table.add_column("Indicateur", style="bold white", no_wrap=True)
     table.add_column("Valeur", justify="right", style="bold", no_wrap=True)
@@ -336,6 +349,7 @@ def statistique_canada(police: pd.DataFrame, annees: int = 5) -> list[Table]:
 
 
 def fuites_de_donnees(fuites: pd.DataFrame, bilan_fuites: dict) -> list[Table]:
+    """Totaux et 5 plus grosses fuites exposant l'identité."""
     identite = fuites[fuites["expose_identite"]]
     totaux = nouveau_tableau("Fuites de données : vue d'ensemble")
     totaux.add_column("Indicateur", style="bold white", no_wrap=True)
@@ -354,6 +368,7 @@ def fuites_de_donnees(fuites: pd.DataFrame, bilan_fuites: dict) -> list[Table]:
 
 
 def site_centre_antifraude(fiches: pd.DataFrame, nouvelles: pd.DataFrame) -> list[Table]:
+    """Fiches liées à l'identité et dernières nouvelles du site."""
     liees = fiches.loc[fiches["lie_identite"], ["titre"]]
     recentes = nouvelles.sort_values("date_publication", ascending=False).head(5)[["date_publication", "titre"]]
     return [
@@ -363,6 +378,7 @@ def site_centre_antifraude(fiches: pd.DataFrame, nouvelles: pd.DataFrame) -> lis
 
 
 def kafka(bilan_kafka: dict) -> Table:
+    """Bilan du flux Kafka."""
     table = nouveau_tableau("Flux Kafka : producer -> topics -> consumer")
     table.add_column("Indicateur", style="bold white", no_wrap=True)
     table.add_column("Valeur", justify="right", style="bold", no_wrap=True)
@@ -397,6 +413,7 @@ def controle_glue(resultat: pd.DataFrame) -> Table:
 
 
 def lire_table(nom: str) -> pd.DataFrame | None:
+    """Relit une table Parquet de data/traite, ou None si elle n'existe pas."""
     chemin = config.TRAITE / f"{nom}.parquet"
     return pd.read_parquet(chemin) if chemin.exists() else None
 

@@ -47,6 +47,7 @@ TABLES = {
 
 
 def creer_bucket(s3, bucket: str, region: str, tls_obligatoire: bool = True) -> None:
+    """Crée un bucket privé et versionné; impose HTTPS par une politique de bucket."""
     try:
         s3.head_bucket(Bucket=bucket)
         log.info("Bucket existant : %s", bucket)
@@ -90,6 +91,7 @@ def vider_prefixe(s3, bucket: str, prefixe: str) -> None:
 
 
 def envoyer_dossier(s3, local: Path, bucket: str, prefixe: str) -> int:
+    """Envoie tous les fichiers d'un dossier sous un préfixe S3."""
     n = 0
     for fichier in sorted(p for p in local.rglob("*") if p.is_file()):
         s3.upload_file(str(fichier), bucket, f"{prefixe}/{fichier.relative_to(local).as_posix()}")
@@ -124,6 +126,7 @@ def envoyer_brut(s3, bucket: str, dossier: Path = config.BRUT) -> int:
 
 
 def envoyer_script_glue(s3, bucket: str) -> str:
+    """Dépose glue_job_etl.py dans scripts/ pour le job Glue."""
     cle = f"scripts/{SCRIPT_GLUE.name}"
     s3.upload_file(str(SCRIPT_GLUE), bucket, cle)
     log.info("Script Glue -> s3://%s/%s", bucket, cle)
@@ -174,6 +177,7 @@ def executer(bucket_input: str = config.S3_BUCKET_INPUT, bucket_output: str = co
 
 
 def main() -> None:
+    """Point d'entrée en ligne de commande."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s : %(message)s")
     p = argparse.ArgumentParser()
     p.add_argument("--bucket-input", default=config.S3_BUCKET_INPUT)

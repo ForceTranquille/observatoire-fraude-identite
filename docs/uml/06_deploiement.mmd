@@ -1,0 +1,30 @@
+%% UML 2 - Diagramme de déploiement
+flowchart TB
+    subgraph PC["«nœud» Poste Windows (Rabi)"]
+        PY["«artefact»<br/>Python 3.12+ et .venv<br/>main.py"]
+        subgraph DOCK["«environnement» Docker Desktop"]
+            KAF["«conteneur»<br/>kafka (apache/kafka:3.9.1)"]
+            PRC["«conteneur»<br/>producer / consumer"]
+        end
+        GHD["«artefact»<br/>GitHub Desktop"]
+    end
+    subgraph GH["«nœud» GitHub.com"]
+        REPO[("«dépôt»<br/>observatoire-fraude-identite")]
+        subgraph RUN["«environnement» Machine Ubuntu de GitHub Actions"]
+            WF["«artefact»<br/>ci.yaml · cml.yaml · release.yaml"]
+            KAF2["«conteneur»<br/>kafka"]
+        end
+        REL[("«artefact»<br/>Artefacts et Releases")]
+    end
+    subgraph AWS["«nœud» AWS Academy (us-east-1)"]
+        S3[("S3<br/>-input / -output")]
+        GL["Glue<br/>c71-etl-job · c71-s3-crawler"]
+        ATH["Athena"]
+        S3 --> GL --> ATH
+    end
+    PY -- "localhost:9092" --> KAF
+    PY -- "HTTPS (boto3) : S3, Glue, Athena" --> S3
+    GHD -- "git push / pull" --> REPO
+    REPO -- "événement push / étiquette" --> WF
+    WF --> KAF2
+    WF --> REL

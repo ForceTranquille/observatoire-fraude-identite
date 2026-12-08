@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor Dev as Développeur
+    participant Main as main.py
+    participant Pipe as pipeline
+    participant Src as Sources web<br/>(CKAN, StatCan, HIBP, site CAFC)
+    participant SQL as SQLite
+    participant K as Kafka (Docker)
+    participant S3 as AWS S3
+    participant Glue as AWS Glue
+    participant Ath as AWS Athena
+    Dev->>Main: python main.py
+    Main->>Pipe: executer()
+    Pipe->>Src: fichier CSV, 2 API, scraping
+    Src-->>Pipe: données brutes
+    Pipe-->>Main: bilan + tables Parquet
+    Main->>SQL: 6 requêtes
+    SQL-->>Main: résultats
+    alt Kafka joignable sur localhost:9092
+        Main->>K: producer : 5 000 signalements
+        K-->>Main: consumer : bilan + alertes
+    else Kafka arrêté
+        Main-->>Dev: WARN, étape sautée
+    end
+    alt identifiants du lab valides
+        Main->>S3: buckets -input / -output, données
+        Main->>Glue: job c71-etl-job, puis crawler
+        Glue->>S3: curated/signalements_glue/
+        Main->>Ath: 9 requêtes SQL
+        Ath->>S3: CSV dans le bucket -output
+        Main->>S3: relecture du CSV
+    else pas d'identifiants
+        Main-->>Dev: WARN, étapes AWS sautées
+    end
+    Main-->>Dev: tableaux, report.md, sortie.txt

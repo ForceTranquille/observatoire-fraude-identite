@@ -49,6 +49,7 @@ REQUETES = {
 
 
 def charger(connexion: sqlite3.Connection) -> None:
+    """Charge la table des signalements dans une base SQLite locale."""
     df = pd.read_parquet(config.TRAITE / "signalements.parquet")
     df["date_recue"] = df["date_recue"].dt.strftime("%Y-%m-%d")
     df = df.drop(columns=["semaine"])

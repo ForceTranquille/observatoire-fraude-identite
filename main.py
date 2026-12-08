@@ -37,6 +37,7 @@ TOTAL = 8
 
 
 def configurer_journal(detail: bool) -> None:
+    """Journal court par défaut; --detail rétablit le journal technique complet."""
     if detail:
         logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
         return
@@ -48,10 +49,12 @@ def configurer_journal(detail: bool) -> None:
 
 
 def chemin(fichier: Path) -> str:
+    """Chemin relatif à la racine du projet, avec des barres obliques."""
     return fichier.relative_to(config.RACINE).as_posix()
 
 
 def ecrire_sortie(bilan: dict, duree: float) -> None:
+    """Écrit sortie.txt, le résumé publié par la chaîne CI (comme dans projet_ci du cours)."""
     FICHIER_SORTIE.write_text(
         "Observatoire de la fraude et du vol d'identité\n"
         f"Exécution du {time.strftime('%Y-%m-%d à %H:%M')}, en {duree:.0f} secondes\n\n"
@@ -60,6 +63,7 @@ def ecrire_sortie(bilan: dict, duree: float) -> None:
 
 
 def etape_kafka(args, bilan: dict, erreurs: list[str]) -> None:
+    """Étape 4 : producer puis consumer, si un broker répond sur localhost:9092."""
     console.print(affichage.etape(4, TOTAL, "Kafka : producer -> topics -> consumer"))
     if args.sans_kafka:
         console.print(affichage.avertissement("Kafka", "étape sautée (--sans-kafka)"))
@@ -161,6 +165,7 @@ def etapes_aws(args, bilan: dict, erreurs: list[str]) -> list:
 
 
 def afficher_donnees(bilan: dict, resultats_sql: dict, resultats_athena: list) -> None:
+    """Tableaux de résultats de chaque source, après les huit étapes."""
     console.print(affichage.section("Signalements au Centre antifraude du Canada"))
     console.print(affichage.chiffres_cles(bilan["cafc"]))
     for nom, resultat in resultats_sql.items():
@@ -196,6 +201,7 @@ def afficher_donnees(bilan: dict, resultats_sql: dict, resultats_athena: list) -
 
 
 def main() -> None:
+    """Lit les options et enchaîne les huit étapes."""
     p = argparse.ArgumentParser(description="Lance toute la chaîne du projet.")
     p.add_argument("--echantillon", action="store_true", help="démo avec l'échantillon du dépôt")
     p.add_argument("--hors-ligne", action="store_true", help="relit les copies brutes de data/brut")
