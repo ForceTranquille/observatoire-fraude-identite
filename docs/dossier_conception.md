@@ -126,6 +126,21 @@ Le projet suit la chaîne CI vue en cours. Ici, le livrable, ce sont les donnée
 | Serveur CI | GitHub Actions, configuré par des fichiers `.yaml` | Jenkins, CircleCI |
 | Rapports et commentaires automatiques | CML | — |
 
+### Les composantes de l'intégration continue (cours 01, architecture CI/CD)
+
+| Composante du schéma du cours | Dans le projet |
+|---|---|
+| Gestionnaire de code source | GitHub.com, branche `main` |
+| Serveur CI | GitHub Actions |
+| Poll | Remplacé par les événements `push` et `schedule` |
+| Scripts | `main.py`, `aws/*.py`, commandes des fichiers `.yaml` |
+| Build | Installation des dépendances et image Docker du producer et du consumer |
+| Tests unitaires | 11 tests `pytest` : nettoyage, scraping, Kafka, S3 simulé |
+| Suivi de la qualité du code | `ruff` à chaque envoi : le build échoue s'il trouve une erreur |
+| Publication automatique des artefacts | Artefact `livrable-collecte-N` à chaque exécution de `cml.yaml` |
+| Système de notification | Commentaire CML, résumé de l'exécution, courriel en cas d'échec |
+| Serveur de test | Machine Ubuntu de GitHub Actions, où le pipeline tourne d'abord sur l'échantillon, puis avec un vrai Kafka |
+
 ## 7. Respect des sites et éthique
 
 - Lecture du `robots.txt` avant chaque page scrapée. Si la réponse est illisible, le scraper s'arrête.

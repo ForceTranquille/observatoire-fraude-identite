@@ -69,14 +69,16 @@ def construire() -> str:
     if chemin.exists():
         df = pd.read_parquet(chemin, columns=["annee", "atteinte_identite"])
         t = df.groupby("annee")["atteinte_identite"].agg(["size", "sum", "mean"])
-        lignes += ["", "## Par année", "", "| Année | Signalements | Atteintes à l'identité | Part |", "|---|---|---|---|"]
-        lignes += [f"| {a} | {_n(int(r['size']))} | {_n(int(r['sum']))} | {r['mean']:.1%} |" for a, r in t.iterrows()]
+        lignes += ["", "## Par année", "",
+                   "| Année | Signalements | Atteintes à l'identité | Part |", "|---|---|---|---|"]
+        lignes += [f"| {a} | {_n(int(r['size']))} | {_n(int(r['sum']))} | {r['mean']:.1%} |"
+                   for a, r in t.iterrows()]
     streaming = config.RAPPORTS / "bilan_streaming.json"
     if streaming.exists():
         b = json.loads(streaming.read_text(encoding="utf-8"))
         lignes += ["", "## Dernier passage Kafka", "",
-                   f"- {b.get('signalements', 0)} signalements consommés, {b.get('alertes_identite', 0)} alertes identité, "
-                   f"{b.get('rejetes', 0)} rejetés"]
+                   f"- {b.get('signalements', 0)} signalements consommés, "
+                   f"{b.get('alertes_identite', 0)} alertes identité, {b.get('rejetes', 0)} rejetés"]
     return "\n".join(lignes) + "\n"
 
 

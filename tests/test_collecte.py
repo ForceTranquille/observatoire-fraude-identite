@@ -18,7 +18,7 @@ PAGE_AZ = """
 
 PAGE_NOUVELLES = """
 <html><body><main>
-  <a href="../news-nouvelles/2026/2026-06-04-fra.htm">Communiqué de presse : opération internationale contre la fraude</a>
+  <a href="../news-nouvelles/2026/2026-06-04-fra.htm">Communiqué : opération internationale contre la fraude</a>
   <a href="https://grc.ca/fr/nouvelles/2026/03/4351625">Avertissement sur les fraudes liées à un grand événement</a>
   <a href="#haut">Haut de page</a>
 </main></body></html>

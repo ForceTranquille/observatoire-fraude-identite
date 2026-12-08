@@ -121,7 +121,8 @@ def main() -> None:
             traitement.recevoir(message.value)
             if len(traitement.lot) >= args.taille_lot:
                 traitement.vider()
-            if args.max_messages and traitement.stats["signalements"] + traitement.stats["rejetes"] >= args.max_messages:
+            recus = traitement.stats["signalements"] + traitement.stats["rejetes"]
+            if args.max_messages and recus >= args.max_messages:
                 break
     finally:
         traitement.vider()

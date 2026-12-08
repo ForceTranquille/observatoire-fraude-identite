@@ -57,8 +57,13 @@ def executer(cafc: Path | None = None, echantillon: bool = False, hors_ligne: bo
     log.info("1/4 Fichier CAFC : %s", chemin.name)
     signalements = nettoyage.nettoyer(fichier_cafc.lire(chemin))
     _enregistrer(signalements, "signalements")
-    bilan["cafc"] = {**nettoyage.resume(signalements),
-                     "origine": "echantillon" if echantillon else ("fichier_local" if (cafc or hors_ligne) else "telechargement")}
+    if echantillon:
+        origine = "echantillon"
+    elif cafc or hors_ligne:
+        origine = "fichier_local"
+    else:
+        origine = "telechargement"
+    bilan["cafc"] = {**nettoyage.resume(signalements), "origine": origine}
 
     # 2. API : statistiques policières de Statistique Canada
     log.info("2/4 API Statistique Canada")

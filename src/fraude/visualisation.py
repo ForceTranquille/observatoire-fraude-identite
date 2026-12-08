@@ -94,7 +94,7 @@ def provinces(df: pd.DataFrame) -> None:
     fig, ax = plt.subplots(figsize=(9, 5))
     couleurs = [ROUGE if p == "Québec" else BLEU for p in t.index]
     barres = ax.barh(t.index, t.values, color=couleurs, height=0.65)
-    for b, v in zip(barres, t.values):
+    for b, v in zip(barres, t.values, strict=True):
         ax.annotate(_milliers(v), (v, b.get_y() + b.get_height() / 2), xytext=(4, 0),
                     textcoords="offset points", va="center", fontsize=9, color=TEXTE_2)
     ax.xaxis.set_major_formatter(_milliers)

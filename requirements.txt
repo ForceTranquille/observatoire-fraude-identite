@@ -9,3 +9,4 @@ kafka-python>=2.0.2
 boto3>=1.34
 pytest>=8
 moto[s3]>=5
+ruff>=0.6,<0.17

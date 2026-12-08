@@ -18,6 +18,11 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      # Suivi de la qualité du code (composante de l'intégration continue du cours 01)
+      - name: Qualité du code (ruff)
+        run: |
+          ruff check . --output-format=github
+          echo "### Qualité du code : aucune remarque de ruff" >> "$GITHUB_STEP_SUMMARY"
       - name: Tests unitaires
         run: python -m pytest -q
       - name: Pipeline complet en mode échantillon

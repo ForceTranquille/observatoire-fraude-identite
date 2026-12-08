@@ -15,8 +15,13 @@ import pandas as pd
 
 from fraude.collecte import http
 from fraude.config import (
-    REFERENCE, STATCAN_GEOS, STATCAN_INFRACTIONS, STATCAN_NOMS_ATTENDUS, STATCAN_STATISTIQUES,
-    STATCAN_TABLE, STATCAN_WDS,
+    REFERENCE,
+    STATCAN_GEOS,
+    STATCAN_INFRACTIONS,
+    STATCAN_NOMS_ATTENDUS,
+    STATCAN_STATISTIQUES,
+    STATCAN_TABLE,
+    STATCAN_WDS,
 )
 from fraude.modeles import StatistiquePolice, en_dataframe
 
