@@ -15,8 +15,8 @@ AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY ou rôle IAM). Rien n'est écrit
 dans le code. Les buckets sont créés privés, versionnés et refusent les
 connexions sans TLS.
 
-    python aws/envoyer_s3.py
-    python aws/envoyer_s3.py --bucket-input mon-autre-nom-input --sans-brut
+    python aws/mod_s3.py
+    python aws/mod_s3.py --bucket-input mon-autre-nom-input --sans-brut
 """
 
 from __future__ import annotations
@@ -32,8 +32,8 @@ import boto3
 import pandas as pd
 from botocore.exceptions import ClientError
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from fraude import config  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # racine du projet
+from utils import mod_config as config  # noqa: E402
 
 log = logging.getLogger("aws.s3")
 
@@ -169,7 +169,7 @@ def executer(bucket_input: str = config.S3_BUCKET_INPUT, bucket_output: str = co
     envoyer_script_glue(s3, bucket_input)
     envoyer_tables(s3, bucket_input)
     bilan["tables"] = sum((config.TRAITE / f"{t}.parquet").exists() for t in TABLES)
-    flux = config.DONNEES / "flux"
+    flux = config.FLUX
     if flux.exists():
         envoyer_dossier(s3, flux, bucket_input, "flux")
         bilan["flux"] = sum(1 for f in flux.rglob("*") if f.is_file())
@@ -183,7 +183,7 @@ def main() -> None:
     p.add_argument("--bucket-input", default=config.S3_BUCKET_INPUT)
     p.add_argument("--bucket-output", default=config.S3_BUCKET_OUTPUT)
     p.add_argument("--region", default=config.AWS_REGION)
-    p.add_argument("--sans-brut", action="store_true", help="ne pas envoyer data/brut (75 Mo)")
+    p.add_argument("--sans-brut", action="store_true", help="ne pas envoyer donnees/raw (75 Mo)")
     args = p.parse_args()
 
     executer(args.bucket_input, args.bucket_output, args.region, args.sans_brut)

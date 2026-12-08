@@ -44,8 +44,8 @@ services:
     environment:
       KAFKA_BOOTSTRAP: kafka:29092
     volumes:
-      - ./data:/app/data
-    command: ["python", "-m", "fraude.streaming.producer", "--vitesse", "0", "--limite", "5000"]
+      - ./donnees:/app/donnees
+    command: ["python", "-m", "streaming.producer", "--vitesse", "0", "--limite", "5000"]
 
   consumer:
     build:
@@ -57,6 +57,6 @@ services:
     environment:
       KAFKA_BOOTSTRAP: kafka:29092
     volumes:
-      - ./data:/app/data
+      - ./donnees:/app/donnees
       - ./rapports:/app/rapports
-    command: ["python", "-m", "fraude.streaming.consumer", "--max-messages", "5000", "--attente-max", "30"]
+    command: ["python", "-m", "streaming.consumer", "--max-messages", "5000", "--attente-max", "30"]

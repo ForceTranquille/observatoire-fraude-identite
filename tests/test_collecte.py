@@ -2,8 +2,8 @@ from datetime import date
 
 from bs4 import BeautifulSoup
 
-from fraude.collecte.scraping_cafc import analyser_index_az, analyser_nouvelles
-from fraude.modeles import FuiteDonnees
+from modele.mod_classes import FuiteDonnees
+from utils.mod_scraping import analyser_index_az, analyser_nouvelles
 
 PAGE_AZ = """
 <html><body><main>
@@ -48,7 +48,7 @@ def test_accents_lus_en_utf8_sans_charset_declare():
     """Le site du Centre antifraude n'annonce pas de charset : sans correction, « identité » devient « identitÃ© »."""
     import requests
 
-    from fraude.collecte import http
+    from utils import mod_utilitaire as http
 
     reponse = requests.Response()
     reponse._content = "Vol d'identité et fraude à l'identité".encode()

@@ -1,4 +1,4 @@
--- Requêtes Athena sur la base Glue « c71_glue_db » (créée par aws/glue_catalogue.py).
+-- Requêtes Athena sur la base Glue « c71_glue_db » (créée par aws/mod_glue.py).
 -- Emplacement des résultats : s3://observatoire-fraude-identite-output/athena/
 
 -- 1. Volume et part des atteintes à l'identité par année

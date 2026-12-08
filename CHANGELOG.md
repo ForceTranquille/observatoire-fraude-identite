@@ -7,25 +7,30 @@ grandes étapes du TP dans l'historique.
 
 ## [v1.0.0] - 2026-12-07
 
-Une seule commande lance tout le projet.
+Une seule commande lance tout le projet, organisé selon les conventions du cours.
 
-- `main.py` enchaîne les 8 étapes : collecte (fichier, 2 API, scraping), graphiques,
+- Organisation du cours 420-C71-BB : point d'entrée `mod_main.py`, classes dans
+  `modele/mod_classes.py`, entrées et sorties dans `io_d/` (`mod_fichiers`, `mod_bd`,
+  `mod_rapport`), utilitaires et transformations dans `utils/` (`mod_utilitaire`,
+  `mod_transformations`…), données dans `donnees/` (`raw`, `processed`, `flux`).
+
+- `mod_main.py` enchaîne les 8 étapes : collecte (fichier, 2 API, scraping), graphiques,
   SQL local, Kafka (producer puis consumer), S3, Glue (job ETL et crawler), Athena,
   puis rapport. Kafka et AWS sont sautés avec un avertissement s'ils ne sont pas démarrés.
 - Versionnement du livrable : workflow `release.yaml` déclenché par une étiquette de version (`v1.0.0` et suivantes),
   qui publie les données, graphiques, rapports et la documentation dans une Release.
 - La CI produit des artefacts : résultats des tests (`pytest.xml`), rapports et `sortie.txt`
   (`ci.yaml`), livrable de la collecte (`cml.yaml`) et livrable versionné (`release.yaml`).
-- `ci.yaml` et `cml.yaml` démarrent Kafka dans Docker : `main.py` fait aussi l'étape Kafka
+- `ci.yaml` et `cml.yaml` démarrent Kafka dans Docker : `mod_main.py` fait aussi l'étape Kafka
   sur GitHub.
 - Conception : 7 diagrammes UML 2 dans `docs/uml/` (cas d'utilisation, classes, séquence,
   activité, composants, déploiement, états).
-- Présentation mise à jour (21 diapositives) : `main.py`, versions, UML 2, résultats AWS et Kafka réels.
+- Présentation mise à jour (21 diapositives) : `mod_main.py`, versions, UML 2, résultats AWS et Kafka réels.
 - Commentaires : chaque fonction publique a sa docstring.
 - Correction : le site du Centre antifraude n'annonce pas son encodage; les titres scrapés
   sont maintenant lus en UTF-8 (« identité » au lieu de « identitÃ© »), ce qui fait aussi
   remonter les fiches liées à l'identité de 3 à 5.
-- Kafka : le consumer de `main.py` ignore les anciens messages du groupe avant de publier.
+- Kafka : le consumer de `mod_main.py` ignore les anciens messages du groupe avant de publier.
 
 ## [v0.4.0] - 2026-12-07
 

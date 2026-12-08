@@ -9,28 +9,31 @@
     [7/8] AWS Athena : requêtes, puis relecture du CSV    (idem)
     [8/8] Rapport CML et sortie.txt
 
-Kafka et AWS ne sont pas toujours démarrés : main.py le vérifie avant et saute
+Kafka et AWS ne sont pas toujours démarrés : mod_main.py le vérifie avant et saute
 l'étape avec un avertissement, sans planter. La console suit la présentation
 du TP Observatoire énergétique QC.
 
-    python main.py                   # toute la chaîne
-    python main.py --echantillon     # démo avec l'échantillon du dépôt (utilisé par la CI)
-    python main.py --sans-aws        # sans les étapes AWS
-    python main.py --sans-job-glue   # AWS sans relancer le job Glue ni le crawler (4 minutes de moins)
-    python main.py --detail          # journal technique de chaque module
+    python mod_main.py                   # toute la chaîne
+    python mod_main.py --echantillon     # démo avec l'échantillon du dépôt (utilisé par la CI)
+    python mod_main.py --sans-aws        # sans les étapes AWS
+    python mod_main.py --sans-job-glue   # AWS sans relancer le job Glue ni le crawler (4 minutes de moins)
+    python mod_main.py --detail          # journal technique de chaque module
 """
 
 import argparse
 import logging
-import sys
 import time
 import warnings
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
-
-from fraude import affichage, config, pipeline, rapport_cml, services, sql_local, visualisation  # noqa: E402
-from fraude.affichage import console  # noqa: E402
+from io_d import mod_bd as sql_local  # noqa: E402
+from io_d import mod_rapport as rapport_cml  # noqa: E402
+from utils import mod_affichage as affichage  # noqa: E402
+from utils import mod_config as config  # noqa: E402
+from utils import mod_pipeline as pipeline  # noqa: E402
+from utils import mod_services as services  # noqa: E402
+from utils import mod_visualisation as visualisation  # noqa: E402
+from utils.mod_affichage import console  # noqa: E402
 
 FICHIER_SORTIE = config.RACINE / "sortie.txt"
 TOTAL = 8
@@ -72,7 +75,7 @@ def etape_kafka(args, bilan: dict, erreurs: list[str]) -> None:
         console.print(affichage.avertissement("Kafka", "aucun broker sur localhost:9092 : "
                                                        "lancer « docker compose up -d kafka »"))
         return
-    from fraude.streaming import consumer, producer
+    from streaming import consumer, producer
     try:
         consumer.ignorer_arriere()
         with console.status("[cyan]Le producer publie les signalements...[/cyan]"):
@@ -111,9 +114,9 @@ def etapes_aws(args, bilan: dict, erreurs: list[str]) -> list:
 
     aws = {}
     try:
-        envoyer_s3 = services.module_aws("envoyer_s3")
+        mod_s3 = services.module_aws("mod_s3")
         with console.status("[cyan]Envoi dans S3 (le CSV brut fait 75 Mo)...[/cyan]"):
-            envoi = envoyer_s3.executer(sans_brut=args.echantillon)
+            envoi = mod_s3.executer(sans_brut=args.echantillon)
         console.print(affichage.ok(config.S3_BUCKET_INPUT[:30], f"{envoi['bruts']} fichiers bruts",
                                    f"{envoi['tables']} tables", f"{envoi['flux']} lots Kafka"))
         console.print(affichage.ok(config.S3_BUCKET_OUTPUT[:30], "prêt pour les résultats Athena"))
@@ -124,11 +127,11 @@ def etapes_aws(args, bilan: dict, erreurs: list[str]) -> list:
 
     console.print(affichage.etape(6, TOTAL, titres[6]))
     try:
-        glue_catalogue = services.module_aws("glue_catalogue")
+        mod_glue = services.module_aws("mod_glue")
         message = ("[cyan]Job Glue puis crawler en cours (3 à 6 minutes)...[/cyan]" if not args.sans_job_glue
                    else "[cyan]Mise à jour du catalogue Glue...[/cyan]")
         with console.status(message):
-            tables = glue_catalogue.executer(lancer=not args.sans_job_glue)
+            tables = mod_glue.executer(lancer=not args.sans_job_glue)
         console.print(affichage.ok(config.GLUE_DATABASE, f"[bold]{len(tables)}[/bold] tables"))
         if args.sans_job_glue:
             console.print(affichage.avertissement(config.GLUE_JOB, "non relancé (--sans-job-glue)"))
@@ -144,9 +147,9 @@ def etapes_aws(args, bilan: dict, erreurs: list[str]) -> list:
     console.print(affichage.etape(7, TOTAL, titres[7]))
     resultats = []
     try:
-        athena_executer = services.module_aws("athena_executer")
+        mod_athena = services.module_aws("mod_athena")
         with console.status("[cyan]Athena exécute les requêtes...[/cyan]"):
-            resultats = athena_executer.executer_tout()
+            resultats = mod_athena.executer_tout()
         for numero, (titre, resultat) in enumerate(resultats, start=1):
             libelle = f"Requête {numero}"
             if resultat is None:
@@ -204,7 +207,7 @@ def main() -> None:
     """Lit les options et enchaîne les huit étapes."""
     p = argparse.ArgumentParser(description="Lance toute la chaîne du projet.")
     p.add_argument("--echantillon", action="store_true", help="démo avec l'échantillon du dépôt")
-    p.add_argument("--hors-ligne", action="store_true", help="relit les copies brutes de data/brut")
+    p.add_argument("--hors-ligne", action="store_true", help="relit les copies brutes de donnees/raw")
     p.add_argument("--sans-kafka", action="store_true", help="saute l'étape Kafka")
     p.add_argument("--sans-aws", action="store_true", help="saute les étapes S3, Glue et Athena")
     p.add_argument("--sans-job-glue", action="store_true", help="ne relance pas le job Glue ni le crawler")

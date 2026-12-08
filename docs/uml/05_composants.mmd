@@ -1,17 +1,31 @@
-%% UML 2 - Diagramme de composants
-flowchart LR
-    subgraph APP["«composant» Application Python (src/fraude)"]
-        COL["«composant»<br/>collecte<br/>http · fichier_cafc<br/>api_statcan · api_fuites<br/>scraping_cafc"]
-        NET["«composant»<br/>nettoyage · modeles"]
-        PIPE["«composant»<br/>pipeline"]
-        ANA["«composant»<br/>sql_local · visualisation<br/>rapport_cml · affichage"]
-        STR["«composant»<br/>streaming<br/>producer · consumer"]
-        SVC["«composant»<br/>services"]
+%% UML 2 - Diagramme de composants (organisation du cours : modele, io_d, utils, donnees)
+flowchart TB
+    MAIN["«composant»<br/>mod_main.py<br/>point d'entrée"]
+    subgraph MOD["«paquet» modele"]
+        CL["«composant»<br/>mod_classes"]
     end
-    AWSC["«composant»<br/>aws/<br/>envoyer_s3 · glue_catalogue<br/>athena_executer · glue_job_etl"]
-    MAIN["«composant»<br/>main.py"]
-    MAIN --> PIPE & ANA & STR & SVC & AWSC
-    PIPE --> COL & NET
-    COL -- "HTTP" --> WEB[("«interface»<br/>Sites et API publics")]
-    STR -- "port 9092" --> KAFKA[("«interface»<br/>Broker Kafka")]
+    subgraph IO["«paquet» io_d"]
+        FI["«composant»<br/>mod_fichiers"]
+        BD["«composant»<br/>mod_bd"]
+        RA["«composant»<br/>mod_rapport"]
+    end
+    subgraph UT["«paquet» utils"]
+        PI["«composant»<br/>mod_pipeline"]
+        CO["«composant»<br/>mod_api_statcan · mod_api_fuites<br/>mod_scraping · mod_utilitaire"]
+        TR["«composant»<br/>mod_transformations"]
+        AF["«composant»<br/>mod_visualisation · mod_affichage<br/>mod_services · mod_config"]
+    end
+    subgraph ST["«paquet» streaming"]
+        PC["«composant»<br/>producer · consumer"]
+    end
+    subgraph AW["«paquet» aws"]
+        AWSC["«composant»<br/>mod_s3 · mod_glue · mod_athena"]
+    end
+    DON[("«artefact»<br/>donnees/<br/>raw · processed · flux")]
+    MAIN --> PI & BD & RA & AF & PC & AWSC
+    PI --> CO & FI & TR
+    CO & TR & PC --> CL
+    FI --> DON
+    CO -- "HTTP" --> WEB[("«interface»<br/>Sites et API publics")]
+    PC -- "port 9092" --> KAFKA[("«interface»<br/>Broker Kafka")]
     AWSC -- "boto3" --> AWS[("«interface»<br/>S3 · Glue · Athena")]

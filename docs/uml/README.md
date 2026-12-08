@@ -7,9 +7,9 @@ Pour régénérer les images : `mmdc -i 02_classes.mmd -o 02_classes.png -c conf
 | Diagramme | Type UML 2 | Ce qu'il montre |
 |---|---|---|
 | [Cas d'utilisation](#1-cas-dutilisation) | Comportement | Qui utilise le système et pour quoi |
-| [Classes](#2-classes) | Structure | Les objets du domaine (`modeles.py`) et le traitement Kafka |
-| [Séquence](#3-séquence) | Interaction | Ce qui se passe quand on lance `python main.py` |
-| [Activité](#4-activité) | Comportement | Les 8 étapes de `main.py` et ses décisions |
+| [Classes](#2-classes) | Structure | Les objets du domaine (`mod_classes.py`) et le traitement Kafka |
+| [Séquence](#3-séquence) | Interaction | Ce qui se passe quand on lance `python mod_main.py` |
+| [Activité](#4-activité) | Comportement | Les 8 étapes de `mod_main.py` et ses décisions |
 | [Composants](#5-composants) | Structure | Les modules Python et leurs interfaces externes |
 | [Déploiement](#6-déploiement) | Structure | Où tourne chaque partie : poste Windows, GitHub, AWS |
 | [États](#7-états) | Comportement | Le parcours d'un message dans le consumer Kafka |
@@ -29,7 +29,7 @@ flowchart LR
         UC2(["Nettoyer et analyser<br/>(DataFrames, SQL)"])
         UC3(["Diffuser les signalements<br/>en continu (Kafka)"])
         UC4(["Charger dans le nuage<br/>(S3, Glue, Athena)"])
-        UC5(["Lancer toute la chaîne<br/>(python main.py)"])
+        UC5(["Lancer toute la chaîne<br/>(python mod_main.py)"])
         UC6(["Publier une version<br/>(étiquette v1.0.0)"])
         UC7(["Consulter le rapport,<br/>les artefacts et la Release"])
     end
@@ -47,7 +47,7 @@ flowchart LR
 
 ## 2. Classes
 
-`Signalement`, `FuiteDonnees` et `StatistiquePolice` sont des dataclasses; `FicheFraude` et `Nouvelle` sont des namedtuples (contenu vu en cours). Le producer publie des messages JSON; `Signalement.depuis_message()` sert au consumer pour valider chacun d'eux.
+Toutes ces classes sont dans `modele/mod_classes.py`. `Signalement`, `FuiteDonnees` et `StatistiquePolice` sont des dataclasses; `FicheFraude` et `Nouvelle` sont des namedtuples (contenu vu en cours). Le producer publie des messages JSON; `Signalement.depuis_message()` sert au consumer pour valider chacun d'eux.
 
 ```mermaid
 classDiagram
@@ -111,7 +111,7 @@ classDiagram
         +vider()
         +bilan(duree: float) dict
     }
-    class pipeline {
+    class mod_pipeline {
         <<module>>
         +executer(echantillon, hors_ligne) dict
     }
@@ -124,12 +124,12 @@ classDiagram
         +ignorer_arriere(serveur)
         +executer(serveur, max_messages) dict
     }
-    pipeline ..> FuiteDonnees : crée
-    pipeline ..> StatistiquePolice : crée
-    pipeline ..> FicheFraude : crée
-    pipeline ..> Nouvelle : crée
+    mod_pipeline ..> FuiteDonnees : crée
+    mod_pipeline ..> StatistiquePolice : crée
+    mod_pipeline ..> FicheFraude : crée
+    mod_pipeline ..> Nouvelle : crée
     producer ..> consumer : messages JSON via Kafka
-    consumer *-- Traitement : utilise
+    consumer ..> Traitement : utilise
     Traitement ..> Signalement : valide
 ```
 
@@ -141,7 +141,7 @@ Les fragments `alt` montrent les deux branches : Kafka et AWS disponibles, ou é
 sequenceDiagram
     autonumber
     actor Dev as Développeur
-    participant Main as main.py
+    participant Main as mod_main.py
     participant Pipe as pipeline
     participant Src as Sources web<br/>(CKAN, StatCan, HIBP, site CAFC)
     participant SQL as SQLite
@@ -149,7 +149,7 @@ sequenceDiagram
     participant S3 as AWS S3
     participant Glue as AWS Glue
     participant Ath as AWS Athena
-    Dev->>Main: python main.py
+    Dev->>Main: python mod_main.py
     Main->>Pipe: executer()
     Pipe->>Src: fichier CSV, 2 API, scraping
     Src-->>Pipe: données brutes
@@ -178,7 +178,7 @@ sequenceDiagram
 ## 4. Activité
 
 ```mermaid
-%% UML 2 - Diagramme d'activité de main.py
+%% UML 2 - Diagramme d'activité de mod_main.py
 flowchart TD
     D((●)) --> A1[1. Collecte : fichier, API, scraping]
     A1 --> Q1{Source manquante ?}
@@ -203,22 +203,36 @@ flowchart TD
 ## 5. Composants
 
 ```mermaid
-%% UML 2 - Diagramme de composants
-flowchart LR
-    subgraph APP["«composant» Application Python (src/fraude)"]
-        COL["«composant»<br/>collecte<br/>http · fichier_cafc<br/>api_statcan · api_fuites<br/>scraping_cafc"]
-        NET["«composant»<br/>nettoyage · modeles"]
-        PIPE["«composant»<br/>pipeline"]
-        ANA["«composant»<br/>sql_local · visualisation<br/>rapport_cml · affichage"]
-        STR["«composant»<br/>streaming<br/>producer · consumer"]
-        SVC["«composant»<br/>services"]
+%% UML 2 - Diagramme de composants (organisation du cours : modele, io_d, utils, donnees)
+flowchart TB
+    MAIN["«composant»<br/>mod_main.py<br/>point d'entrée"]
+    subgraph MOD["«paquet» modele"]
+        CL["«composant»<br/>mod_classes"]
     end
-    AWSC["«composant»<br/>aws/<br/>envoyer_s3 · glue_catalogue<br/>athena_executer · glue_job_etl"]
-    MAIN["«composant»<br/>main.py"]
-    MAIN --> PIPE & ANA & STR & SVC & AWSC
-    PIPE --> COL & NET
-    COL -- "HTTP" --> WEB[("«interface»<br/>Sites et API publics")]
-    STR -- "port 9092" --> KAFKA[("«interface»<br/>Broker Kafka")]
+    subgraph IO["«paquet» io_d"]
+        FI["«composant»<br/>mod_fichiers"]
+        BD["«composant»<br/>mod_bd"]
+        RA["«composant»<br/>mod_rapport"]
+    end
+    subgraph UT["«paquet» utils"]
+        PI["«composant»<br/>mod_pipeline"]
+        CO["«composant»<br/>mod_api_statcan · mod_api_fuites<br/>mod_scraping · mod_utilitaire"]
+        TR["«composant»<br/>mod_transformations"]
+        AF["«composant»<br/>mod_visualisation · mod_affichage<br/>mod_services · mod_config"]
+    end
+    subgraph ST["«paquet» streaming"]
+        PC["«composant»<br/>producer · consumer"]
+    end
+    subgraph AW["«paquet» aws"]
+        AWSC["«composant»<br/>mod_s3 · mod_glue · mod_athena"]
+    end
+    DON[("«artefact»<br/>donnees/<br/>raw · processed · flux")]
+    MAIN --> PI & BD & RA & AF & PC & AWSC
+    PI --> CO & FI & TR
+    CO & TR & PC --> CL
+    FI --> DON
+    CO -- "HTTP" --> WEB[("«interface»<br/>Sites et API publics")]
+    PC -- "port 9092" --> KAFKA[("«interface»<br/>Broker Kafka")]
     AWSC -- "boto3" --> AWS[("«interface»<br/>S3 · Glue · Athena")]
 ```
 
@@ -228,7 +242,7 @@ flowchart LR
 %% UML 2 - Diagramme de déploiement
 flowchart TB
     subgraph PC["«nœud» Poste Windows (Rabi)"]
-        PY["«artefact»<br/>Python 3.12+ et .venv<br/>main.py"]
+        PY["«artefact»<br/>Python 3.12+ et .venv<br/>mod_main.py"]
         subgraph DOCK["«environnement» Docker Desktop"]
             KAF["«conteneur»<br/>kafka (apache/kafka:3.9.1)"]
             PRC["«conteneur»<br/>producer / consumer"]
@@ -272,6 +286,6 @@ stateDiagram-v2
     Compte --> EnLot : autre fraude
     Alerte --> EnLot : publié dans fraude.alertes
     EnLot --> Ecrit : lot plein (500) ou fin du flux
-    Ecrit --> [*] : data/flux/*.jsonl
+    Ecrit --> [*] : donnees/flux/*.jsonl
     Rejete --> [*] : compté dans « rejetes »
 ```

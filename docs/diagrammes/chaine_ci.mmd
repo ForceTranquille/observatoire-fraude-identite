@@ -5,7 +5,7 @@ flowchart LR
     end
     subgraph SRV["Serveur CI : GitHub Actions + CML"]
         YML["③ Déclenchement<br/>ci.yaml · cml.yaml · release.yaml"]
-        BUILD["④ Build<br/>ruff · pytest<br/>python main.py<br/>(collecte, SQL, Kafka dans Docker)"]
+        BUILD["④ Build<br/>ruff · pytest<br/>python mod_main.py<br/>(collecte, SQL, Kafka dans Docker)"]
     end
     NOTIF["⑤ Notification<br/>commentaire CML sur le commit<br/>résumé de l'exécution<br/>courriel si échec"]
     SORTIE[("⑥ Sortie : livrable<br/>artefacts (tests, données, graphiques, rapports)<br/>Release versionnée v1.0.0")]

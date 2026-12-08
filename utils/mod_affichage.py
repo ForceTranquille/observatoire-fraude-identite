@@ -1,4 +1,4 @@
-"""Mise en forme de ce que main.py affiche dans la console.
+"""Mise en forme de ce que mod_main.py affiche dans la console.
 
 Même présentation que le TP Observatoire énergétique QC : bandeau d'en-tête,
 étapes [1/8] à [8/8] avec OK ou ERR pour chaque source, puis des tableaux rich
@@ -19,7 +19,7 @@ from rich.markup import escape
 from rich.panel import Panel
 from rich.table import Table
 
-from fraude import config
+from utils import mod_config as config
 
 console = Console()
 if not console.is_terminal:
@@ -94,7 +94,7 @@ METHODES = {
     "Radio": "Radio",
 }
 
-# Titre et colonnes de chaque requête SQL locale (src/fraude/sql_local.py).
+# Titre et colonnes de chaque requête SQL locale (io_d/mod_bd.py).
 TITRES = {
     "part_identite_par_annee": "Signalements et atteintes à l'identité, par année",
     "provinces_identite": "Atteintes à l'identité, par province",
@@ -171,9 +171,8 @@ def origine(code: str) -> str:
 
 def bandeau() -> Panel:
     """Panneau d'en-tête de la console."""
-    from fraude import __version__
     return Panel.fit(
-        f"[bold white]OBSERVATOIRE DE LA FRAUDE ET DU VOL D'IDENTITÉ[/bold white]  [dim]v{__version__}[/dim]\n"
+        f"[bold white]OBSERVATOIRE DE LA FRAUDE ET DU VOL D'IDENTITÉ[/bold white]  [dim]v{config.VERSION}[/dim]\n"
         "[cyan]Collecte multi-sources, SQL, Kafka, AWS et chaîne CI (420-C71-BB)[/cyan]",
         border_style="bright_cyan",
         padding=(0, 2),
@@ -413,7 +412,7 @@ def controle_glue(resultat: pd.DataFrame) -> Table:
 
 
 def lire_table(nom: str) -> pd.DataFrame | None:
-    """Relit une table Parquet de data/traite, ou None si elle n'existe pas."""
+    """Relit une table Parquet de donnees/processed, ou None si elle n'existe pas."""
     chemin = config.TRAITE / f"{nom}.parquet"
     return pd.read_parquet(chemin) if chemin.exists() else None
 

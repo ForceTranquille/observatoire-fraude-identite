@@ -1,6 +1,6 @@
 """Construit rapports/report.md à partir du bilan de collecte (publié par CML).
 
-    python -m fraude.rapport_cml
+    python -m io_d.mod_rapport
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
-from fraude import config
+from utils import mod_config as config
 
 
 def _image(nom: str) -> str:

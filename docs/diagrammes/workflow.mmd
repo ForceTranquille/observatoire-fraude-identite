@@ -5,9 +5,9 @@ flowchart LR
         A3["API<br/>Catalogue des fuites<br/>de données"]
         A4["Scraping<br/>Site du Centre antifraude<br/>index A-Z et nouvelles"]
     end
-    subgraph C["Collecte Python (main.py)"]
+    subgraph C["Collecte Python (mod_main.py)"]
         B1["Vérif. robots.txt<br/>délai entre requêtes"]
-        B2["Copies brutes<br/>data/brut"]
+        B2["Copies brutes<br/>donnees/raw"]
         B3["Nettoyage<br/>(pandas)"]
         B4[("DataFrames<br/>Parquet")]
         B5["Graphiques<br/>SQL local"]

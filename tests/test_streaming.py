@@ -1,6 +1,6 @@
-from fraude import config
-from fraude.streaming.consumer import Traitement
-from fraude.streaming.producer import CHAMPS, charger_signalements
+from modele.mod_classes import Traitement
+from streaming.producer import CHAMPS, charger_signalements
+from utils import mod_config as config
 
 
 class FauxProducteur:

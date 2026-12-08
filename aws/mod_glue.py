@@ -12,8 +12,8 @@ Crée :
 Le rôle IAM est celui du labo (CapstoneGlueRole). Il doit pouvoir lire et
 écrire dans le bucket d'entrée.
 
-    python aws/envoyer_s3.py                  # dépose les données et le script
-    python aws/glue_catalogue.py --lancer     # crée tout, lance le job puis le crawler
+    python aws/mod_s3.py                  # dépose les données et le script
+    python aws/mod_glue.py --lancer     # crée tout, lance le job puis le crawler
 """
 
 from __future__ import annotations
@@ -27,8 +27,8 @@ from pathlib import Path
 import boto3
 from botocore.exceptions import BotoCoreError, ClientError
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from fraude import config  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # racine du projet
+from utils import mod_config as config  # noqa: E402
 
 log = logging.getLogger("aws.glue")
 

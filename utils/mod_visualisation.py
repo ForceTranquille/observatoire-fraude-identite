@@ -1,6 +1,6 @@
 """Représentation des données collectées : graphiques PNG du rapport.
 
-    python -m fraude.visualisation
+    python -m utils.mod_visualisation
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from fraude import config  # noqa: E402
+from utils import mod_config as config  # noqa: E402
 
 log = logging.getLogger("fraude.visualisation")
 
@@ -122,7 +122,7 @@ def ages(df: pd.DataFrame) -> None:
 
 
 def main() -> None:
-    """Produit les cinq figures dans docs/figures à partir des tables de data/traite."""
+    """Produit les cinq figures dans docs/figures à partir des tables de donnees/processed."""
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
     config.preparer_dossiers()
     df = pd.read_parquet(config.TRAITE / "signalements.parquet")

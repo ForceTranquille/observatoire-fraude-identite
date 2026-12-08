@@ -29,11 +29,11 @@ jobs:
           python -m pytest -q --junitxml=resultats-tests/pytest.xml
       - name: Démarrer Kafka (Docker)
         run: docker compose up -d --wait kafka
-      # main.py enchaîne toute la chaîne : collecte, graphiques, SQL, Kafka et rapport.
+      # mod_main.py enchaîne toute la chaîne : collecte, graphiques, SQL, Kafka et rapport.
       # Pas de secrets AWS dans ce workflow : les étapes AWS sont sautées avec un avertissement.
-      - name: Pipeline complet avec main.py (échantillon, avec Kafka)
-        run: python main.py --echantillon --sans-aws --messages-kafka 2000
-      - name: Vérifier le bilan Kafka produit par main.py
+      - name: Pipeline complet avec mod_main.py (échantillon, avec Kafka)
+        run: python mod_main.py --echantillon --sans-aws --messages-kafka 2000
+      - name: Vérifier le bilan Kafka produit par mod_main.py
         run: |
           python3 -c "import json; b=json.load(open('rapports/bilan_streaming.json')); assert b['signalements'] == 2000 and b.get('rejetes', 0) == 0, b"
       - if: always()
@@ -59,9 +59,9 @@ jobs:
       - name: Démarrer Kafka
         run: docker compose up -d --wait kafka
       - name: producer.py (2 000 vrais signalements de l'échantillon)
-        run: docker compose run --rm producer python -m fraude.streaming.producer --vitesse 0 --limite 2000 --sans-fuites
+        run: docker compose run --rm producer python -m streaming.producer --vitesse 0 --limite 2000 --sans-fuites
       - name: consumer.py (abonné aux topics)
-        run: docker compose run --rm consumer python -m fraude.streaming.consumer --max-messages 2000 --attente-max 30
+        run: docker compose run --rm consumer python -m streaming.consumer --max-messages 2000 --attente-max 30
       - name: Vérifier le bilan
         run: |
           cat rapports/bilan_streaming.json

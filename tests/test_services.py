@@ -1,6 +1,6 @@
 import socket
 
-from fraude import services
+from utils import mod_services as services
 
 
 def test_kafka_absent_detecte_sans_attendre():
@@ -30,7 +30,7 @@ def test_aws_sans_identifiants(monkeypatch, tmp_path):
 
 
 def test_scripts_aws_importables():
-    for nom in ("envoyer_s3", "glue_catalogue", "athena_executer"):
+    for nom in ("mod_s3", "mod_glue", "mod_athena"):
         module = services.module_aws(nom)
         assert callable(module.executer)
-    assert callable(services.module_aws("athena_executer").executer_tout)
+    assert callable(services.module_aws("mod_athena").executer_tout)

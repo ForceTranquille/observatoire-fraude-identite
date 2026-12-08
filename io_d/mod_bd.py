@@ -1,10 +1,10 @@
 """La partie SQL en local, sans compte AWS : SQLite.
 
-Charge les tables nettoyées dans une base SQLite (data/traite/fraude.db) et
+Charge les tables nettoyées dans une base SQLite (donnees/processed/fraude.db) et
 exécute les requêtes d'analyse. Les mêmes questions sont posées dans Athena
 (aws/athena_requetes.sql); seule la syntaxe de quelques fonctions change.
 
-    python -m fraude.sql_local
+    python -m io_d.mod_bd
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from contextlib import closing
 
 import pandas as pd
 
-from fraude import config
+from utils import mod_config as config
 
 REQUETES = {
     "part_identite_par_annee": """

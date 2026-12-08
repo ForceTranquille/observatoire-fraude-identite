@@ -33,14 +33,14 @@ Le scraper lit le `robots.txt` avant chaque page et attend deux secondes entre d
 
 ![Workflow du pipeline](docs/figures/00_workflow.png)
 
-1. **Collecte** (`src/fraude/collecte/`) : un module par source, une session HTTP commune (user-agent clair, reprises automatiques) et une copie brute de chaque réponse dans `data/brut/`.
-2. **Nettoyage** (`src/fraude/nettoyage.py`) : montants en texte convertis en nombres, tranches d'âge corrigées, valeurs inconnues uniformisées, provinces traduites.
-3. **DataFrames** : chaque table est enregistrée en Parquet dans `data/traite/`.
-4. **Représentation** (`src/fraude/visualisation.py`) : graphiques dans `docs/figures/`.
-5. **Kafka** (`src/fraude/streaming/`, `docker-compose.yml`) : `producer.py` publie les signalements et la dernière fuite, `consumer.py` s'abonne aux topics, tient des compteurs, publie des alertes et écrit des lots JSON prêts pour S3.
+1. **Collecte** (`io_d/mod_fichiers.py`, `utils/mod_api_statcan.py`, `utils/mod_api_fuites.py`, `utils/mod_scraping.py`) : un module par source, une session HTTP commune (user-agent clair, reprises automatiques) et une copie brute de chaque réponse dans `donnees/raw/`.
+2. **Nettoyage** (`utils/mod_transformations.py`) : montants en texte convertis en nombres, tranches d'âge corrigées, valeurs inconnues uniformisées, provinces traduites.
+3. **DataFrames** : chaque table est enregistrée en Parquet dans `donnees/processed/`.
+4. **Représentation** (`utils/mod_visualisation.py`) : graphiques dans `docs/figures/`.
+5. **Kafka** (`streaming/`, `docker-compose.yml`) : `producer.py` publie les signalements et la dernière fuite, `consumer.py` s'abonne aux topics, tient des compteurs, publie des alertes et écrit des lots JSON prêts pour S3.
 6. **AWS** (`aws/`) : buckets `observatoire-fraude-identite-input` et `observatoire-fraude-identite-output`, base Glue `c71_glue_db`, crawler `c71-s3-crawler`, workflow `c71-glue-workflow`, requêtes Athena.
-7. **SQL local** (`src/fraude/sql_local.py`) : les mêmes analyses dans SQLite, sans compte AWS.
-8. **Chaîne CI** (`.github/workflows/`) : `ci.yaml` lance ruff, les tests et `main.py` avec un vrai Kafka à chaque envoi de code, puis dépose les résultats des tests en artefact. `release.yaml` publie une version (Release) avec le livrable quand je pousse une étiquette `v1.0.0`. Les versions sont décrites dans [CHANGELOG.md](CHANGELOG.md). `cml.yaml` relance la collecte à chaque push de code sur `main` et chaque lundi, publie le rapport CML en commentaire (notification) et dépose les données, graphiques et rapports dans un artefact téléchargeable, `livrable-collecte-N` (sortie). Les six étapes sont détaillées dans le [dossier de conception](docs/dossier_conception.md#7-chaîne-dintégration-continue).
+7. **SQL local** (`io_d/mod_bd.py`) : les mêmes analyses dans SQLite, sans compte AWS.
+8. **Chaîne CI** (`.github/workflows/`) : `ci.yaml` lance ruff, les tests et `mod_main.py` avec un vrai Kafka à chaque envoi de code, puis dépose les résultats des tests en artefact. `release.yaml` publie une version (Release) avec le livrable quand je pousse une étiquette `v1.0.0`. Les versions sont décrites dans [CHANGELOG.md](CHANGELOG.md). `cml.yaml` relance la collecte à chaque push de code sur `main` et chaque lundi, publie le rapport CML en commentaire (notification) et dépose les données, graphiques et rapports dans un artefact téléchargeable, `livrable-collecte-N` (sortie). Les six étapes sont détaillées dans le [dossier de conception](docs/dossier_conception.md#7-chaîne-dintégration-continue).
 
 ## Conception (UML 2)
 
@@ -67,8 +67,8 @@ Pour travailler sur Windows et pousser avec GitHub Desktop, le guide pas à pas 
 python -m venv .venv && source .venv/bin/activate      # Windows : .venv\Scripts\activate
 pip install -r requirements.txt
 
-python main.py                  # toute la chaîne : collecte, graphiques, SQL, Kafka, S3, Glue, Athena, rapport
-python main.py --echantillon    # démo rapide avec les 3 000 vrais signalements de data/echantillon/
+python mod_main.py                  # toute la chaîne : collecte, graphiques, SQL, Kafka, S3, Glue, Athena, rapport
+python mod_main.py --echantillon    # démo rapide avec les 3 000 vrais signalements de donnees/echantillon/
 python -m pytest -q             # tests
 ```
 
@@ -86,38 +86,61 @@ Le cours présente Kafka avec Zookeeper. Les versions récentes fonctionnent san
 ### AWS
 
 ```bash
-python aws/envoyer_s3.py                 # buckets -input et -output : raw/, curated/, flux/, scripts/
-python aws/glue_catalogue.py --lancer    # job c71-etl-job (script Glue), puis crawler c71-s3-crawler
-python aws/athena_executer.py            # requêtes Athena, puis relecture du CSV de sortie -> rapports/athena/
+python aws/mod_s3.py              # buckets -input et -output : raw/, curated/, flux/, scripts/
+python aws/mod_glue.py --lancer   # job c71-etl-job (script Glue), puis crawler c71-s3-crawler
+python aws/mod_athena.py          # requêtes Athena, puis relecture du CSV de sortie -> rapports/athena/
 ```
 
 Les identifiants viennent de `aws configure` ou des variables d'environnement, jamais du code. Les buckets sont créés privés, versionnés et refusent les connexions sans TLS. Le crawler utilise le rôle `CapstoneGlueRole` du labo.
 
 ## Structure
 
+L'organisation suit les conventions du cours 420-C71-BB : un point d'entrée `mod_main.py` à la racine, les classes dans `modele/`, les entrées et sorties dans `io_d/`, les utilitaires et transformations dans `utils/`, les données dans `donnees/`. Les modules portent le préfixe `mod_`.
+
 ```
-├── main.py                point d'entrée : lance toute la chaîne en 8 étapes -> sortie.txt
-├── CHANGELOG.md           journal des versions (étiquettes Git v0.1.0 à v1.0.0)
-├── docs/uml/              7 diagrammes UML 2 (Mermaid et PNG)
-├── src/fraude/
-│   ├── collecte/          fichier_cafc, api_statcan, api_fuites, scraping_cafc, http
-│   ├── streaming/         producer.py, consumer.py (Kafka)
-│   ├── modeles.py         objets métier (dataclasses, namedtuples)
-│   ├── nettoyage.py       nettoyage et variables dérivées
-│   ├── pipeline.py        orchestration de la collecte
-│   ├── visualisation.py   graphiques
-│   ├── affichage.py       console : étapes OK/WARN/ERR et tableaux (rich)
-│   ├── services.py        vérifie si Kafka et AWS sont joignables
-│   ├── sql_local.py       requêtes SQL dans SQLite
-│   └── rapport_cml.py     rapport publié par CML
-├── aws/                   envoyer_s3.py, glue_job_etl.py, glue_catalogue.py, athena_executer.py, athena_requetes.sql
-├── data/echantillon/      3 000 vrais signalements et le catalogue des fuites (démo, tests)
-├── data/reference/        instantané StatCan, au cas où l'API ne répond pas
-├── docs/                  dossier de conception, rapport, présentation, figures, schéma
-├── rapports/              bilan de collecte, résultats SQL, rapport CML
-├── tests/                 tests (nettoyage, scraping, Kafka, S3 et Glue simulés, affichage, services)
-├── docker-compose.yml     Kafka + producer + consumer
-└── .github/workflows/     ci.yaml, cml.yaml et release.yaml
+observatoire-fraude-identite/
+├── mod_main.py                    point d'entrée unique : les 8 étapes de la chaîne -> sortie.txt
+├── modele/
+│   └── mod_classes.py             classes : Signalement, FuiteDonnees, StatistiquePolice,
+│                                  FicheFraude, Nouvelle, Traitement (consumer Kafka)
+├── io_d/
+│   ├── mod_fichiers.py            fichier CSV du Centre antifraude, lots JSON Lines
+│   ├── mod_bd.py                  base SQLite et requêtes SQL locales
+│   └── mod_rapport.py             rapport Markdown publié par CML
+├── utils/
+│   ├── mod_config.py              constantes : chemins, sources, noms AWS, topics Kafka, VERSION
+│   ├── mod_utilitaire.py          session HTTP, délai entre requêtes, robots.txt, encodage
+│   ├── mod_api_statcan.py         collecte par API : Statistique Canada
+│   ├── mod_api_fuites.py          collecte par API : catalogue des fuites de données
+│   ├── mod_scraping.py            collecte par scraping : site du Centre antifraude
+│   ├── mod_transformations.py     nettoyage, filtrage et variables dérivées
+│   ├── mod_pipeline.py            enchaîne la collecte des 4 sources et enregistre les tables
+│   ├── mod_visualisation.py       graphiques (docs/figures)
+│   ├── mod_affichage.py           console : étapes OK/WARN/ERR et tableaux (rich)
+│   └── mod_services.py            vérifie si Kafka et AWS sont joignables
+├── streaming/
+│   ├── producer.py                publie les signalements dans Kafka
+│   └── consumer.py                s'abonne aux topics, valide, publie les alertes
+├── aws/
+│   ├── mod_s3.py                  buckets -input et -output, envoi des données
+│   ├── glue_job_etl.py            script PySpark exécuté par le job Glue
+│   ├── mod_glue.py                base, job, crawler et workflow Glue
+│   ├── mod_athena.py              requêtes Athena et relecture du CSV
+│   └── athena_requetes.sql        les 9 requêtes
+├── donnees/
+│   ├── raw/                       copies brutes (CSV, JSON, HTML), non versionnées
+│   ├── processed/                 tables nettoyées en Parquet, non versionnées
+│   ├── flux/                      lots JSON Lines du consumer Kafka, non versionnés
+│   ├── echantillon/               3 000 vrais signalements et le catalogue des fuites (démo, tests)
+│   └── reference/                 instantané StatCan, si l'API ne répond pas
+├── rapports/                      bilans, résultats SQL et Athena, rapport CML
+├── sortie.txt                     résumé de l'exécution (comme dans projet_ci du cours)
+├── tests/                         tests pytest
+├── docs/                          dossier de conception, rapport, présentation, figures, UML 2
+├── docker/Dockerfile              image du producer et du consumer
+├── docker-compose.yml             Kafka + producer + consumer
+├── CHANGELOG.md                   journal des versions
+└── .github/workflows/             ci.yaml, cml.yaml et release.yaml
 ```
 
 ## Éthique et limites

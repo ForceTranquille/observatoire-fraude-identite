@@ -7,13 +7,16 @@ quelle est la ressource CSV la plus récente, puis on la télécharge.
 
 from __future__ import annotations
 
+import json
 import logging
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
 
-from fraude.collecte import http
-from fraude.config import BRUT, CAFC_DATASET_ID, CKAN_PACKAGE_SHOW
+from utils import mod_config as config
+from utils import mod_utilitaire as http
+from utils.mod_config import BRUT, CAFC_DATASET_ID, CKAN_PACKAGE_SHOW
 
 log = logging.getLogger(__name__)
 
@@ -50,7 +53,7 @@ def trouver_ressource_csv() -> dict:
 
 
 def telecharger(destination: Path | None = None, forcer: bool = False) -> Path:
-    """Télécharge le CSV du CAFC dans data/brut (une seule fois, sauf si forcer)."""
+    """Télécharge le CSV du CAFC dans donnees/raw (une seule fois, sauf si forcer)."""
     ressource = trouver_ressource_csv()
     nom = ressource["url"].rsplit("/", 1)[-1]
     destination = destination or BRUT / nom
@@ -81,3 +84,16 @@ def lire(chemin: Path) -> pd.DataFrame:
     if manquantes:
         raise ValueError(f"Colonnes absentes du fichier CAFC : {sorted(manquantes)}")
     return brut[list(COLONNES)].rename(columns=COLONNES)
+
+
+def ecrire_lot(lignes: list[dict], prefixe: str) -> None:
+    """Écrit des messages en JSON Lines dans donnees/flux/<prefixe>/annee=/mois=/jour=/."""
+    if not lignes:
+        return
+    maintenant = datetime.now(timezone.utc)
+    dossier = (config.FLUX / prefixe
+               / f"annee={maintenant:%Y}" / f"mois={maintenant:%m}" / f"jour={maintenant:%d}")
+    dossier.mkdir(parents=True, exist_ok=True)
+    with open(dossier / f"lot_{maintenant:%H%M%S%f}.jsonl", "w", encoding="utf-8") as f:
+        for ligne in lignes:
+            f.write(json.dumps(ligne, ensure_ascii=False, default=str) + "\n")

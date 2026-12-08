@@ -11,7 +11,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from fraude.config import DELAI_ENTRE_REQUETES, USER_AGENT
+from utils.mod_config import DELAI_ENTRE_REQUETES, USER_AGENT
 
 log = logging.getLogger(__name__)
 

@@ -6,7 +6,7 @@ Comme dans le schéma « AWS – ETL de base » du cours :
 3. ce script relit le CSV depuis le bucket de sortie avec boto3, le charge dans
    un DataFrame pandas et le copie dans rapports/athena/.
 
-    python aws/athena_executer.py
+    python aws/mod_athena.py
 """
 
 from __future__ import annotations
@@ -25,8 +25,8 @@ import boto3
 import pandas as pd
 from botocore.exceptions import BotoCoreError, ClientError
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from fraude import config  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # racine du projet
+from utils import mod_config as config  # noqa: E402
 
 log = logging.getLogger("aws.athena")
 

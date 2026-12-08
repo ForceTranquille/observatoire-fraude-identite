@@ -1,6 +1,6 @@
-data/brut
-data/traite
-data/flux
+donnees/raw
+donnees/processed
+donnees/flux
 rapports
 docs
 .git

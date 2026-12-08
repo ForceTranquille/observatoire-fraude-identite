@@ -6,10 +6,12 @@ Pour chaque message :
 - il tient des compteurs par province et par catégorie;
 - il publie une alerte dans fraude.alertes quand le signalement est une
   atteinte à l'identité;
-- il écrit les messages en lots JSON Lines dans data/flux/, partitionnés par
+- il écrit les messages en lots JSON Lines dans donnees/flux/, partitionnés par
   date, prêts à être envoyés dans S3.
 
-    python -m fraude.streaming.consumer --max-messages 5000
+La classe Traitement est dans modele/mod_classes.py.
+
+    python -m streaming.consumer --max-messages 5000
 """
 
 from __future__ import annotations
@@ -19,86 +21,21 @@ import json
 import logging
 import os
 import time
-from collections import Counter
-from dataclasses import asdict
-from datetime import datetime, timezone
 
 from kafka import KafkaConsumer, KafkaProducer
 
-from fraude import config
-from fraude.modeles import Signalement
+from io_d.mod_fichiers import ecrire_lot
+from modele.mod_classes import Traitement
+from utils import mod_config as config
 
 log = logging.getLogger("fraude.consumer")
-
-SORTIE = config.DONNEES / "flux"
-
-
-def _ecrire_lot(lignes: list[dict], prefixe: str) -> None:
-    if not lignes:
-        return
-    maintenant = datetime.now(timezone.utc)
-    dossier = SORTIE / prefixe / f"annee={maintenant:%Y}" / f"mois={maintenant:%m}" / f"jour={maintenant:%d}"
-    dossier.mkdir(parents=True, exist_ok=True)
-    with open(dossier / f"lot_{maintenant:%H%M%S%f}.jsonl", "w", encoding="utf-8") as f:
-        for ligne in lignes:
-            f.write(json.dumps(ligne, ensure_ascii=False, default=str) + "\n")
-
-
-class Traitement:
-    """Ce que le consommateur fait de chaque signalement reçu."""
-
-    def __init__(self, alertes: KafkaProducer | None):
-        self.alertes = alertes
-        self.stats = Counter()
-        self.par_province = Counter()
-        self.par_categorie = Counter()
-        self.lot: list[dict] = []
-
-    def recevoir(self, message: dict) -> None:
-        """Valide un message, met à jour les compteurs et publie une alerte si l'identité est touchée."""
-        try:
-            s = Signalement.depuis_message(message)
-        except (KeyError, TypeError, ValueError) as erreur:
-            self.stats["rejetes"] += 1
-            log.warning("Message rejeté (%s) : %s", erreur, str(message)[:200])
-            return
-        self.stats["signalements"] += 1
-        self.par_province[s.province] += 1
-        self.par_categorie[s.categorie] += 1
-        if s.est_victime:
-            self.stats["victimes"] += 1
-        if s.a_perdu_de_l_argent:
-            self.stats["avec_perte"] += 1
-        if s.atteinte_identite:
-            self.stats["alertes_identite"] += 1
-            if self.alertes is not None:
-                self.alertes.send(config.TOPIC_ALERTES, value={
-                    "identifiant": s.identifiant, "date_recue": s.date_recue.isoformat(),
-                    "province": s.province, "categorie": s.categorie, "tranche_age": s.tranche_age,
-                })
-        self.lot.append(asdict(s))
-
-    def vider(self) -> None:
-        """Écrit le lot courant en JSONL dans data/flux et le vide."""
-        _ecrire_lot(self.lot, "signalements")
-        self.lot = []
-
-    def bilan(self, duree: float) -> dict:
-        """Statistiques du traitement : volumes, alertes, débit, provinces et catégories en tête."""
-        return {
-            **self.stats,
-            "duree_s": round(duree, 1),
-            "debit_msg_s": round(self.stats["signalements"] / duree, 1) if duree else None,
-            "top_provinces": dict(self.par_province.most_common(5)),
-            "top_categories": dict(self.par_categorie.most_common(5)),
-        }
 
 
 def ignorer_arriere(serveur: str = config.KAFKA_BOOTSTRAP, attente_s: int = 15) -> None:
     """Place le groupe à la fin des topics avant une nouvelle publication.
 
     Sans ça, un consumer du groupe « observatoire-fraude » commencerait par les
-    messages laissés par une exécution précédente, et le bilan de main.py
+    messages laissés par une exécution précédente, et le bilan de mod_main.py
     mélangerait anciens et nouveaux messages.
     """
     consommateur = KafkaConsumer(bootstrap_servers=serveur, group_id="observatoire-fraude",
@@ -139,7 +76,7 @@ def executer(serveur: str = config.KAFKA_BOOTSTRAP, max_messages: int | None = N
             if message.topic == config.TOPIC_FUITES:
                 log.info("Nouvelle fuite reçue : %s (identité exposée : %s)",
                          message.value.get("nom"), message.value.get("expose_identite"))
-                _ecrire_lot([message.value], "fuites")
+                ecrire_lot([message.value], "fuites")
                 continue
             traitement.recevoir(message.value)
             if len(traitement.lot) >= taille_lot:

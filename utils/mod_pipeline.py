@@ -1,10 +1,10 @@
 """Pipeline de collecte complet : sources -> nettoyage -> DataFrames -> fichiers.
 
 Utilisation :
-    python -m fraude.pipeline                 # collecte tout depuis Internet
-    python -m fraude.pipeline --cafc FICHIER  # utilise un CSV du CAFC déjà téléchargé
-    python -m fraude.pipeline --hors-ligne    # relit les copies brutes de data/brut
-    python -m fraude.pipeline --echantillon   # mode démo avec l'échantillon du dépôt
+    python -m utils.mod_pipeline                 # collecte tout depuis Internet
+    python -m utils.mod_pipeline --cafc FICHIER  # utilise un CSV du CAFC déjà téléchargé
+    python -m utils.mod_pipeline --hors-ligne    # relit les copies brutes de donnees/raw
+    python -m utils.mod_pipeline --echantillon   # mode démo avec l'échantillon du dépôt
 """
 
 from __future__ import annotations
@@ -16,8 +16,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from fraude import config, nettoyage
-from fraude.collecte import api_fuites, api_statcan, fichier_cafc, scraping_cafc
+from io_d import mod_fichiers as fichier_cafc
+from utils import mod_api_fuites as api_fuites
+from utils import mod_api_statcan as api_statcan
+from utils import mod_config as config
+from utils import mod_scraping as scraping_cafc
+from utils import mod_transformations as nettoyage
 
 log = logging.getLogger("fraude.pipeline")
 
@@ -50,7 +54,7 @@ def executer(cafc: Path | None = None, echantillon: bool = False, hors_ligne: bo
     elif hors_ligne:
         copies = sorted(config.BRUT.glob("cafc-open-gouv-database-*.csv"))
         if not copies:
-            raise FileNotFoundError("Mode hors ligne : aucun CSV du CAFC dans data/brut. "
+            raise FileNotFoundError("Mode hors ligne : aucun CSV du CAFC dans donnees/raw. "
                                     "Lancez d'abord la collecte en ligne.")
         chemin = copies[-1]
     else:
@@ -113,7 +117,7 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
     parseur = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parseur.add_argument("--cafc", type=Path, help="CSV du CAFC déjà téléchargé")
-    parseur.add_argument("--hors-ligne", action="store_true", help="relit les copies brutes de data/brut")
+    parseur.add_argument("--hors-ligne", action="store_true", help="relit les copies brutes de donnees/raw")
     parseur.add_argument("--echantillon", action="store_true", help="mode démo avec l'échantillon du dépôt")
     args = parseur.parse_args()
     bilan = executer(cafc=args.cafc, echantillon=args.echantillon, hors_ligne=args.hors_ligne)

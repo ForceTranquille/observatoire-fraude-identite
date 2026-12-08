@@ -17,9 +17,9 @@ from urllib.parse import urljoin
 import pandas as pd
 from bs4 import BeautifulSoup
 
-from fraude.collecte import http
-from fraude.config import BRUT, CAFC_PAGE_AZ, CAFC_PAGE_NOUVELLES
-from fraude.modeles import FicheFraude, Nouvelle, en_dataframe
+from modele.mod_classes import FicheFraude, Nouvelle, en_dataframe
+from utils import mod_utilitaire as http
+from utils.mod_config import BRUT, CAFC_PAGE_AZ, CAFC_PAGE_NOUVELLES
 
 log = logging.getLogger(__name__)
 

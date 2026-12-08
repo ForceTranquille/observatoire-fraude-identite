@@ -1,8 +1,8 @@
 import pandas as pd
 
-from fraude import nettoyage
-from fraude.collecte import fichier_cafc
-from fraude.config import ECHANTILLON
+from io_d import mod_fichiers as fichier_cafc
+from utils import mod_transformations as nettoyage
+from utils.mod_config import ECHANTILLON
 
 
 def test_montant_texte_vers_nombre():

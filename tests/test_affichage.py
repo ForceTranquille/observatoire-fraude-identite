@@ -1,6 +1,6 @@
 import pandas as pd
 
-from fraude import affichage
+from utils import mod_affichage as affichage
 
 
 def test_nombres_a_la_francaise():

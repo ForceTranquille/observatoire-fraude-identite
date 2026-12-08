@@ -2,10 +2,13 @@
 
 from pathlib import Path
 
-RACINE = Path(__file__).resolve().parents[2]
-DONNEES = RACINE / "data"
-BRUT = DONNEES / "brut"
-TRAITE = DONNEES / "traite"
+VERSION = "1.0.0"
+
+RACINE = Path(__file__).resolve().parents[1]
+DONNEES = RACINE / "donnees"
+BRUT = DONNEES / "raw"          # copies brutes : CSV, JSON et HTML tels que reçus
+TRAITE = DONNEES / "processed"  # DataFrames nettoyés, en Parquet
+FLUX = DONNEES / "flux"         # lots JSON Lines écrits par le consumer Kafka
 REFERENCE = DONNEES / "reference"
 ECHANTILLON = DONNEES / "echantillon"
 RAPPORTS = RACINE / "rapports"

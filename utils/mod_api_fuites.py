@@ -13,9 +13,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from fraude.collecte import http
-from fraude.config import BRUT, HIBP_BREACHES, HIBP_DERNIERE
-from fraude.modeles import FuiteDonnees, en_dataframe
+from modele.mod_classes import FuiteDonnees, en_dataframe
+from utils import mod_utilitaire as http
+from utils.mod_config import BRUT, HIBP_BREACHES, HIBP_DERNIERE
 
 log = logging.getLogger(__name__)
 
@@ -37,7 +37,7 @@ COPIE_BRUTE = BRUT / "hibp_breaches.json"
 def collecter(hors_ligne: bool = False) -> pd.DataFrame:
     """Retourne toutes les fuites vérifiées, sans les listes de pourriels.
 
-    La réponse brute est gardée dans data/brut. En mode hors ligne, on relit
+    La réponse brute est gardée dans donnees/raw. En mode hors ligne, on relit
     cette copie au lieu d'appeler l'API.
     """
     if hors_ligne:

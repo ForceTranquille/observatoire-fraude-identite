@@ -1,6 +1,6 @@
 """Script du job Glue c71-etl-job : l'ETL de base vu en cours (7 décembre).
 
-Ce fichier ne s'exécute pas sur ma machine : glue_catalogue.py le dépose dans
+Ce fichier ne s'exécute pas sur ma machine : mod_glue.py le dépose dans
 s3://observatoire-fraude-identite-input/scripts/ et Glue le lance avec le
 rôle du labo (son ARN).
 
@@ -43,7 +43,7 @@ COLONNES = {
 }
 CATEGORIES_IDENTITE = ["Identity Fraud", "Personal Info", "Phishing", "Spear Phishing"]
 
-# Mêmes règles que src/fraude/nettoyage.py, pour que les tables signalements
+# Mêmes règles que utils/mod_transformations.py, pour que les tables signalements
 # (pandas) et signalements_glue (Glue) donnent les mêmes chiffres.
 INCONNU = "Inconnu"
 VALEURS_INCONNUES = ["", "Not Available", "Unknown", "Not Specified", "Other/unknown",

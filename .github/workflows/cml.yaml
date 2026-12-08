@@ -38,7 +38,7 @@ jobs:
       - uses: iterative/setup-cml@v2
       - run: pip install -r requirements.txt
 
-      - name: Démarrer Kafka (Docker), pour que main.py fasse aussi l'étape Kafka
+      - name: Démarrer Kafka (Docker), pour que mod_main.py fasse aussi l'étape Kafka
         run: docker compose up -d --wait kafka
 
       - name: cml_run
@@ -46,9 +46,9 @@ jobs:
         env:
           REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Étape 4 de la chaîne CI : build. main.py enchaîne collecte, DataFrames, graphiques,
+          # Étape 4 de la chaîne CI : build. mod_main.py enchaîne collecte, DataFrames, graphiques,
           # SQL, Kafka et rapport. AWS se fait à l'étape plus bas, seulement si les secrets existent.
-          python main.py --sans-aws
+          python mod_main.py --sans-aws
           cat sortie.txt
           # Rapport CML publié en commentaire sur le commit, avec le message de
           # sortie.txt à la fin, comme dans le cml.yaml du cours
@@ -79,7 +79,7 @@ jobs:
         with:
           name: livrable-collecte-${{ github.run_number }}
           path: |
-            data/traite/*.parquet
+            donnees/processed/*.parquet
             docs/figures/
             rapports/
             sortie.txt
@@ -92,8 +92,8 @@ jobs:
           AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
         if: env.AWS_CONFIGURE == 'true'
         run: |
-          python aws/envoyer_s3.py --sans-brut
-          python aws/glue_catalogue.py
+          python aws/mod_s3.py --sans-brut
+          python aws/mod_glue.py
 
       - name: Pousser les résultats
         run: |

@@ -1,12 +1,12 @@
 [project]
 name = "observatoire-fraude-identite"
-version = "1.0.0"
+version = "1.0.0"  # même valeur que VERSION dans utils/mod_config.py
 description = "Pipeline de collecte de données sur la fraude et le vol d'identité au Canada"
 authors = [{ name = "Rabi" }]
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["."]
 testpaths = ["tests"]
 
 [tool.ruff]

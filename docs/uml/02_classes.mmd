@@ -59,7 +59,7 @@ classDiagram
         +vider()
         +bilan(duree: float) dict
     }
-    class pipeline {
+    class mod_pipeline {
         <<module>>
         +executer(echantillon, hors_ligne) dict
     }
@@ -72,10 +72,10 @@ classDiagram
         +ignorer_arriere(serveur)
         +executer(serveur, max_messages) dict
     }
-    pipeline ..> FuiteDonnees : crée
-    pipeline ..> StatistiquePolice : crée
-    pipeline ..> FicheFraude : crée
-    pipeline ..> Nouvelle : crée
+    mod_pipeline ..> FuiteDonnees : crée
+    mod_pipeline ..> StatistiquePolice : crée
+    mod_pipeline ..> FicheFraude : crée
+    mod_pipeline ..> Nouvelle : crée
     producer ..> consumer : messages JSON via Kafka
-    consumer *-- Traitement : utilise
+    consumer ..> Traitement : utilise
     Traitement ..> Signalement : valide

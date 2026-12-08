@@ -38,7 +38,7 @@ jobs:
 
       - name: Vérifier que l'étiquette correspond à la version du code
         run: |
-          CODE=$(python -c "import sys; sys.path.insert(0, 'src'); import fraude; print(fraude.__version__)")
+          CODE=$(python -c "from utils.mod_config import VERSION; print(VERSION)")
           echo "Étiquette : $VERSION, version du code : $CODE"
           test "v$CODE" = "$VERSION"
 
@@ -50,13 +50,13 @@ jobs:
       - name: Démarrer Kafka (Docker)
         run: docker compose up -d --wait kafka
 
-      - name: "Build : toute la chaîne avec main.py"
-        run: python main.py --sans-aws
+      - name: "Build : toute la chaîne avec mod_main.py"
+        run: python mod_main.py --sans-aws
 
       - name: Préparer le livrable
         run: |
           mkdir -p livrable
-          zip -qr "livrable/donnees-$VERSION.zip" data/traite rapports sortie.txt
+          zip -qr "livrable/donnees-$VERSION.zip" donnees/processed rapports sortie.txt
           zip -qr "livrable/graphiques-$VERSION.zip" docs/figures
           zip -qr "livrable/documentation-$VERSION.zip" README.md docs/dossier_conception.md docs/rapport.md \
             docs/travailler_en_local.md docs/presentation.pptx docs/diagrammes docs/uml CHANGELOG.md

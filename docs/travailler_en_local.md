@@ -28,21 +28,21 @@ pip install -r requirements.txt
 ## 4. Lancer le TP, étape par étape
 
 ```powershell
-python main.py --echantillon          # essai rapide avec les 3 000 vrais signalements du dépôt
-python main.py                        # toute la chaîne en 8 étapes (voir plus bas)
+python mod_main.py --echantillon          # essai rapide avec les 3 000 vrais signalements du dépôt
+python mod_main.py                        # toute la chaîne en 8 étapes (voir plus bas)
 type sortie.txt                       # le résumé, comme dans projet_ci du cours
 python -m pytest -q                   # les tests
 ruff check .                          # la qualité du code
 ```
 
-Les résultats arrivent dans `data\traite\` (DataFrames en Parquet), `docs\figures\` (graphiques) et `rapports\` (rapport, SQL).
+Les résultats arrivent dans `donnees\processed\` (DataFrames en Parquet), `docs\figures\` (graphiques) et `rapports\` (rapport, SQL).
 
-`python main.py` lance tout : collecte, graphiques, SQL, Kafka, S3, Glue, Athena et rapport. Pour que les étapes Kafka et AWS tournent aussi, il faut avant :
+`python mod_main.py` lance tout : collecte, graphiques, SQL, Kafka, S3, Glue, Athena et rapport. Pour que les étapes Kafka et AWS tournent aussi, il faut avant :
 
 - Docker Desktop ouvert et `docker compose up -d kafka` ;
 - le lab AWS démarré et le bloc « AWS CLI » collé dans `C:\Users\rabim\.aws\credentials`.
 
-Sinon, `main.py` saute ces étapes avec un avertissement jaune (WARN) et fait le reste. Options utiles : `--sans-aws`, `--sans-kafka`, `--sans-job-glue` (AWS sans relancer le job Glue ni le crawler, 4 minutes de moins).
+Sinon, `mod_main.py` saute ces étapes avec un avertissement jaune (WARN) et fait le reste. Options utiles : `--sans-aws`, `--sans-kafka`, `--sans-job-glue` (AWS sans relancer le job Glue ni le crawler, 4 minutes de moins).
 
 ## 5. Kafka avec Docker Desktop
 
@@ -68,12 +68,12 @@ python -c "import boto3; print(boto3.client('sts', region_name='us-east-1').get_
 
 Attention : Bloc-notes peut enregistrer le fichier sous `credentials.txt`. Il doit s'appeler `credentials`, sans extension (`Rename-Item "$HOME\.aws\credentials.txt" credentials`).
 
-Ensuite, soit `python main.py` fait tout, soit on lance les étapes une à une. Le rôle du lab pour Glue est `CapstoneGlueRole` (valeur par défaut des scripts) :
+Ensuite, soit `python mod_main.py` fait tout, soit on lance les étapes une à une. Le rôle du lab pour Glue est `CapstoneGlueRole` (valeur par défaut des scripts) :
 
 ```powershell
-python aws\envoyer_s3.py               # buckets -input et -output, données et script Glue
-python aws\glue_catalogue.py --lancer  # job c71-etl-job, puis crawler c71-s3-crawler
-python aws\athena_executer.py          # requêtes, puis relecture du CSV d'Athena -> rapports\athena\
+python aws\mod_s3.py               # buckets -input et -output, données et script Glue
+python aws\mod_glue.py --lancer  # job c71-etl-job, puis crawler c71-s3-crawler
+python aws\mod_athena.py          # requêtes, puis relecture du CSV d'Athena -> rapports\athena\
 ```
 
 Le nom d'un bucket doit être unique dans tout AWS. Si `observatoire-fraude-identite-input` est déjà pris, ajouter un suffixe : `--bucket-input observatoire-fraude-identite-input-rabi` (même chose pour `-output` et les deux autres scripts).
@@ -84,7 +84,7 @@ Le prof l'a montré en classe : on fait les mêmes étapes à la main dans la co
 
 1. **S3 → Create bucket** : `observatoire-fraude-identite-input`, puis `observatoire-fraude-identite-output`. Garder « Bloquer tout l'accès public ».
 2. Dans le bucket d'entrée, **Upload** :
-   - le CSV de `data\brut\` dans le dossier `raw/cafc/`;
+   - le CSV de `donnees\raw\` dans le dossier `raw/cafc/`;
    - `aws\glue_job_etl.py` dans `scripts/`.
 3. **Glue → ETL jobs → Script editor** : coller `aws\glue_job_etl.py`, nommer le job `c71-etl-job`, choisir le rôle du labo, ajouter le paramètre `--BUCKET_INPUT` = `observatoire-fraude-identite-input`, puis **Run**.
 4. **Glue → Crawlers → Create crawler** : `c71-s3-crawler`, source `s3://observatoire-fraude-identite-input/curated/`, base `c71_glue_db`, puis **Run**.
@@ -96,7 +96,7 @@ Le prof l'a montré en classe : on fait les mêmes étapes à la main dans la co
 
 Dans GitHub Desktop :
 
-1. Vérifier la liste des fichiers modifiés. `data\brut`, `data\traite` et `.venv` n'y sont pas : le `.gitignore` les exclut.
+1. Vérifier la liste des fichiers modifiés. `donnees\raw`, `donnees\processed` et `.venv` n'y sont pas : le `.gitignore` les exclut.
 2. Écrire un message de commit (en bas à gauche), puis **Commit to main**.
 3. **Push origin**.
 

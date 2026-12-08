@@ -1,7 +1,7 @@
 %% UML 2 - Diagramme de déploiement
 flowchart TB
     subgraph PC["«nœud» Poste Windows (Rabi)"]
-        PY["«artefact»<br/>Python 3.12+ et .venv<br/>main.py"]
+        PY["«artefact»<br/>Python 3.12+ et .venv<br/>mod_main.py"]
         subgraph DOCK["«environnement» Docker Desktop"]
             KAF["«conteneur»<br/>kafka (apache/kafka:3.9.1)"]
             PRC["«conteneur»<br/>producer / consumer"]

@@ -13,8 +13,9 @@ import logging
 
 import pandas as pd
 
-from fraude.collecte import http
-from fraude.config import (
+from modele.mod_classes import StatistiquePolice, en_dataframe
+from utils import mod_utilitaire as http
+from utils.mod_config import (
     REFERENCE,
     STATCAN_GEOS,
     STATCAN_INFRACTIONS,
@@ -23,7 +24,6 @@ from fraude.config import (
     STATCAN_TABLE,
     STATCAN_WDS,
 )
-from fraude.modeles import StatistiquePolice, en_dataframe
 
 log = logging.getLogger(__name__)
 
@@ -55,7 +55,7 @@ def collecter(nb_periodes: int = 15) -> tuple[pd.DataFrame, str]:
 
     L'origine vaut « api » ou « instantane ». Si l'API ne répond pas (le site
     est parfois derrière une protection anti-robots), on se rabat sur
-    l'instantané versionné dans data/reference, et le bilan de collecte le dit.
+    l'instantané versionné dans donnees/reference, et le bilan de collecte le dit.
     """
     try:
         verifier_geographies()

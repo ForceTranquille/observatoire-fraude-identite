@@ -63,7 +63,7 @@ Le Centre antifraude n'inscrit aucun montant pour la fraude à l'identité, les 
 
 ## 7. Requêtes SQL
 
-Les mêmes analyses tournent dans SQLite (`python -m fraude.sql_local`, résultats dans `rapports/resultats_sql.md`) et dans Athena (`aws/athena_requetes.sql`). Par exemple, la recherche sur un intervalle de dates, comme dans la série d'exercices de scraping, donne 1 857 atteintes à l'identité signalées en mars 2025.
+Les mêmes analyses tournent dans SQLite (`python -m io_d.mod_bd`, résultats dans `rapports/resultats_sql.md`) et dans Athena (`aws/athena_requetes.sql`). Par exemple, la recherche sur un intervalle de dates, comme dans la série d'exercices de scraping, donne 1 857 atteintes à l'identité signalées en mars 2025.
 
 ## 8. Kafka
 
@@ -79,7 +79,7 @@ Les mêmes analyses tournent dans SQLite (`python -m fraude.sql_local`, résulta
 
 ## 9. AWS
 
-`aws/envoyer_s3.py` crée les deux buckets (`observatoire-fraude-identite-input` et `-output`), puis envoie les copies brutes dans `raw/`, les tables Parquet dans `curated/` et les lots Kafka dans `flux/`. Chaque table est remplacée à chaque envoi, pour éviter qu'Athena compte des lignes en double. `aws/glue_catalogue.py` crée la base `c71_glue_db`, le job `c71-etl-job`, le crawler `c71-s3-crawler` et le workflow `c71-glue-workflow` : chaque lundi, un déclencheur lance le job, puis un second lance le crawler quand le job a réussi. `aws/athena_executer.py` exécute les neuf requêtes (la dernière compare la table du job Glue, `signalements_glue`, à celle de pandas) et écrit les résultats dans le bucket de sortie.
+`aws/mod_s3.py` crée les deux buckets (`observatoire-fraude-identite-input` et `-output`), puis envoie les copies brutes dans `raw/`, les tables Parquet dans `curated/` et les lots Kafka dans `flux/`. Chaque table est remplacée à chaque envoi, pour éviter qu'Athena compte des lignes en double. `aws/mod_glue.py` crée la base `c71_glue_db`, le job `c71-etl-job`, le crawler `c71-s3-crawler` et le workflow `c71-glue-workflow` : chaque lundi, un déclencheur lance le job, puis un second lance le crawler quand le job a réussi. `aws/mod_athena.py` exécute les neuf requêtes (la dernière compare la table du job Glue, `signalements_glue`, à celle de pandas) et écrit les résultats dans le bucket de sortie.
 
 ## 10. Limites
 

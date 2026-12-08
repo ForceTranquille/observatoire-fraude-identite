@@ -6,12 +6,17 @@ lisible et ça facilite la conversion en DataFrame à la fin de la collecte.
 
 from __future__ import annotations
 
-from collections import namedtuple
+import logging
+from collections import Counter, namedtuple
 from dataclasses import asdict, dataclass, field
 from datetime import date
 from typing import Iterable
 
 import pandas as pd
+
+from utils import mod_config as config
+
+log = logging.getLogger("fraude.consumer")
 
 # Une fiche de fraude tirée du site du Centre antifraude (même esprit que le
 # MeteoInfo de l'exercice de scraping météo).
@@ -49,7 +54,7 @@ class Signalement:
     @property
     def atteinte_identite(self) -> bool:
         """Vrai si la catégorie touche l'identité (fraude à l'identité, renseignements personnels, hameçonnage)."""
-        from fraude.config import CATEGORIES_IDENTITE
+        from utils.mod_config import CATEGORIES_IDENTITE
         return self.categorie in CATEGORIES_IDENTITE
 
     @classmethod
@@ -113,3 +118,56 @@ def en_dataframe(objets: Iterable, colonnes: Iterable[str] | None = None) -> pd.
         else:
             lignes.append(asdict(objet))
     return pd.DataFrame(lignes, columns=list(colonnes) if colonnes else None)
+
+
+class Traitement:
+    """Ce que le consommateur fait de chaque signalement reçu."""
+
+    def __init__(self, alertes=None):
+        """alertes : un KafkaProducer pour publier dans fraude.alertes, ou None (tests)."""
+        self.alertes = alertes
+        self.stats = Counter()
+        self.par_province = Counter()
+        self.par_categorie = Counter()
+        self.lot: list[dict] = []
+
+    def recevoir(self, message: dict) -> None:
+        """Valide un message, met à jour les compteurs et publie une alerte si l'identité est touchée."""
+        try:
+            s = Signalement.depuis_message(message)
+        except (KeyError, TypeError, ValueError) as erreur:
+            self.stats["rejetes"] += 1
+            log.warning("Message rejeté (%s) : %s", erreur, str(message)[:200])
+            return
+        self.stats["signalements"] += 1
+        self.par_province[s.province] += 1
+        self.par_categorie[s.categorie] += 1
+        if s.est_victime:
+            self.stats["victimes"] += 1
+        if s.a_perdu_de_l_argent:
+            self.stats["avec_perte"] += 1
+        if s.atteinte_identite:
+            self.stats["alertes_identite"] += 1
+            if self.alertes is not None:
+                self.alertes.send(config.TOPIC_ALERTES, value={
+                    "identifiant": s.identifiant, "date_recue": s.date_recue.isoformat(),
+                    "province": s.province, "categorie": s.categorie, "tranche_age": s.tranche_age,
+                })
+        self.lot.append(asdict(s))
+
+    def vider(self) -> None:
+        """Écrit le lot courant en JSONL dans donnees/flux et le vide."""
+        from io_d.mod_fichiers import ecrire_lot
+
+        ecrire_lot(self.lot, "signalements")
+        self.lot = []
+
+    def bilan(self, duree: float) -> dict:
+        """Statistiques du traitement : volumes, alertes, débit, provinces et catégories en tête."""
+        return {
+            **self.stats,
+            "duree_s": round(duree, 1),
+            "debit_msg_s": round(self.stats["signalements"] / duree, 1) if duree else None,
+            "top_provinces": dict(self.par_province.most_common(5)),
+            "top_categories": dict(self.par_categorie.most_common(5)),
+        }

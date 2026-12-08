@@ -13,7 +13,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from fraude.config import CATEGORIES_IDENTITE, PROVINCES_CANADA
+from utils.mod_config import CATEGORIES_IDENTITE, PROVINCES_CANADA
 
 INCONNU = "Inconnu"
 _VALEURS_INCONNUES = {"", "Not Available", "Unknown", "Not Specified", "Other/unknown",

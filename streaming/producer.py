@@ -7,7 +7,7 @@ Il publie deux flux :
 - fraude.fuites : la dernière fuite de données du catalogue public,
   interrogée à intervalle régulier (vrai flux en direct).
 
-    python -m fraude.streaming.producer --vitesse 200 --limite 5000
+    python -m streaming.producer --vitesse 200 --limite 5000
 """
 
 from __future__ import annotations
@@ -27,8 +27,8 @@ try:  # le nom de l'exception a changé entre kafka-python 2.x et 3.x
 except ImportError:
     _PasDeBroker = KafkaError
 
-from fraude import config
-from fraude.collecte import api_fuites
+from utils import mod_api_fuites as api_fuites
+from utils import mod_config as config
 
 log = logging.getLogger("fraude.producer")
 
@@ -58,8 +58,8 @@ def charger_signalements() -> pd.DataFrame:
     if chemin.exists():
         return pd.read_parquet(chemin, columns=CHAMPS)
     # Sans collecte préalable, on rejoue l'échantillon versionné dans le dépôt.
-    from fraude import nettoyage
-    from fraude.collecte import fichier_cafc
+    from io_d import mod_fichiers as fichier_cafc
+    from utils import mod_transformations as nettoyage
     brut = fichier_cafc.lire(config.ECHANTILLON / "cafc_echantillon.csv")
     return nettoyage.nettoyer(brut)[CHAMPS]
 

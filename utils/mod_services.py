@@ -1,6 +1,6 @@
-"""Vérifie si Kafka et AWS sont joignables avant que main.py les utilise.
+"""Vérifie si Kafka et AWS sont joignables avant que mod_main.py les utilise.
 
-main.py lance toute la chaîne. Kafka (Docker) et AWS (lab du cours) ne sont pas
+mod_main.py lance toute la chaîne. Kafka (Docker) et AWS (lab du cours) ne sont pas
 toujours démarrés : on teste d'abord, et l'étape est sautée avec un avertissement
 clair au lieu de planter après une longue attente.
 """
@@ -9,11 +9,8 @@ from __future__ import annotations
 
 import importlib
 import socket
-import sys
 
-from fraude import config
-
-DOSSIER_AWS = config.RACINE / "aws"
+from utils import mod_config as config
 
 
 def kafka_disponible(serveur: str = config.KAFKA_BOOTSTRAP, delai: float = 1.5) -> bool:
@@ -51,7 +48,5 @@ def aws_identite(region: str = config.AWS_REGION) -> tuple[str | None, str]:
 
 
 def module_aws(nom: str):
-    """Importe un script du dossier aws/ (envoyer_s3, glue_catalogue, athena_executer)."""
-    if str(DOSSIER_AWS) not in sys.path:
-        sys.path.insert(0, str(DOSSIER_AWS))
-    return importlib.import_module(nom)
+    """Importe un module du dossier aws/ (mod_s3, mod_glue, mod_athena)."""
+    return importlib.import_module(f"aws.{nom}")

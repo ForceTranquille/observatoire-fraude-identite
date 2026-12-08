@@ -1,7 +1,7 @@
 sequenceDiagram
     autonumber
     actor Dev as Développeur
-    participant Main as main.py
+    participant Main as mod_main.py
     participant Pipe as pipeline
     participant Src as Sources web<br/>(CKAN, StatCan, HIBP, site CAFC)
     participant SQL as SQLite
@@ -9,7 +9,7 @@ sequenceDiagram
     participant S3 as AWS S3
     participant Glue as AWS Glue
     participant Ath as AWS Athena
-    Dev->>Main: python main.py
+    Dev->>Main: python mod_main.py
     Main->>Pipe: executer()
     Pipe->>Src: fichier CSV, 2 API, scraping
     Src-->>Pipe: données brutes

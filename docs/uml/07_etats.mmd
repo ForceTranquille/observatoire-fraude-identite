@@ -8,5 +8,5 @@ stateDiagram-v2
     Compte --> EnLot : autre fraude
     Alerte --> EnLot : publié dans fraude.alertes
     EnLot --> Ecrit : lot plein (500) ou fin du flux
-    Ecrit --> [*] : data/flux/*.jsonl
+    Ecrit --> [*] : donnees/flux/*.jsonl
     Rejete --> [*] : compté dans « rejetes »

@@ -1,7 +1,7 @@
 # Données volumineuses : elles se retéléchargent avec le pipeline
-data/brut/
-data/traite/
-data/flux/
+donnees/raw/
+donnees/processed/
+donnees/flux/
 
 # Environnement Python
 __pycache__/

@@ -2,13 +2,16 @@
 FROM python:3.12-slim
 
 WORKDIR /app
-ENV PYTHONPATH=/app/src PYTHONUNBUFFERED=1
+ENV PYTHONPATH=/app PYTHONUNBUFFERED=1
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY src ./src
-COPY data/echantillon ./data/echantillon
-COPY data/reference ./data/reference
+COPY modele ./modele
+COPY io_d ./io_d
+COPY utils ./utils
+COPY streaming ./streaming
+COPY donnees/echantillon ./donnees/echantillon
+COPY donnees/reference ./donnees/reference
 
-CMD ["python", "-m", "fraude.streaming.producer"]
+CMD ["python", "-m", "streaming.producer"]
