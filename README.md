@@ -83,6 +83,17 @@ docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh --topic fraude.al
 
 Le cours présente Kafka avec Zookeeper. Les versions récentes fonctionnent sans lui (mode KRaft), et c'est ce que fait le `docker-compose.yml`. Le principe ne change pas : producteurs, broker, topics, consommateurs abonnés.
 
+### Orchestration avec Airflow
+
+`mod_main.py` fait tout dans un seul processus. Avec Airflow, chaque étape devient une tâche d'un DAG (`orchestration/dags/mod_dag_fraude_identite.py`) : l'état de chacune est visible dans une interface web, les échecs sont relancés et la chaîne part seule chaque lundi à 6 h.
+
+```bash
+docker compose --profile airflow up airflow-init
+docker compose --profile airflow up -d --build      # puis http://localhost:8090  (airflow / airflow)
+```
+
+Kafka et AWS restent facultatifs : sans eux, leurs tâches sont sautées et le rapport est quand même produit. Détails, correspondance avec le cours et validation dans l'interface : [`docs/orchestration_airflow.md`](docs/orchestration_airflow.md).
+
 ### AWS
 
 ```bash
@@ -138,7 +149,8 @@ observatoire-fraude-identite/
 ├── tests/                         tests pytest
 ├── docs/                          dossier de conception, rapport, présentation, figures, UML 2
 ├── docker/Dockerfile              image du producer et du consumer
-├── docker-compose.yml             Kafka + producer + consumer
+├── orchestration/                 Airflow : DAG pipeline_fraude_identite et image Docker
+├── docker-compose.yml             Kafka + producer + consumer (+ Airflow, profil « airflow »)
 ├── CHANGELOG.md                   journal des versions
 └── .github/workflows/             ci.yaml, cml.yaml et release.yaml
 ```

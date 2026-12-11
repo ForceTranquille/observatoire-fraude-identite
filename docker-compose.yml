@@ -7,6 +7,35 @@
 # Le cours utilise Kafka avec Zookeeper; les versions récentes de Kafka n'en
 # ont plus besoin (KRaft gère lui-même les métadonnées). Le principe reste le
 # même : producteurs -> broker (topics) -> consommateurs abonnés.
+#
+# Orchestration avec Airflow (profil « airflow », voir docs/orchestration_airflow.md) :
+#
+#   docker compose --profile airflow up -d --build
+#   -> interface web : http://localhost:8090  (utilisateur airflow, mot de passe airflow)
+
+x-airflow-commun: &airflow-commun
+  build:
+    context: .
+    dockerfile: orchestration/Dockerfile
+  image: observatoire-fraude-identite-airflow:2.10.5
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@airflow-db/airflow
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: "30"
+    AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+    PROJET_RACINE: /opt/airflow/projet
+    KAFKA_BOOTSTRAP: kafka:29092
+    # Identifiants AWS facultatifs : sans eux, les tâches S3, Glue et Athena sont sautées.
+    AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+    AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+    AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+    AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+  user: "${AIRFLOW_UID:-50000}:0"
+  volumes:
+    - ./orchestration/dags:/opt/airflow/dags
+    - ./:/opt/airflow/projet
+    - airflow-logs:/opt/airflow/logs
 
 services:
   kafka:
@@ -60,3 +89,67 @@ services:
       - ./donnees:/app/donnees
       - ./rapports:/app/rapports
     command: ["python", "-m", "streaming.consumer", "--max-messages", "5000", "--attente-max", "30"]
+
+  # ---------------------------------------------------------------------------------
+  # Airflow : lance les 8 étapes du pipeline comme un DAG (orchestration/dags/).
+  # Ces services ne démarrent qu'avec --profile airflow; le reste du projet n'est pas touché.
+  # ---------------------------------------------------------------------------------
+  airflow-db:
+    profiles: ["airflow"]
+    image: postgres:16
+    container_name: airflow-db
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 10
+
+  airflow-init:
+    profiles: ["airflow"]
+    <<: *airflow-commun
+    container_name: airflow-init
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        set -e
+        mkdir -p /opt/airflow/logs
+        airflow db migrate
+        airflow users create --username airflow --password airflow \
+          --firstname Rabi --lastname Observatoire --role Admin --email airflow@example.com || true
+    depends_on:
+      airflow-db:
+        condition: service_healthy
+
+  airflow-webserver:
+    profiles: ["airflow"]
+    <<: *airflow-commun
+    container_name: airflow-webserver
+    command: webserver
+    ports:
+      - "127.0.0.1:8090:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 15s
+      retries: 10
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    profiles: ["airflow"]
+    <<: *airflow-commun
+    container_name: airflow-scheduler
+    command: scheduler
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+
+volumes:
+  airflow-db:
+  airflow-logs:

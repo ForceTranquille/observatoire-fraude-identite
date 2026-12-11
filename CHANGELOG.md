@@ -5,6 +5,15 @@ Chaque version est une étiquette Git (`git tag`). À partir de la v1.0.0, pouss
 publie le livrable dans l'onglet **Releases** du dépôt. Les versions 0.x marquent les
 grandes étapes du TP dans l'historique.
 
+## [Non publié]
+
+- Orchestration avec Airflow : le DAG `pipeline_fraude_identite` reprend les 8 étapes de
+  `mod_main.py` comme tâches (collecte, graphiques et SQL en parallèle, Kafka, AWS, rapport),
+  avec reprises, horaire hebdomadaire et paramètres au déclenchement.
+- Services Airflow ajoutés au `docker-compose.yml` sous le profil `airflow` (interface sur le port 8090).
+- Documentation : `docs/orchestration_airflow.md` et diagramme `docs/diagrammes/airflow_dag`.
+- Test `tests/test_dags.py` (ignoré si Airflow n'est pas installé).
+
 ## [v1.0.0] - 2026-12-07
 
 Une seule commande lance tout le projet, organisé selon les conventions du cours.

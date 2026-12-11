@@ -1,0 +1,9 @@
+flowchart LR
+    C[collecte] --> G[graphiques]
+    C --> Q[sql_local]
+    C --> VK{verifier_kafka}
+    VK --> P[kafka_producer] --> K[kafka_consumer] --> VA{verifier_aws}
+    VA --> S3[aws_s3] --> GL[aws_glue] --> AT[aws_athena]
+    G --> R[rapport]
+    Q --> R
+    AT --> R
