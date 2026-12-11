@@ -1,0 +1,82 @@
+{
+  "source": {
+    "organisme": "Statistique Canada",
+    "tableau": "17-10-0009-01",
+    "titre": "Estimations de la population, trimestrielles",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=1710000901",
+    "licence": "Licence du gouvernement ouvert - Canada",
+    "periode": "2025-07-01",
+    "obtenu_par": "API WDS, getDataFromVectorByReferencePeriodRange"
+  },
+  "canada": {
+    "vecteur": 1,
+    "population": 41608982
+  },
+  "provinces": [
+    {
+      "nom": "Terre-Neuve-et-Labrador",
+      "vecteur": 2,
+      "population": 550202
+    },
+    {
+      "nom": "Île-du-Prince-Édouard",
+      "vecteur": 8,
+      "population": 181594
+    },
+    {
+      "nom": "Nouvelle-Écosse",
+      "vecteur": 9,
+      "population": 1095157
+    },
+    {
+      "nom": "Nouveau-Brunswick",
+      "vecteur": 10,
+      "population": 874711
+    },
+    {
+      "nom": "Québec",
+      "vecteur": 11,
+      "population": 9051022
+    },
+    {
+      "nom": "Ontario",
+      "vecteur": 12,
+      "population": 16216961
+    },
+    {
+      "nom": "Manitoba",
+      "vecteur": 13,
+      "population": 1508582
+    },
+    {
+      "nom": "Saskatchewan",
+      "vecteur": 14,
+      "population": 1266289
+    },
+    {
+      "nom": "Alberta",
+      "vecteur": 15,
+      "population": 5024631
+    },
+    {
+      "nom": "Colombie-Britannique",
+      "vecteur": 3,
+      "population": 5702544
+    },
+    {
+      "nom": "Yukon",
+      "vecteur": 4,
+      "population": 49150
+    },
+    {
+      "nom": "Territoires du Nord-Ouest",
+      "vecteur": 6,
+      "population": 46031
+    },
+    {
+      "nom": "Nunavut",
+      "vecteur": 7,
+      "population": 42108
+    }
+  ]
+}

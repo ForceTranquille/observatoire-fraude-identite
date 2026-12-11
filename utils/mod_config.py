@@ -1,8 +1,9 @@
 """Paramètres communs du projet : sources, chemins et constantes."""
 
+import os
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 RACINE = Path(__file__).resolve().parents[1]
 DONNEES = RACINE / "donnees"
@@ -61,6 +62,26 @@ HIBP_DERNIERE = "https://haveibeenpwned.com/api/v3/latestbreach"
 CAFC_SITE = "https://antifraudcentre-centreantifraude.ca"
 CAFC_PAGE_AZ = CAFC_SITE + "/scams-fraudes/azindex-fra.htm"
 CAFC_PAGE_NOUVELLES = CAFC_SITE + "/scams-fraudes/fraud-features-rubrique-fraude-fra.htm"
+
+# --- Source 5 : fichier JSON, population par province (Statistique Canada) ---
+# Tableau 17-10-0009-01, Estimations de la population, trimestrielles. Le fichier JSON est
+# versionné dans donnees/reference, avec le numéro de vecteur de chaque province;
+# « python -m io_d.mod_json --actualiser » le refait à partir de l'API de Statistique Canada.
+POPULATION_JSON = REFERENCE / "population_provinces.json"
+
+# --- Source 6 : base relationnelle PostgreSQL (transactions par carte de crédit) ---
+# Le jeu « Credit Card Fraud Detection » (ULB, licence ODbL) : 284 807 transactions de
+# septembre 2013, dont 492 frauduleuses. Il joue le rôle du système transactionnel d'une
+# banque, qu'on interroge en SQL. Le fichier complet ne va pas dans Git (150 Mo) :
+# on le copie dans donnees/raw/, sinon on charge l'échantillon du dépôt.
+POSTGRES_DSN = os.environ.get("POSTGRES_DSN",
+                              "postgresql://observatoire:observatoire@127.0.0.1:5433/fraude")
+TRANSACTIONS_CSV = BRUT / "creditcard.csv"
+
+# --- Source 7 : base NoSQL MongoDB (le catalogue des fuites, en documents) ---
+MONGO_URI = os.environ.get("MONGO_URI", "mongodb://127.0.0.1:27017")
+MONGO_BASE = "observatoire"
+MONGO_COLLECTION = "fuites"
 
 # Catégories du Centre antifraude qu'on regroupe sous « atteinte à l'identité » :
 # usage frauduleux d'une identité, vol de renseignements personnels et

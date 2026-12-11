@@ -5,6 +5,8 @@ flowchart TB
         subgraph DOCK["«environnement» Docker Desktop"]
             KAF["«conteneur»<br/>kafka (apache/kafka:3.9.1)"]
             PRC["«conteneur»<br/>producer / consumer"]
+            PG[("«conteneur»<br/>postgres (postgres:16)")]
+            MG[("«conteneur»<br/>mongo (mongo:7)")]
         end
         GHD["«artefact»<br/>GitHub Desktop"]
     end
@@ -12,7 +14,7 @@ flowchart TB
         REPO[("«dépôt»<br/>observatoire-fraude-identite")]
         subgraph RUN["«environnement» Machine Ubuntu de GitHub Actions"]
             WF["«artefact»<br/>ci.yaml · cml.yaml · release.yaml"]
-            KAF2["«conteneur»<br/>kafka"]
+            KAF2["«conteneur»<br/>kafka · postgres · mongo"]
         end
         REL[("«artefact»<br/>Artefacts et Releases")]
     end
@@ -23,6 +25,8 @@ flowchart TB
         S3 --> GL --> ATH
     end
     PY -- "127.0.0.1:9092" --> KAF
+    PY -- "127.0.0.1:5433 (SQL)" --> PG
+    PY -- "127.0.0.1:27017" --> MG
     PY -- "HTTPS (boto3) : S3, Glue, Athena" --> S3
     GHD -- "git push / pull" --> REPO
     REPO -- "événement push / étiquette" --> WF

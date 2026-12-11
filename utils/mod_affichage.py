@@ -35,6 +35,8 @@ ORIGINES = {
     "copie_brute": "copie locale",
     "instantane": "copie de secours",
     "echantillon": "échantillon de démonstration",
+    "fichier_json": "fichier du dépôt",
+    "fichier_complet": "fichier complet",
 }
 
 CATEGORIES = {
@@ -94,6 +96,15 @@ METHODES = {
     "Radio": "Radio",
 }
 
+# Types de données du catalogue des fuites, traduits pour l'affichage.
+TYPES_DONNEES = {
+    "Email addresses": "Adresses courriel", "Passwords": "Mots de passe", "Names": "Noms",
+    "Usernames": "Noms d'utilisateur", "IP addresses": "Adresses IP", "Phone numbers": "Numéros de téléphone",
+    "Physical addresses": "Adresses postales", "Dates of birth": "Dates de naissance", "Genders": "Genres",
+    "Geographic locations": "Lieux géographiques", "Purchases": "Achats", "Website activity": "Activité sur le site",
+    "Job titles": "Titres d'emploi", "Social media profiles": "Profils de réseaux sociaux",
+    "Employers": "Employeurs", "Private messages": "Messages privés",
+}
 # Titre et colonnes de chaque requête SQL locale (io_d/mod_bd.py).
 TITRES = {
     "part_identite_par_annee": "Signalements et atteintes à l'identité, par année",
@@ -297,8 +308,12 @@ def lignes_collecte(bilan: dict) -> list[str]:
     if scraping:
         lignes.append(ok("Site du Centre (scraping)", f"[bold]{scraping['fiches']}[/bold] fiches",
                          f"[bold]{scraping['nouvelles']}[/bold] nouvelles", origine(scraping["origine"])))
+    population = bilan.get("population")
+    if population:
+        lignes.append(ok("Population (fichier JSON)", f"[bold]{population['provinces']}[/bold] provinces",
+                         f"{entier(population['population'])} habitants", f"au {population['periode']}"))
     noms = {"statcan": "Statistique Canada (API)", "fuites": "Fuites de données (API)",
-            "scraping": "Site du Centre (scraping)"}
+            "scraping": "Site du Centre (scraping)", "population": "Population (fichier JSON)"}
     manquantes = list(bilan.get("sources_manquantes") or [])
     if "statcan" not in bilan and "statcan" not in manquantes:
         manquantes.insert(0, "statcan")
@@ -376,6 +391,111 @@ def site_centre_antifraude(fiches: pd.DataFrame, nouvelles: pd.DataFrame) -> lis
     ]
 
 
+def identite_par_habitant(taux: pd.DataFrame, population: dict, cafc: dict) -> Table:
+    """Atteintes à l'identité par an pour 100 000 habitants (CAFC + fichier JSON de la population)."""
+    debut, fin = cafc["periode"]
+    table = nouveau_tableau(f"Atteintes à l'identité par an, pour 100 000 habitants ({debut[:4]} à {fin[:4]})")
+    table.add_column("Province ou territoire", style="yellow", no_wrap=True)
+    table.add_column("Population", justify="right", no_wrap=True)
+    table.add_column("Atteintes (total)", justify="right", no_wrap=True)
+    table.add_column("Par an, pour 100 000 hab.", justify="right", style="bold", no_wrap=True)
+    for r in taux.itertuples(index=False):
+        table.add_row(escape(r.province), entier(r.population), entier(r.atteintes_identite),
+                      decimal(r.taux_annuel_100k))
+    table.add_row("[dim]Sans province connue[/dim]", "", entier(population.get("atteintes_sans_province", 0)), "")
+    if cafc.get("origine") == "echantillon":
+        table.add_row("[yellow]Attention[/yellow]", "", "", "[yellow]échantillon de 3 000 signalements[/yellow]")
+    return table
+
+
+def transactions(resume_tx: pd.DataFrame, par_heure: pd.DataFrame, par_montant: pd.DataFrame,
+                 origine_tx: str) -> list[Table]:
+    """Résultats des requêtes SQL sur PostgreSQL (transactions par carte de crédit)."""
+    r = resume_tx.iloc[0]
+    totaux = nouveau_tableau("Transactions par carte : vue d'ensemble (PostgreSQL)")
+    totaux.add_column("Indicateur", style="bold white", no_wrap=True)
+    totaux.add_column("Valeur", justify="right", style="bold", no_wrap=True)
+    lignes = [
+        ("Transactions dans la base", entier(r["transactions"])),
+        ("Transactions frauduleuses", entier(r["fraudes"])),
+        ("Taux de fraude", f"{decimal(r['taux_fraude'], 3)} %"),
+        ("Montant moyen d'une fraude", decimal(r["montant_moyen_fraude"], 2)),
+        ("Montant moyen d'une transaction normale", decimal(r["montant_moyen_normal"], 2)),
+        ("Période couverte", f"{decimal(r['heures_couvertes'])} heures"),
+    ]
+    if origine_tx == "echantillon":
+        lignes.append(("Attention", "échantillon : fraudes surreprésentées"))
+    for etiquette, valeur in lignes:
+        totaux.add_row(etiquette, valeur)
+
+    pires = par_heure.nlargest(5, "taux_fraude").sort_values("heure")
+    # Le fichier ne donne que les secondes écoulées depuis la première transaction : « 2 h »
+    # veut dire la 3e heure de chaque journée de 24 h comptée à partir de cette transaction.
+    heures = nouveau_tableau("Les 5 heures où la fraude est la plus fréquente")
+    for titre in ("Heure relative", "Transactions", "Fraudes", "Taux de fraude"):
+        heures.add_column(titre, justify="left" if titre == "Heure relative" else "right", no_wrap=True)
+    for h in pires.itertuples(index=False):
+        heures.add_row(f"{int(h.heure)} h", entier(h.transactions), entier(h.fraudes), f"{decimal(h.taux_fraude, 3)} %")
+
+    montants = nouveau_tableau("Taux de fraude par tranche de montant")
+    for titre in ("Montant", "Transactions", "Fraudes", "Taux de fraude"):
+        montants.add_column(titre, justify="left" if titre == "Montant" else "right", no_wrap=True)
+    for m in par_montant.itertuples(index=False):
+        montants.add_row(m.tranche, entier(m.transactions), entier(m.fraudes), f"{decimal(m.taux_fraude, 3)} %")
+    return [totaux, heures, montants]
+
+
+def fuites_mongo(types_exposes: pd.DataFrame, par_annee: pd.DataFrame) -> list[Table]:
+    """Résultats des agrégations MongoDB sur le catalogue des fuites."""
+    types = nouveau_tableau("Types de données les plus exposés (MongoDB, $unwind + $group)")
+    for titre in ("Type de données", "Fuites", "Comptes exposés"):
+        types.add_column(titre, justify="left" if titre == "Type de données" else "right", no_wrap=True)
+    for t in types_exposes.itertuples(index=False):
+        types.add_row(escape(TYPES_DONNEES.get(t.type_donnees, t.type_donnees)), entier(t.fuites),
+                      entier(t.comptes_exposes))
+    recentes = par_annee.tail(5)
+    annees = nouveau_tableau("Fuites par année, les 5 dernières (MongoDB, $group)")
+    for titre in ("Année", "Fuites", "Touchant l'identité", "Comptes exposés"):
+        annees.add_column(titre, justify="left" if titre == "Année" else "right", no_wrap=True)
+    for a in recentes.itertuples(index=False):
+        annees.add_row(str(int(a.annee)), entier(a.fuites), entier(a.fuites_identite), entier(a.comptes_exposes))
+    return [types, annees]
+
+
+def jeu_tabulaire(jeu: dict) -> Table:
+    """Bilan du fournisseur de données : le jeu X1..XN, y et son découpage 80/20."""
+    table = nouveau_tableau("Jeu tabulaire X1 ... XN, y (donnees/fournisseur/)")
+    table.add_column("Indicateur", style="bold white", no_wrap=True)
+    table.add_column("Valeur", justify="right", style="bold", no_wrap=True)
+    for etiquette, valeur in [
+        ("Lignes (un signalement par ligne)", entier(jeu["lignes"])),
+        ("Variables explicatives X1 ... XN", str(jeu["variables_x"])),
+        ("Cible y = 1 (atteinte à l'identité)", pourcentage(jeu["cible_1_pct"])),
+        ("Entraînement (80 %)", entier(jeu["entrainement"])),
+        ("Test (20 %)", entier(jeu["test"])),
+        ("Formats", "CSV, JSON Lines (gzip), dictionnaire JSON"),
+    ]:
+        table.add_row(etiquette, valeur)
+    return table
+
+
+NOMS_MODELES = {"reference_classe_majoritaire": "Référence (classe majoritaire)",
+                "regression_logistique": "Régression logistique", "gradient_boosting": "Gradient boosting"}
+
+
+def modele(resultat: dict) -> Table:
+    """Les modèles comparés à l'étape T4, évalués sur les 20 % de test."""
+    table = nouveau_tableau("Modèle f : évaluation sur les 20 % de test (T4)")
+    for titre in ("Modèle", "Exactitude", "Précision", "Rappel", "F1", "AUC ROC"):
+        table.add_column(titre, justify="left" if titre == "Modèle" else "right", no_wrap=True)
+    for nom, m in resultat["resultats"].items():
+        style = "bold green" if nom == resultat["meilleur"] else None
+        table.add_row(NOMS_MODELES.get(nom, nom), *[decimal(m[c], 3) for c in
+                                                    ("exactitude", "precision", "rappel", "f1", "auc_roc")],
+                      style=style)
+    return table
+
+
 def kafka(bilan_kafka: dict) -> Table:
     """Bilan du flux Kafka."""
     table = nouveau_tableau("Flux Kafka : producer -> topics -> consumer")
@@ -442,6 +562,21 @@ def resume(bilan: dict) -> str:
     if bilan.get("scraping"):
         lignes.append(("Pages lues sur le site", f"{bilan['scraping']['fiches']} fiches et "
                                                  f"{bilan['scraping']['nouvelles']} nouvelles"))
+    if bilan.get("population"):
+        lignes.append(("Population (fichier JSON)", f"{entier(bilan['population']['population'])} habitants, "
+                                                    f"au {bilan['population']['periode']}"))
+    if bilan.get("postgres"):
+        lignes.append(("Transactions dans PostgreSQL", f"{entier(bilan['postgres']['transactions'])}, dont "
+                                                       f"{entier(bilan['postgres']['fraudes'])} fraudes"))
+    if bilan.get("mongo"):
+        lignes.append(("Documents dans MongoDB", f"{entier(bilan['mongo']['documents'])} fuites"))
+    if bilan.get("jeu_tabulaire"):
+        jeu = bilan["jeu_tabulaire"]
+        lignes.append(("Jeu tabulaire X1..XN, y", f"{entier(jeu['lignes'])} lignes, {jeu['variables_x']} variables, "
+                                                  f"{entier(jeu['entrainement'])} / {entier(jeu['test'])} (80/20)"))
+    if bilan.get("modele"):
+        lignes.append(("Modèle retenu (T4)", f"{NOMS_MODELES.get(bilan['modele']['meilleur'])}, "
+                                             f"AUC {decimal(bilan['modele']['auc_roc'], 3)} sur le test"))
     if bilan.get("kafka"):
         lignes.append(("Messages Kafka traités", f"{entier(bilan['kafka'].get('signalements', 0))}, "
                                                  f"{entier(bilan['kafka'].get('alertes_identite', 0))} alertes"))

@@ -8,6 +8,15 @@
 # ont plus besoin (KRaft gère lui-même les métadonnées). Le principe reste le
 # même : producteurs -> broker (topics) -> consommateurs abonnés.
 #
+# Bases de données des sources 6 et 7 (voir docs/sources_bases_donnees.md) :
+#
+#   docker compose up -d postgres mongo
+#   -> PostgreSQL sur 127.0.0.1:5433, MongoDB sur 127.0.0.1:27017
+#
+# Préparation pour un modèle (jeu tabulaire X1..XN, y, puis modèle f), voir docs/preparation_modele.md :
+#
+#   docker compose run --rm preparation
+#
 # Orchestration avec Airflow (profil « airflow », voir docs/orchestration_airflow.md) :
 #
 #   docker compose --profile airflow up -d --build
@@ -26,6 +35,8 @@ x-airflow-commun: &airflow-commun
     AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
     PROJET_RACINE: /opt/airflow/projet
     KAFKA_BOOTSTRAP: kafka:29092
+    POSTGRES_DSN: postgresql://observatoire:observatoire@postgres:5432/fraude
+    MONGO_URI: mongodb://mongo:27017
     # Identifiants AWS facultatifs : sans eux, les tâches S3, Glue et Athena sont sautées.
     AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
     AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
@@ -63,6 +74,51 @@ services:
       timeout: 10s
       retries: 20
 
+  # ---------------------------------------------------------------------------------
+  # Source 6 : base relationnelle. Le port 5433 évite un PostgreSQL déjà installé sur le PC.
+  # Les identifiants ne servent qu'en local (port publié sur 127.0.0.1 seulement).
+  # ---------------------------------------------------------------------------------
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    ports:
+      - "127.0.0.1:5433:5432"
+    environment:
+      POSTGRES_USER: observatoire
+      POSTGRES_PASSWORD: observatoire
+      POSTGRES_DB: fraude
+    volumes:
+      - postgres-donnees:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "observatoire", "-d", "fraude"]
+      interval: 5s
+      retries: 10
+
+  # Source 7 : base NoSQL (documents)
+  mongo:
+    image: mongo:7
+    container_name: mongo
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-donnees:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      retries: 10
+
+  # Préparation pour un modèle (T2 EDA, T3 prétraitement, fournisseur 80/20, T4 modèle),
+  # à partir des tables de la collecte : docker compose run --rm preparation
+  preparation:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ./donnees:/app/donnees
+      - ./rapports:/app/rapports
+      - ./modeles:/app/modeles
+    command: ["sh", "-c", "python -m utils.mod_pretraitement && python -m utils.mod_modele"]
+
   producer:
     build:
       context: .
@@ -91,7 +147,7 @@ services:
     command: ["python", "-m", "streaming.consumer", "--max-messages", "5000", "--attente-max", "30"]
 
   # ---------------------------------------------------------------------------------
-  # Airflow : lance les 8 étapes du pipeline comme un DAG (orchestration/dags/).
+  # Airflow : lance les 10 étapes du pipeline comme un DAG (orchestration/dags/).
   # Ces services ne démarrent qu'avec --profile airflow; le reste du projet n'est pas touché.
   # ---------------------------------------------------------------------------------
   airflow-db:
@@ -151,5 +207,7 @@ services:
         condition: service_completed_successfully
 
 volumes:
+  postgres-donnees:
+  mongo-donnees:
   airflow-db:
   airflow-logs:

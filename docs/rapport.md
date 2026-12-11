@@ -14,6 +14,9 @@
 | Statistiques policières (StatCan) | API | 660 valeurs, 11 territoires | 2011 à 2025 |
 | Catalogue des fuites de données | API | 1 000 fuites vérifiées, 13,2 milliards de comptes exposés | Fuites survenues de 2007 à 2026 |
 | Site du Centre antifraude | Scraping | 81 fiches de fraude, 57 nouvelles | Pages en ligne le 6 décembre 2026 |
+| Population par province (StatCan, 17-10-0009-01) | Fichier JSON | 13 provinces et territoires, 41 608 982 habitants | 1er juillet 2025 |
+| Transactions par carte (ULB, ODbL) | Base PostgreSQL | 284 807 transactions, dont 492 fraudes | Septembre 2013 |
+| Catalogue des fuites, en documents | Base MongoDB | 1 002 documents, 163 types de données | Même catalogue que l'API |
 
 Le fichier du Centre antifraude ne contenait ni doublon d'identifiant ni date invalide. La collecte complète a aussi été relancée dans GitHub Actions, directement aux sources, et a donné exactement les mêmes chiffres.
 
@@ -81,7 +84,19 @@ Les mêmes analyses tournent dans SQLite (`python -m io_d.mod_bd`, résultats da
 
 `aws/mod_s3.py` crée les deux buckets (`observatoire-fraude-identite-input` et `-output`), puis envoie les copies brutes dans `raw/`, les tables Parquet dans `curated/` et les lots Kafka dans `flux/`. Chaque table est remplacée à chaque envoi, pour éviter qu'Athena compte des lignes en double. `aws/mod_glue.py` crée la base `c71_glue_db`, le job `c71-etl-job`, le crawler `c71-s3-crawler` et le workflow `c71-glue-workflow` : chaque lundi, un déclencheur lance le job, puis un second lance le crawler quand le job a réussi. `aws/mod_athena.py` exécute les neuf requêtes (la dernière compare la table du job Glue, `signalements_glue`, à celle de pandas) et écrit les résultats dans le bucket de sortie.
 
-## 10. Limites
+## 10. Du jeu tabulaire au modèle
+
+Toutes les sources ont été jointes sur chaque signalement, ce qui donne une table de 350 361 lignes, 19 variables X1 … X19 et une cible y (1 si c'est une atteinte à l'identité, 41,4 % des cas). Le fournisseur de données la livre en CSV et en JSON, découpée en 280 289 lignes d'entraînement et 70 072 de test.
+
+Sur le test, le meilleur modèle (gradient boosting) atteint une AUC de 0,933, contre 0,907 pour une régression logistique. Deux biais de saisie limitent la portée de ce score :
+- le Centre n'inscrit presque jamais de perte pour une fraude d'identité, donc la perte a été écartée du modèle ;
+- le moyen utilisé est souvent « Inconnu » pour ces fraudes. Sans cette variable, l'AUC tombe à 0,756.
+
+Les détails sont dans [`preparation_modele.md`](preparation_modele.md).
+
+Dans PostgreSQL, les 284 807 transactions par carte montrent un taux de fraude de 0,173 %, qui monte à 1,7 % la 3e heure de la journée. Dans MongoDB, les adresses courriel et les mots de passe sont les données les plus souvent exposées par les fuites.
+
+## 11. Limites
 
 - **Fraudes signalées, pas fraudes réelles** : la baisse depuis 2021 peut venir d'un changement dans les habitudes de signalement.
 - **Méthode souvent inconnue** : 34 % des signalements n'ont pas de méthode connue.
@@ -89,7 +104,7 @@ Les mêmes analyses tournent dans SQLite (`python -m io_d.mod_bd`, résultats da
 - **Mise à jour trimestrielle** : le flux Kafka rejoue l'historique. Seul le catalogue des fuites est vraiment en temps réel.
 - **Fuites mondiales** : on ne sait pas quelle part touche des Canadiens.
 
-## 11. Éthique
+## 12. Éthique
 
 - Les données sont anonymisées à la source. Le projet ne contient aucune donnée personnelle et ne fait aucune recherche par adresse courriel.
 - Une région ou un groupe d'âge qui signale plus n'est pas forcément plus visé : il peut simplement être mieux informé. On ne tire pas de conclusion sur un groupe à partir de ces chiffres seuls.

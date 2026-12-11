@@ -8,7 +8,7 @@ Le principe suit le schéma GitHub Desktop du cours : je travaille dans un dép�
 |---|---|---|
 | Python 3.12 | Le pipeline | `python --version` |
 | GitHub Desktop | Commit et push (cours 03) | — |
-| Docker Desktop | Kafka (`docker-compose.yml`) | `docker --version` |
+| Docker Desktop | Kafka, PostgreSQL, MongoDB (`docker-compose.yml`) | `docker --version` |
 | AWS Academy (Learner Lab) | S3, Glue, Athena | Start Lab, puis AWS Details |
 
 ## 2. Mettre le projet sur ma machine
@@ -29,7 +29,7 @@ pip install -r requirements.txt
 
 ```powershell
 python mod_main.py --echantillon          # essai rapide avec les 3 000 vrais signalements du dépôt
-python mod_main.py                        # toute la chaîne en 8 étapes (voir plus bas)
+python mod_main.py                        # toute la chaîne en 10 étapes (voir plus bas)
 type sortie.txt                       # le résumé, comme dans projet_ci du cours
 python -m pytest -q                   # les tests
 ruff check .                          # la qualité du code
@@ -37,12 +37,13 @@ ruff check .                          # la qualité du code
 
 Les résultats arrivent dans `donnees\processed\` (DataFrames en Parquet), `docs\figures\` (graphiques) et `rapports\` (rapport, SQL).
 
-`python mod_main.py` lance tout : collecte, graphiques, SQL, Kafka, S3, Glue, Athena et rapport. Pour que les étapes Kafka et AWS tournent aussi, il faut avant :
+`python mod_main.py` lance tout : collecte, graphiques, SQL, bases de données, Kafka, S3, Glue, Athena et rapport. Pour que les étapes des bases, de Kafka et d'AWS tournent aussi, il faut avant :
 
-- Docker Desktop ouvert et `docker compose up -d kafka` ;
+- Docker Desktop ouvert et `docker compose up -d kafka postgres mongo` ;
+- pour les 284 807 transactions au complet, `creditcard.csv` copié dans `donnees\raw\` (sinon l'échantillon de 3 000) ;
 - le lab AWS démarré et le bloc « AWS CLI » collé dans `C:\Users\rabim\.aws\credentials`.
 
-Sinon, `mod_main.py` saute ces étapes avec un avertissement jaune (WARN) et fait le reste. Options utiles : `--sans-aws`, `--sans-kafka`, `--sans-job-glue` (AWS sans relancer le job Glue ni le crawler, 4 minutes de moins).
+Sinon, `mod_main.py` saute ces étapes avec un avertissement jaune (WARN) et fait le reste. Options utiles : `--sans-aws`, `--sans-kafka`, `--sans-bases`, `--sans-modele`, `--sans-job-glue` (AWS sans relancer le job Glue ni le crawler, 4 minutes de moins).
 
 ## 5. Kafka avec Docker Desktop
 

@@ -1,5 +1,9 @@
 """Pipeline de collecte complet : sources -> nettoyage -> DataFrames -> fichiers.
 
+Cinq sources sont collectées ici : le fichier CSV du Centre antifraude, deux API, le scraping
+et le fichier JSON de la population. Les deux bases de données (PostgreSQL et MongoDB)
+tournent dans Docker et sont collectées à part, par utils/mod_bases.py.
+
 Utilisation :
     python -m utils.mod_pipeline                 # collecte tout depuis Internet
     python -m utils.mod_pipeline --cafc FICHIER  # utilise un CSV du CAFC déjà téléchargé
@@ -17,6 +21,7 @@ from pathlib import Path
 import pandas as pd
 
 from io_d import mod_fichiers as fichier_cafc
+from io_d import mod_json as fichier_json
 from utils import mod_api_fuites as api_fuites
 from utils import mod_api_statcan as api_statcan
 from utils import mod_config as config
@@ -42,7 +47,7 @@ def _etape(nom: str, fonction, *args):
 
 
 def executer(cafc: Path | None = None, echantillon: bool = False, hors_ligne: bool = False) -> dict:
-    """Lance la collecte des quatre sources, nettoie, enregistre en Parquet et retourne le bilan."""
+    """Lance la collecte des cinq sources, nettoie, enregistre en Parquet et retourne le bilan."""
     config.preparer_dossiers()
     bilan: dict = {}
 
@@ -59,7 +64,7 @@ def executer(cafc: Path | None = None, echantillon: bool = False, hors_ligne: bo
         chemin = copies[-1]
     else:
         chemin = fichier_cafc.telecharger()
-    log.info("1/4 Fichier CAFC : %s", chemin.name)
+    log.info("1/5 Fichier CAFC : %s", chemin.name)
     signalements = nettoyage.nettoyer(fichier_cafc.lire(chemin))
     _enregistrer(signalements, "signalements")
     if echantillon:
@@ -71,7 +76,7 @@ def executer(cafc: Path | None = None, echantillon: bool = False, hors_ligne: bo
     bilan["cafc"] = {**nettoyage.resume(signalements), "origine": origine}
 
     # 2. API : statistiques policières de Statistique Canada
-    log.info("2/4 API Statistique Canada")
+    log.info("2/5 API Statistique Canada")
     resultat = _etape("statcan", api_statcan.collecter)
     if resultat is not None:
         police, origine = resultat
@@ -80,7 +85,7 @@ def executer(cafc: Path | None = None, echantillon: bool = False, hors_ligne: bo
                             "annees": [int(police.annee.min()), int(police.annee.max())]}
 
     # 3. API : catalogue des fuites de données
-    log.info("3/4 API fuites de données")
+    log.info("3/5 API fuites de données")
     if echantillon:
         fuites = pd.read_csv(config.ECHANTILLON / "fuites_echantillon.csv")
     else:
@@ -93,7 +98,7 @@ def executer(cafc: Path | None = None, echantillon: bool = False, hors_ligne: bo
                            "comptes_exposes": int(fuites["comptes_exposes"].sum())}
 
     # 4. Scraping : pages du Centre antifraude
-    log.info("4/4 Scraping du site du Centre antifraude")
+    log.info("4/5 Scraping du site du Centre antifraude")
     if not echantillon:
         resultat = _etape("scraping", scraping_cafc.collecter, hors_ligne)
         if resultat is not None:
@@ -104,7 +109,14 @@ def executer(cafc: Path | None = None, echantillon: bool = False, hors_ligne: bo
                                  "origine": "copie_brute" if hors_ligne else "site",
                                  "fiches_identite": int(fiches["lie_identite"].sum())}
 
-    manquantes = [s for s in ("fuites",) + (() if echantillon else ("scraping",)) if s not in bilan]
+    # 5. Fichier JSON : population par province, pour des taux pour 100 000 habitants
+    log.info("5/5 Fichier JSON de la population")
+    resultat = _etape("population", fichier_json.collecter, signalements)
+    if resultat is not None:
+        taux, bilan["population"] = resultat
+        _enregistrer(taux, "identite_par_habitant")
+
+    manquantes = [s for s in ("fuites", "population") + (() if echantillon else ("scraping",)) if s not in bilan]
     bilan["sources_manquantes"] = manquantes
     (config.RAPPORTS / "bilan_collecte.json").write_text(
         json.dumps(bilan, ensure_ascii=False, indent=2), encoding="utf-8")

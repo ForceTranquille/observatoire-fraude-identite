@@ -1,20 +1,25 @@
 %% UML 2 - Diagramme d'activité de mod_main.py
 flowchart TD
-    D((●)) --> A1[1. Collecte : fichier, API, scraping]
+    D((●)) --> A1[1. Collecte : fichier CSV, API, scraping, fichier JSON]
     A1 --> Q1{Source manquante ?}
     Q1 -- oui --> E1[Ligne ERR, la chaîne continue]
     Q1 -- non --> A2
     E1 --> A2[2. Graphiques]
     A2 --> A3[3. Requêtes SQL locales]
-    A3 --> Q2{Kafka joignable ?}
-    Q2 -- oui --> A4[4. Producer puis consumer]
+    A3 --> Q5{PostgreSQL et MongoDB joignables ?}
+    Q5 -- oui --> A9[4. Chargement et requêtes dans les bases]
+    Q5 -- non --> W3[WARN : base sautée]
+    A9 --> Q2
+    W3 --> Q2{Kafka joignable ?}
+    Q2 -- oui --> A4[5. Producer puis consumer]
     Q2 -- non --> W1[WARN : étape sautée]
-    A4 --> Q3
-    W1 --> Q3{Identifiants AWS valides ?}
-    Q3 -- oui --> A5[5. S3] --> A6[6. Glue : job puis crawler] --> A7[7. Athena et relecture du CSV]
-    Q3 -- non --> W2[WARN : étapes 5 à 7 sautées]
+    A4 --> A10
+    W1 --> A10[6. EDA, prétraitement, jeu X1..XN et y en 80/20, modèle f]
+    A10 --> Q3{Identifiants AWS valides ?}
+    Q3 -- oui --> A5[7. S3] --> A6[8. Glue : job puis crawler] --> A7[9. Athena et relecture du CSV]
+    Q3 -- non --> W2[WARN : étapes 7 à 9 sautées]
     A7 --> A8
-    W2 --> A8[8. Rapport, sortie.txt, tableaux]
+    W2 --> A8[10. Rapport, sortie.txt, tableaux]
     A8 --> Q4{Erreur ?}
     Q4 -- oui --> F1((◉ code 1))
     Q4 -- non --> F0((◉ code 0))

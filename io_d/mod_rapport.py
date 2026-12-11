@@ -35,9 +35,13 @@ PROVENANCE = {
     "copie_brute": "Copie locale",
     "instantane": "Copie de secours (API injoignable)",
     "echantillon": "Échantillon de démonstration",
+    "fichier_json": "Fichier JSON du dépôt",
+    "fichier_complet": "Fichier complet chargé dans la base",
 }
 NOMS_SOURCES = {"cafc": "Centre antifraude", "statcan": "Statistique Canada",
-                "fuites": "catalogue des fuites", "scraping": "site du Centre antifraude"}
+                "fuites": "catalogue des fuites", "scraping": "site du Centre antifraude",
+                "population": "population par province", "postgres": "base PostgreSQL",
+                "mongo": "base MongoDB"}
 LARGEUR_BARRE = 12
 
 
@@ -77,12 +81,13 @@ def _verdict(bilan: dict) -> list[str]:
     nuance = f", dont {pluriel(len(secours), 'copie locale')} ({', '.join(NOMS_SOURCES[c] for c in secours)})" \
         if secours else ""
     if manquantes:
-        return [f"> ⚠️ **Collecte incomplète** : {pluriel(len(recues), 'source reçue')} sur 4, "
+        return [f"> ⚠️ **Collecte incomplète** : {pluriel(len(recues), 'source reçue')} sur {len(NOMS_SOURCES)}, "
                 f"il manque {', '.join(NOMS_SOURCES.get(m, m) for m in manquantes)}. "
                 "Les chiffres ci-dessous portent sur ce qui a été reçu."]
-    if len(recues) < 4:
-        return [f"> ✅ **Collecte terminée** : {pluriel(len(recues), 'source')} sur 4{nuance}."]
-    return [f"> ✅ **Collecte complète** : 4 sources sur 4{nuance}."]
+    total = len(NOMS_SOURCES)
+    if len(recues) < total:
+        return [f"> ✅ **Collecte terminée** : {pluriel(len(recues), 'source')} sur {total}{nuance}."]
+    return [f"> ✅ **Collecte complète** : {total} sources sur {total}{nuance}."]
 
 
 def _annee_partielle(fin) -> bool:
@@ -125,13 +130,29 @@ def _a_retenir(cafc: dict, annees: pd.DataFrame | None, kafka: dict | None) -> l
 
 def _etat_chaine(bilan: dict, kafka: dict | None) -> list[str]:
     manquantes = bilan.get("sources_manquantes") or []
-    sources = sum(1 for cle in ("cafc", "statcan", "fuites", "scraping") if bilan.get(cle))
+    sources = sum(1 for cle in NOMS_SOURCES if bilan.get(cle))
     lignes = ["| Étape | État | Détail |", "|---|:---:|---|"]
     manque = ", il manque " + ", ".join(NOMS_SOURCES.get(m, m) for m in manquantes) if manquantes else ""
-    lignes.append(f"| Collecte (fichier, API, scraping) | {'⚠️' if manquantes else '✅'} | "
+    lignes.append(f"| Collecte (fichiers CSV et JSON, API, scraping) | {'⚠️' if manquantes else '✅'} | "
                   f"{pluriel(sources, 'source')}{manque} |")
     lignes.append("| Nettoyage et DataFrames | ✅ | Tables Parquet dans `donnees/processed/` |")
     lignes.append("| SQL local et graphiques | ✅ | `rapports/resultats_sql.md`, `docs/figures/` |")
+    postgres, mongo = bilan.get("postgres"), bilan.get("mongo")
+    lignes.append(f"| PostgreSQL (transactions par carte) | {'✅' if postgres else '➖'} | "
+                  + (f"{entier(postgres['transactions'])} transactions, {entier(postgres['fraudes'])} fraudes "
+                     f"({PROVENANCE.get(postgres.get('origine'), '-').lower()}) |" if postgres
+                     else "Non lancé pendant cette exécution |"))
+    lignes.append(f"| MongoDB (fuites en documents) | {'✅' if mongo else '➖'} | "
+                  + (f"{entier(mongo['documents'])} documents, {mongo['types_distincts']} types de données |"
+                     if mongo else "Non lancé pendant cette exécution |"))
+    jeu, modele = bilan.get("jeu_tabulaire"), bilan.get("modele")
+    lignes.append(f"| EDA, prétraitement, jeu X1..XN et y (80/20) | {'✅' if jeu else '➖'} | "
+                  + (f"{entier(jeu['lignes'])} lignes, {jeu['variables_x']} variables, "
+                     f"{entier(jeu['entrainement'])} / {entier(jeu['test'])} · `donnees/fournisseur/` |" if jeu
+                     else "Non lancé pendant cette exécution |"))
+    if modele:
+        lignes.append(f"| Modèle f (T4) | ✅ | {modele['meilleur'].replace('_', ' ')} : AUC {modele['auc_roc']}, "
+                      f"F1 {modele['f1']} sur les 20 % de test · `rapports/modele.md` |")
     if kafka:
         rejets = kafka.get("rejetes", 0)
         lignes.append(f"| Kafka | {'⚠️' if rejets else '✅'} | {entier(kafka.get('signalements', 0))} messages lus, "
@@ -162,6 +183,18 @@ def _sources(bilan: dict) -> list[str]:
         f = bilan["fuites"]
         lignes.append(f"| Catalogue des fuites (Have I Been Pwned) | API | {entier(f['fuites'])} fuites | — | "
                       f"{PROVENANCE.get(f.get('origine'), '-')} |")
+    if bilan.get("population"):
+        p = bilan["population"]
+        lignes.append(f"| Statistique Canada ({p['tableau']}) | Fichier JSON | {p['provinces']} provinces "
+                      f"et territoires | au {p['periode']} | {PROVENANCE.get(p.get('origine'), '-')} |")
+    if bilan.get("postgres"):
+        t = bilan["postgres"]
+        lignes.append(f"| Transactions par carte (ULB, ODbL) | Base PostgreSQL | {entier(t['transactions'])} "
+                      f"transactions | septembre 2013 | {PROVENANCE.get(t.get('origine'), '-')} |")
+    if bilan.get("mongo"):
+        m = bilan["mongo"]
+        lignes.append(f"| Catalogue des fuites | Base MongoDB | {entier(m['documents'])} documents | — | "
+                      "Enregistré puis relu par agrégation |")
     if bilan.get("scraping"):
         s = bilan["scraping"]
         lignes.append(f"| Site du Centre antifraude | Scraping | {s['fiches']} fiches, {s['nouvelles']} nouvelles "
@@ -232,7 +265,8 @@ def construire(execution: dict | None = None) -> str:
         "",
         "---",
         "<sub>Données publiques : Centre antifraude du Canada (signalements anonymisés), Statistique Canada, "
-        "catalogue Have I Been Pwned. Aucune donnée personnelle n'est collectée. Projet 420-C71-BB, "
+        "catalogue Have I Been Pwned, transactions anonymisées de l'ULB (licence ODbL). "
+        "Aucune donnée personnelle n'est collectée. Projet 420-C71-BB, "
         "Collège de Bois-de-Boulogne.</sub>",
     ]
     return "\n".join(lignes) + "\n"

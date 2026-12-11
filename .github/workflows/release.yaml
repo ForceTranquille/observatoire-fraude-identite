@@ -47,8 +47,8 @@ jobs:
           ruff check .
           python -m pytest -q
 
-      - name: Démarrer Kafka (Docker)
-        run: docker compose up -d --wait kafka
+      - name: Démarrer Kafka, PostgreSQL et MongoDB (Docker)
+        run: docker compose up -d --wait kafka postgres mongo
 
       - name: "Build : toute la chaîne avec mod_main.py"
         run: python mod_main.py --sans-aws

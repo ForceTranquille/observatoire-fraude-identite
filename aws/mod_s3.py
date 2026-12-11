@@ -43,6 +43,7 @@ TABLES = {
     "police_identite": [],
     "fiches_fraudes": [],
     "nouvelles_cafc": [],
+    "jeu_tabulaire": ["annee"],   # le jeu X1..XN, y du fournisseur de données
 }
 
 
@@ -163,12 +164,17 @@ def executer(bucket_input: str = config.S3_BUCKET_INPUT, bucket_output: str = co
     s3 = boto3.client("s3", region_name=region)
     creer_bucket(s3, bucket_input, region)
     creer_bucket(s3, bucket_output, region)
-    bilan = {"bruts": 0, "tables": 0, "flux": 0}
+    bilan = {"bruts": 0, "tables": 0, "flux": 0, "fournisseur": 0}
     if not sans_brut and config.BRUT.exists():
         bilan["bruts"] = envoyer_brut(s3, bucket_input)
     envoyer_script_glue(s3, bucket_input)
     envoyer_tables(s3, bucket_input)
     bilan["tables"] = sum((config.TRAITE / f"{t}.parquet").exists() for t in TABLES)
+    # Le fournisseur de données publie ses fichiers (CSV, JSON, 80/20) dans le bucket de sortie.
+    fournisseur = config.DONNEES / "fournisseur"
+    if fournisseur.exists():
+        vider_prefixe(s3, bucket_output, "fournisseur/")
+        bilan["fournisseur"] = envoyer_dossier(s3, fournisseur, bucket_output, "fournisseur")
     flux = config.FLUX
     if flux.exists():
         envoyer_dossier(s3, flux, bucket_input, "flux")

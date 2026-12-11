@@ -23,19 +23,34 @@ jobs:
         run: |
           ruff check . --output-format=github
           echo "### Qualité du code : aucune remarque de ruff" >> "$GITHUB_STEP_SUMMARY"
+      - name: Démarrer Kafka, PostgreSQL et MongoDB (Docker)
+        run: |
+          docker compose up -d --wait kafka postgres mongo
+          # Une base à part pour les tests : ils la vident, la base « fraude » sert au pipeline.
+          docker compose exec -T postgres createdb -U observatoire tests
       - name: Tests unitaires
+        env:
+          # Les tests de PostgreSQL tournent contre le vrai conteneur.
+          POSTGRES_DSN_TESTS: postgresql://observatoire:observatoire@127.0.0.1:5433/tests
         run: |
           mkdir -p resultats-tests
           python -m pytest -q --junitxml=resultats-tests/pytest.xml
-      - name: Démarrer Kafka (Docker)
-        run: docker compose up -d --wait kafka
-      # mod_main.py enchaîne toute la chaîne : collecte, graphiques, SQL, Kafka et rapport.
+      # mod_main.py enchaîne toute la chaîne : collecte, graphiques, SQL, bases de données,
+      # Kafka et rapport.
       # Pas de secrets AWS dans ce workflow : les étapes AWS sont sautées avec un avertissement.
-      - name: Pipeline complet avec mod_main.py (échantillon, avec Kafka)
+      - name: Pipeline complet avec mod_main.py (échantillon, avec les bases et Kafka)
         run: python mod_main.py --echantillon --sans-aws --messages-kafka 2000
       - name: Vérifier le bilan Kafka produit par mod_main.py
         run: |
           python3 -c "import json; b=json.load(open('rapports/bilan_streaming.json')); assert b['signalements'] == 2000 and b.get('rejetes', 0) == 0, b"
+      - name: Vérifier que PostgreSQL et MongoDB ont été collectés
+        run: |
+          python3 -c "import pandas as pd; r=pd.read_parquet('donnees/processed/transactions_resume.parquet'); assert int(r.transactions[0]) == 3000 and int(r.fraudes[0]) == 492, r"
+          python3 -c "import pandas as pd; t=pd.read_parquet('donnees/processed/mongo_types_exposes.parquet'); assert len(t) == 10, t"
+      - name: Vérifier le jeu tabulaire X1..XN, y et son découpage 80/20
+        run: |
+          python3 -c "import pandas as pd; e=pd.read_csv('donnees/fournisseur/entrainement.csv'); t=pd.read_csv('donnees/fournisseur/test.csv'); assert (len(e), len(t)) == (2400, 600) and e.columns[-1] == 'y', (len(e), len(t))"
+          cat rapports/modele.md
       - if: always()
         run: docker compose down -v
       # Étape 6 de la chaîne CI : sortie. Résultats des tests et de l'exécution, téléchargeables
@@ -48,6 +63,7 @@ jobs:
           path: |
             resultats-tests/
             rapports/
+            donnees/fournisseur/
             sortie.txt
           retention-days: 14
 

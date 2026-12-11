@@ -1,6 +1,6 @@
 # Orchestration avec Airflow
 
-`mod_main.py` lance les huit étapes du pipeline d'un seul coup, dans un seul processus. Si la collecte échoue à la troisième source, tout s'arrête et rien n'indique où; personne ne le relance chaque semaine non plus. Airflow règle ces deux problèmes : chaque étape devient une tâche avec son journal, ses reprises et son état, et le tout part tout seul le lundi matin.
+`mod_main.py` lance les dix étapes du pipeline d'un seul coup, dans un seul processus. Si la collecte échoue à la troisième source, tout s'arrête et rien n'indique où; personne ne le relance chaque semaine non plus. Airflow règle ces deux problèmes : chaque étape devient une tâche avec son journal, ses reprises et son état, et le tout part tout seul le lundi matin.
 
 `mod_main.py` reste le moyen de lancer le projet à la main. Le DAG appelle les mêmes modules, il ne les remplace pas.
 
@@ -8,12 +8,14 @@
 
 | Concept | Dans ce projet |
 |---|---|
-| Workflow | Les 8 étapes : collecte, graphiques, SQL, Kafka, S3, Glue, Athena, rapport |
+| Workflow | Les 10 étapes : collecte, graphiques, SQL, bases de données, Kafka, EDA, prétraitement et modèle, S3, Glue, Athena, rapport, entre une tâche `debut` et une tâche `fin` |
 | DAG (graphe orienté acyclique) | `orchestration/dags/mod_dag_fraude_identite.py`, `dag_id = pipeline_fraude_identite` |
 | Nœuds et arêtes | Chaque tâche est un nœud; `>>` trace l'arête (voir le diagramme `diagrammes/airflow_dag.png`) |
+| T1 >> T2 >> T3 >> T4 (le pipeline du cours) | `collecte >> eda >> pretraitement >> modele` : collecte, analyse exploratoire, prétraitement avec le fournisseur de données (X1..XN, y, 80/20), développement du modèle f. Voir [`preparation_modele.md`](preparation_modele.md) |
+| `BashOperator` | `debut` (`echo "Démarrage de la collecte de données"`, avec la date du run) et `fin` (`echo "Fin du traitement"`) |
 | `PythonOperator` | Toutes les étapes de traitement : elles appellent les modules du projet |
 | `ShortCircuitOperator` | `verifier_kafka` et `verifier_aws` : si le broker ou les identifiants AWS sont absents, la branche est sautée |
-| Dépendances | `collecte >> [graphiques, sql_local, verifier_kafka]`, puis les chaînes Kafka et AWS, puis `rapport` |
+| Dépendances | `debut >> collecte >> [graphiques, sql_local, bases_donnees, verifier_kafka]`, puis les chaînes Kafka et AWS, puis `rapport >> fin`. |
 | `schedule` | `0 6 * * 1` : chaque lundi à 6 h (Montréal) |
 | Reprises (`retries`) | 2 reprises, 2 minutes d'écart : une source HTTP qui flanche est réessayée |
 | XCom | La collecte passe son bilan au rapport; Kafka et AWS passent leurs compteurs |
@@ -54,10 +56,10 @@ Pour AWS, définir les variables avant de lancer (PowerShell : `$env:AWS_ACCESS_
 
 ## Pourquoi Airflow
 
-La comparaison avec Prefect, Luigi et NiFi est dans le dossier du Travail Airflow (`travail_airflow/LISEZMOI.md`, remis à part). En deux mots : Airflow décrit le flux en Python comme le reste du projet, relance seul ce qui échoue, et son interface montre ce qui s'est passé.
+La comparaison avec Prefect, Luigi et NiFi est dans [`travail_airflow.md`](travail_airflow.md). En deux mots : Airflow décrit le flux en Python comme le reste du projet, relance seul ce qui échoue, et son interface montre ce qui s'est passé.
 
 - Les tâches `kafka_producer`, `kafka_consumer` et `aws_glue` n'ont pas de reprise automatique (doublons ou chevauchement possibles); `collecte` en a deux.
-- Si une étape Kafka ou AWS échoue, AWS et le rapport tournent quand même; le run est marqué en échec et le rapport liste les étapes AWS en erreur.
+- Si une étape Kafka ou AWS échoue, AWS et le rapport tournent quand même et le rapport liste les étapes AWS en erreur. La tâche `fin` (règle `none_failed`) passe alors en `upstream_failed`, ce qui marque le run en échec. Une branche simplement sautée ne bloque pas `fin`.
 
 ## Limites
 

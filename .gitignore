@@ -2,6 +2,9 @@
 donnees/raw/
 donnees/processed/
 donnees/flux/
+donnees/fournisseur/
+modeles/
+site/
 
 # Environnement Python
 __pycache__/

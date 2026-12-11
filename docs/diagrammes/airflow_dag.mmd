@@ -1,9 +1,21 @@
 flowchart LR
-    C[collecte] --> G[graphiques]
+    D([debut]) --> C[collecte<br/>T1]
+    C --> G[graphiques]
     C --> Q[sql_local]
+    C --> B[(bases_donnees)]
+    C --> E[eda<br/>T2] --> PT[pretraitement<br/>T3] --> M[modele<br/>T4]
     C --> VK{verifier_kafka}
     VK --> P[kafka_producer] --> K[kafka_consumer] --> VA{verifier_aws}
+    PT --> VA
     VA --> S3[aws_s3] --> GL[aws_glue] --> AT[aws_athena]
     G --> R[rapport]
     Q --> R
+    B --> R
+    M --> R
     AT --> R
+    R --> F([fin])
+    C -.-> F
+    B -.-> F
+    M -.-> F
+    K -.-> F
+    AT -.-> F

@@ -109,9 +109,9 @@ Le code suit les conventions du cours : un seul point d'entrée, un dossier par 
 
 | Dossier ou fichier | Rôle |
 |---|---|
-| `mod_main.py` | Point d'entrée (`if __name__ == "__main__":`). Il enchaîne les 8 étapes sans contenir la logique métier |
+| `mod_main.py` | Point d'entrée (`if __name__ == "__main__":`). Il enchaîne les 10 étapes sans contenir la logique métier |
 | `modele/mod_classes.py` | Classes du domaine : `Signalement`, `FuiteDonnees`, `StatistiquePolice`, `FicheFraude`, `Nouvelle`, et `Traitement` pour le consumer Kafka |
-| `io_d/` | Entrées et sorties : fichier CSV et lots JSON (`mod_fichiers`), base SQLite (`mod_bd`), rapport CML (`mod_rapport`) |
+| `io_d/` | Entrées et sorties : fichier CSV et lots JSON (`mod_fichiers`), base SQLite (`mod_bd`), fichier JSON de la population (`mod_json`), bases PostgreSQL (`mod_postgres`) et MongoDB (`mod_mongo`), rapport CML (`mod_rapport`) |
 | `utils/` | Configuration (`mod_config`), requêtes HTTP (`mod_utilitaire`), collecte par API et scraping, transformations (`mod_transformations`), graphiques et affichage |
 | `streaming/` | `producer.py` et `consumer.py`, les noms du TP Kafka du cours |
 | `aws/` | `mod_s3`, `mod_glue`, `mod_athena` et le script du job Glue |
@@ -173,7 +173,14 @@ Le projet suit la chaîne CI vue en cours. Ici, le livrable, ce sont les donnée
 | Système de notification | Commentaire CML, résumé de l'exécution, courriel en cas d'échec |
 | Serveur de test | Machine Ubuntu de GitHub Actions, où le pipeline tourne d'abord sur l'échantillon, puis avec un vrai Kafka |
 
-## 8. Respect des sites et éthique
+## 8. Sources ajoutées, préparation pour un modèle et tableau de bord (v1.1.0)
+
+- **Trois sources de plus** ([`sources_bases_donnees.md`](sources_bases_donnees.md)) : un fichier JSON (population par province), une base relationnelle PostgreSQL (transactions par carte, chargées par `COPY`) et une base NoSQL MongoDB (les fuites en documents, relues par agrégation).
+- **Le pipeline du cours, de T1 à T4** ([`preparation_modele.md`](preparation_modele.md)) : collecte, EDA, prétraitement, puis le fournisseur de données, qui livre le jeu X1 … XN, y en CSV et en JSON, découpé 80/20, et enfin le développement du modèle f.
+- **Orchestration** ([`orchestration_airflow.md`](orchestration_airflow.md)) : le DAG Airflow enchaîne toutes ces tâches, de `debut` à `fin`.
+- **Tableau de bord** : `cml.yaml` le publie sur GitHub Pages après chaque collecte.
+
+## 9. Respect des sites et éthique
 
 - Lecture du `robots.txt` avant chaque page scrapée. Si la réponse est illisible, le scraper s'arrête.
 - Deux secondes minimum entre deux requêtes vers le même site, et un user-agent qui dit qui on est.

@@ -18,6 +18,8 @@ on:
 
 permissions:
   contents: write
+  pages: write      # publication du tableau de bord sur GitHub Pages
+  id-token: write
 
 concurrency:
   group: collecte
@@ -38,8 +40,8 @@ jobs:
       - uses: iterative/setup-cml@v2
       - run: pip install -r requirements.txt
 
-      - name: Démarrer Kafka (Docker), pour que mod_main.py fasse aussi l'étape Kafka
-        run: docker compose up -d --wait kafka
+      - name: Démarrer Kafka, PostgreSQL et MongoDB (Docker), pour que mod_main.py fasse tout
+        run: docker compose up -d --wait kafka postgres mongo
 
       - name: cml_run
         id: cml_run
@@ -47,7 +49,8 @@ jobs:
           REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # Étape 4 de la chaîne CI : build. mod_main.py enchaîne collecte, DataFrames, graphiques,
-          # SQL, Kafka et rapport. AWS se fait à l'étape plus bas, seulement si les secrets existent.
+          # SQL, bases de données (échantillon des transactions : le fichier complet n'est pas dans Git),
+          # Kafka et rapport. AWS se fait à l'étape plus bas, seulement si les secrets existent.
           python mod_main.py --sans-aws
           cat sortie.txt
           # Rapport CML publié en commentaire sur le commit, avec le message de
@@ -72,6 +75,16 @@ jobs:
             echo "La collecte a échoué : aucun rapport produit." >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      # Tableau de bord de la collecte (site/index.html), publié par le job « tableau » plus bas.
+      - name: Tableau de bord
+        if: steps.cml_run.outcome == 'success'
+        run: python -m io_d.mod_tableau
+      - name: Préparer la page pour GitHub Pages
+        if: steps.cml_run.outcome == 'success'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
       # Étape 6 de la chaîne CI : sortie. Le livrable est un artefact
       # téléchargeable depuis l'onglet Actions (données, graphiques, rapports).
       - name: Livrable (artefact)
@@ -80,6 +93,8 @@ jobs:
           name: livrable-collecte-${{ github.run_number }}
           path: |
             donnees/processed/*.parquet
+            donnees/fournisseur/dictionnaire.json
+            donnees/fournisseur/test.csv
             docs/figures/
             rapports/
             sortie.txt
@@ -107,3 +122,15 @@ jobs:
             git pull --rebase -X theirs origin main
             git push origin HEAD:main
           fi
+
+  # Publie le tableau de bord : https://forcetranquille.github.io/observatoire-fraude-identite/
+  # (à activer une fois : Settings > Pages > Source : GitHub Actions)
+  tableau:
+    needs: run
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - id: publication
+        uses: actions/deploy-pages@v4

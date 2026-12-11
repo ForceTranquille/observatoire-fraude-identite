@@ -7,10 +7,11 @@ flowchart TB
     subgraph IO["«paquet» io_d"]
         FI["«composant»<br/>mod_fichiers"]
         BD["«composant»<br/>mod_bd"]
+        SB["«composant»<br/>mod_json · mod_postgres · mod_mongo"]
         RA["«composant»<br/>mod_rapport"]
     end
     subgraph UT["«paquet» utils"]
-        PI["«composant»<br/>mod_pipeline"]
+        PI["«composant»<br/>mod_pipeline · mod_bases"]
         CO["«composant»<br/>mod_api_statcan · mod_api_fuites<br/>mod_scraping · mod_utilitaire"]
         TR["«composant»<br/>mod_transformations"]
         AF["«composant»<br/>mod_visualisation · mod_affichage<br/>mod_services · mod_config"]
@@ -23,9 +24,10 @@ flowchart TB
     end
     DON[("«artefact»<br/>donnees/<br/>raw · processed · flux")]
     MAIN --> PI & BD & RA & AF & PC & AWSC
-    PI --> CO & FI & TR
+    PI --> CO & FI & TR & SB
     CO & TR & PC --> CL
     FI --> DON
     CO -- "HTTP" --> WEB[("«interface»<br/>Sites et API publics")]
     PC -- "port 9092" --> KAFKA[("«interface»<br/>Broker Kafka")]
     AWSC -- "boto3" --> AWS[("«interface»<br/>S3 · Glue · Athena")]
+    SB -- "psycopg · pymongo" --> BASES[("«interface»<br/>PostgreSQL · MongoDB")]

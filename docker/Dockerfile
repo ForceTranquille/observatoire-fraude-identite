@@ -1,4 +1,4 @@
-# Image commune à producer.py et consumer.py.
+# Image commune à producer.py, consumer.py et à la préparation pour un modèle.
 FROM python:3.12-slim
 
 WORKDIR /app
