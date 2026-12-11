@@ -1,6 +1,6 @@
 # 🛡️ Observatoire de la fraude et du vol d'identité
 
-**Rapport de collecte** · 8 décembre 2026 à 5 h 24 UTC · GitHub Actions · v1.0.0
+**Rapport de collecte** · 11 décembre 2026 à 0 h 13 UTC · GitHub Actions · v1.0.0
 
 > ✅ **Collecte complète** : 4 sources sur 4.
 
@@ -13,7 +13,7 @@
 | Victimes · tentatives | 227 411 · 114 810 |
 | Pertes déclarées par les victimes | **2 687 420 244 $** |
 | Signalements venant du Québec | 71 813 |
-| Fuites de données exposant l'identité | 475 sur 1 001 |
+| Fuites de données exposant l'identité | 475 sur 1 002 |
 
 ## À retenir
 
@@ -53,7 +53,7 @@ _2025 : année partielle, données jusqu'au 2025-09-29._
 |---|---|---:|---|---|
 | Centre antifraude du Canada | Fichier CSV | 350 361 signalements | 2021-01-02 au 2025-09-29 | Téléchargé en direct |
 | Statistique Canada (35-10-0177) | API | 660 valeurs | 2011 à 2025 | API interrogée en direct |
-| Catalogue des fuites (Have I Been Pwned) | API | 1 001 fuites | — | API interrogée en direct |
+| Catalogue des fuites (Have I Been Pwned) | API | 1 002 fuites | — | API interrogée en direct |
 | Site du Centre antifraude | Scraping | 81 fiches, 57 nouvelles | — | Site lu en direct |
 
 **Fichiers** : `donnees/processed/*.parquet` · `rapports/resultats_sql.md` · `rapports/bilan_collecte.json` · `docs/figures/` · `sortie.txt`. L'artefact de l'exécution les contient tous (onglet Actions).
