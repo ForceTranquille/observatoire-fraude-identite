@@ -159,7 +159,8 @@ def construire() -> str:
     for cle, nom, type_ in SOURCES:
         b = bilan.get(cle)
         if b:
-            etat, detail = "ok", f"{_volume(cle, b)} · {PROVENANCES.get(b.get('origine'), 'reçue')}"
+            provenance = PROVENANCES.get(b.get("origine"), "en direct" if cle == "kafka" else "reçue")
+            etat, detail = "ok", f"{_volume(cle, b)} · {provenance}"
         else:
             etat, detail = "absente", "non reçue à cette exécution"
         lignes_sources.append(f'<tr><td><span class="etat {etat}" aria-hidden="true"></span>{html.escape(nom)}</td>'
