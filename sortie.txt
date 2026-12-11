@@ -1,5 +1,5 @@
 Observatoire de la fraude et du vol d'identité
-Exécution du 2026-12-11 à 03:00, en 29 secondes
+Exécution du 2026-12-11 à 03:03, en 42 secondes
 
   Signalements du Centre antifraude..  350 361
   Atteintes à l'identité.............  145 151 (41,4 %)

@@ -1,6 +1,6 @@
 # 🛡️ Observatoire de la fraude et du vol d'identité
 
-**Rapport de collecte** · 11 décembre 2026 à 3 h 00 UTC · GitHub Actions · v1.1.0
+**Rapport de collecte** · 11 décembre 2026 à 3 h 03 UTC · GitHub Actions · v1.1.0
 
 > ✅ **Collecte complète** : 7 sources sur 7.
 

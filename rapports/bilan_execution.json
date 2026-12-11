@@ -60,11 +60,11 @@
   },
   "kafka": {
     "signalements": 5000,
-    "alertes_identite": 1995,
     "victimes": 3223,
     "avec_perte": 1406,
-    "duree_s": 3.9,
-    "debit_msg_s": 1279.7,
+    "alertes_identite": 1995,
+    "duree_s": 4.2,
+    "debit_msg_s": 1182.5,
     "top_provinces": {
       "Ontario": 1406,
       "Québec": 1184,
@@ -88,7 +88,7 @@
     "entrainement": 280289,
     "test": 70072,
     "source": "fichier",
-    "produit_le": "2026-12-11T03:00:04+00:00"
+    "produit_le": "2026-12-11T03:03:37+00:00"
   },
   "modele": {
     "meilleur": "gradient_boosting",
@@ -98,7 +98,7 @@
     "f1": 0.8399,
     "auc_roc": 0.9332
   },
-  "execute_le": "2026-12-11T03:00:09Z",
-  "duree_s": 29,
+  "execute_le": "2026-12-11T03:03:47Z",
+  "duree_s": 42,
   "erreurs": []
 }
