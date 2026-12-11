@@ -35,5 +35,14 @@
     "origine": "site",
     "fiches_identite": 5
   },
+  "population": {
+    "provinces": 13,
+    "population": 41608982,
+    "periode": "2025-07-01",
+    "tableau": "17-10-0009-01",
+    "origine": "fichier_json",
+    "annees_signalements": 4.74,
+    "atteintes_sans_province": 23620
+  },
   "sources_manquantes": []
 }

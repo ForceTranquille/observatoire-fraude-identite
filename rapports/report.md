@@ -1,8 +1,8 @@
 # 🛡️ Observatoire de la fraude et du vol d'identité
 
-**Rapport de collecte** · 11 décembre 2026 à 0 h 13 UTC · GitHub Actions · v1.0.0
+**Rapport de collecte** · 11 décembre 2026 à 3 h 00 UTC · GitHub Actions · v1.1.0
 
-> ✅ **Collecte complète** : 4 sources sur 4.
+> ✅ **Collecte complète** : 7 sources sur 7.
 
 ## En bref
 
@@ -40,9 +40,13 @@ _2025 : année partielle, données jusqu'au 2025-09-29._
 
 | Étape | État | Détail |
 |---|:---:|---|
-| Collecte (fichier, API, scraping) | ✅ | 4 sources |
+| Collecte (fichiers CSV et JSON, API, scraping) | ✅ | 7 sources |
 | Nettoyage et DataFrames | ✅ | Tables Parquet dans `donnees/processed/` |
 | SQL local et graphiques | ✅ | `rapports/resultats_sql.md`, `docs/figures/` |
+| PostgreSQL (transactions par carte) | ✅ | 3 000 transactions, 492 fraudes (échantillon de démonstration) |
+| MongoDB (fuites en documents) | ✅ | 1 002 documents, 163 types de données |
+| EDA, prétraitement, jeu X1..XN et y (80/20) | ✅ | 350 361 lignes, 19 variables, 280 289 / 70 072 · `donnees/fournisseur/` |
+| Modèle f (T4) | ✅ | gradient boosting : AUC 0.9332, F1 0.8399 sur les 20 % de test · `rapports/modele.md` |
 | Kafka | ✅ | 5 000 messages lus, 0 rejeté, 1 995 alertes |
 | AWS (S3, Glue, Athena) | ➖ | Non lancé pendant cette exécution (lab du cours) |
 
@@ -54,6 +58,9 @@ _2025 : année partielle, données jusqu'au 2025-09-29._
 | Centre antifraude du Canada | Fichier CSV | 350 361 signalements | 2021-01-02 au 2025-09-29 | Téléchargé en direct |
 | Statistique Canada (35-10-0177) | API | 660 valeurs | 2011 à 2025 | API interrogée en direct |
 | Catalogue des fuites (Have I Been Pwned) | API | 1 002 fuites | — | API interrogée en direct |
+| Statistique Canada (17-10-0009-01) | Fichier JSON | 13 provinces et territoires | au 2025-07-01 | Fichier JSON du dépôt |
+| Transactions par carte (ULB, ODbL) | Base PostgreSQL | 3 000 transactions | septembre 2013 | Échantillon de démonstration |
+| Catalogue des fuites | Base MongoDB | 1 002 documents | — | Enregistré puis relu par agrégation |
 | Site du Centre antifraude | Scraping | 81 fiches, 57 nouvelles | — | Site lu en direct |
 
 **Fichiers** : `donnees/processed/*.parquet` · `rapports/resultats_sql.md` · `rapports/bilan_collecte.json` · `docs/figures/` · `sortie.txt`. L'artefact de l'exécution les contient tous (onglet Actions).
@@ -61,4 +68,4 @@ _2025 : année partielle, données jusqu'au 2025-09-29._
 </details>
 
 ---
-<sub>Données publiques : Centre antifraude du Canada (signalements anonymisés), Statistique Canada, catalogue Have I Been Pwned. Aucune donnée personnelle n'est collectée. Projet 420-C71-BB, Collège de Bois-de-Boulogne.</sub>
+<sub>Données publiques : Centre antifraude du Canada (signalements anonymisés), Statistique Canada, catalogue Have I Been Pwned, transactions anonymisées de l'ULB (licence ODbL). Aucune donnée personnelle n'est collectée. Projet 420-C71-BB, Collège de Bois-de-Boulogne.</sub>

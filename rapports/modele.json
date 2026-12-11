@@ -1,0 +1,33 @@
+{
+  "entrainement": 280289,
+  "test": 70072,
+  "variables": 17,
+  "variables_exclues": [
+    "log_perte",
+    "a_perte"
+  ],
+  "meilleur": "gradient_boosting",
+  "resultats": {
+    "reference_classe_majoritaire": {
+      "exactitude": 0.5857,
+      "precision": 0.0,
+      "rappel": 0.0,
+      "f1": 0.0,
+      "auc_roc": 0.5
+    },
+    "regression_logistique": {
+      "exactitude": 0.8481,
+      "precision": 0.8292,
+      "rappel": 0.7975,
+      "f1": 0.8131,
+      "auc_roc": 0.9073
+    },
+    "gradient_boosting": {
+      "exactitude": 0.8742,
+      "precision": 0.8881,
+      "rappel": 0.7966,
+      "f1": 0.8399,
+      "auc_roc": 0.9332
+    }
+  }
+}

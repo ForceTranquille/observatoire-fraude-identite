@@ -1,0 +1,389 @@
+{
+  "resume": {
+    "lignes": 350361,
+    "colonnes": 16,
+    "doublons_identifiant": 0,
+    "cible_1_pct": 41.4,
+    "periode": [
+      "2021-01-02",
+      "2025-09-29"
+    ]
+  },
+  "manquantes": [
+    {
+      "colonne": "methode",
+      "manquantes_pct": 34.2
+    },
+    {
+      "colonne": "tranche_age",
+      "manquantes_pct": 29.9
+    },
+    {
+      "colonne": "genre",
+      "manquantes_pct": 26.4
+    },
+    {
+      "colonne": "langue",
+      "manquantes_pct": 25.7
+    },
+    {
+      "colonne": "population_province",
+      "manquantes_pct": 24.2
+    },
+    {
+      "colonne": "province",
+      "manquantes_pct": 23.5
+    },
+    {
+      "colonne": "type_plainte",
+      "manquantes_pct": 0.5
+    },
+    {
+      "colonne": "date_recue",
+      "manquantes_pct": 0.0
+    },
+    {
+      "colonne": "canal",
+      "manquantes_pct": 0.0
+    },
+    {
+      "colonne": "identifiant",
+      "manquantes_pct": 0.0
+    },
+    {
+      "colonne": "nb_victimes",
+      "manquantes_pct": 0.0
+    },
+    {
+      "colonne": "perte",
+      "manquantes_pct": 0.0
+    },
+    {
+      "colonne": "taux_police_canada",
+      "manquantes_pct": 0.0
+    },
+    {
+      "colonne": "comptes_exposes_4_semaines",
+      "manquantes_pct": 0.0
+    },
+    {
+      "colonne": "nouvelles_cafc_30_jours",
+      "manquantes_pct": 0.0
+    },
+    {
+      "colonne": "y",
+      "manquantes_pct": 0.0
+    }
+  ],
+  "numeriques": {
+    "nb_victimes": {
+      "count": 350361.0,
+      "mean": 0.65,
+      "std": 0.48,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 1.0,
+      "75%": 1.0,
+      "max": 1.0
+    },
+    "perte": {
+      "count": 350361.0,
+      "mean": 7670.43,
+      "std": 102905.61,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 23615000.0
+    },
+    "population_province": {
+      "count": 265694.0,
+      "mean": 10071566.81,
+      "std": 5371883.75,
+      "min": 42108.0,
+      "25%": 5702544.0,
+      "50%": 9051022.0,
+      "75%": 16216961.0,
+      "max": 16216961.0
+    },
+    "taux_police_canada": {
+      "count": 350361.0,
+      "mean": 58.53,
+      "std": 3.3,
+      "min": 53.58,
+      "25%": 56.17,
+      "50%": 60.33,
+      "75%": 62.27,
+      "max": 62.27
+    },
+    "comptes_exposes_4_semaines": {
+      "count": 350361.0,
+      "mean": 32751006.51,
+      "std": 87832212.1,
+      "min": 0.0,
+      "25%": 1324364.0,
+      "50%": 5731135.0,
+      "75%": 21862555.0,
+      "max": 559102053.0
+    },
+    "nouvelles_cafc_30_jours": {
+      "count": 350361.0,
+      "mean": 0.36,
+      "std": 0.66,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "max": 3.0
+    }
+  },
+  "correlation_avec_y": {
+    "nb_victimes": 0.196,
+    "perte": -0.047,
+    "population_province": 0.114,
+    "taux_police_canada": 0.065,
+    "comptes_exposes_4_semaines": 0.038,
+    "nouvelles_cafc_30_jours": -0.038
+  },
+  "taux_cible": {
+    "province": [
+      {
+        "province": "Québec",
+        "signalements": 71813,
+        "taux_y": 59.2
+      },
+      {
+        "province": "Île-du-Prince-Édouard",
+        "signalements": 904,
+        "taux_y": 42.7
+      },
+      {
+        "province": "Ontario",
+        "signalements": 102210,
+        "taux_y": 42.4
+      },
+      {
+        "province": "Colombie-Britannique",
+        "signalements": 33958,
+        "taux_y": 40.7
+      },
+      {
+        "province": "Alberta",
+        "signalements": 28044,
+        "taux_y": 39.1
+      },
+      {
+        "province": "Nouvelle-Écosse",
+        "signalements": 5684,
+        "taux_y": 37.4
+      },
+      {
+        "province": "Saskatchewan",
+        "signalements": 6219,
+        "taux_y": 36.6
+      },
+      {
+        "province": "Nouveau-Brunswick",
+        "signalements": 4668,
+        "taux_y": 36.6
+      },
+      {
+        "province": "Manitoba",
+        "signalements": 9536,
+        "taux_y": 35.6
+      },
+      {
+        "province": "Terre-Neuve-et-Labrador",
+        "signalements": 2032,
+        "taux_y": 35.2
+      },
+      {
+        "province": "Inconnu",
+        "signalements": 82484,
+        "taux_y": 28.2
+      },
+      {
+        "province": "Hors Canada",
+        "signalements": 2183,
+        "taux_y": 16.4
+      }
+    ],
+    "tranche_age": [
+      {
+        "tranche_age": "10-19",
+        "signalements": 10629,
+        "taux_y": 71.9
+      },
+      {
+        "tranche_age": "30-39",
+        "signalements": 45888,
+        "taux_y": 53.3
+      },
+      {
+        "tranche_age": "40-49",
+        "signalements": 40085,
+        "taux_y": 50.8
+      },
+      {
+        "tranche_age": "20-29",
+        "signalements": 37165,
+        "taux_y": 48.1
+      },
+      {
+        "tranche_age": "50-59",
+        "signalements": 36854,
+        "taux_y": 45.6
+      },
+      {
+        "tranche_age": "60-69",
+        "signalements": 40389,
+        "taux_y": 40.2
+      },
+      {
+        "tranche_age": "70-79",
+        "signalements": 25233,
+        "taux_y": 31.4
+      },
+      {
+        "tranche_age": "Inconnu",
+        "signalements": 104676,
+        "taux_y": 30.0
+      },
+      {
+        "tranche_age": "80-89",
+        "signalements": 7961,
+        "taux_y": 24.5
+      },
+      {
+        "tranche_age": "90-99",
+        "signalements": 1028,
+        "taux_y": 21.1
+      }
+    ],
+    "genre": [
+      {
+        "genre": "Male",
+        "signalements": 126435,
+        "taux_y": 46.0
+      },
+      {
+        "genre": "Female",
+        "signalements": 131035,
+        "taux_y": 42.4
+      },
+      {
+        "genre": "Inconnu",
+        "signalements": 92597,
+        "taux_y": 33.9
+      }
+    ],
+    "langue": [
+      {
+        "langue": "French",
+        "signalements": 66303,
+        "taux_y": 62.4
+      },
+      {
+        "langue": "English",
+        "signalements": 193984,
+        "taux_y": 39.9
+      },
+      {
+        "langue": "Inconnu",
+        "signalements": 90074,
+        "taux_y": 29.4
+      }
+    ],
+    "canal": [
+      {
+        "canal": "Phone",
+        "signalements": 124929,
+        "taux_y": 49.5
+      },
+      {
+        "canal": "CAFC Website",
+        "signalements": 186878,
+        "taux_y": 40.4
+      },
+      {
+        "canal": "NCFRS",
+        "signalements": 15541,
+        "taux_y": 34.6
+      },
+      {
+        "canal": "Email",
+        "signalements": 22372,
+        "taux_y": 10.5
+      },
+      {
+        "canal": "Other",
+        "signalements": 552,
+        "taux_y": 3.6
+      }
+    ],
+    "methode": [
+      {
+        "methode": "Inconnu",
+        "signalements": 119940,
+        "taux_y": 76.9
+      },
+      {
+        "methode": "Text message",
+        "signalements": 28227,
+        "taux_y": 71.1
+      },
+      {
+        "methode": "Email",
+        "signalements": 39304,
+        "taux_y": 40.9
+      },
+      {
+        "methode": "Door to door/in person",
+        "signalements": 4330,
+        "taux_y": 40.8
+      },
+      {
+        "methode": "Mail",
+        "signalements": 3444,
+        "taux_y": 27.6
+      },
+      {
+        "methode": "Direct call",
+        "signalements": 81723,
+        "taux_y": 13.3
+      },
+      {
+        "methode": "Internet",
+        "signalements": 33356,
+        "taux_y": 4.9
+      },
+      {
+        "methode": "Internet-social network",
+        "signalements": 39565,
+        "taux_y": 3.9
+      }
+    ],
+    "type_plainte": [
+      {
+        "type_plainte": "Victim",
+        "signalements": 227411,
+        "taux_y": 48.5
+      },
+      {
+        "type_plainte": "Attempt",
+        "signalements": 114810,
+        "taux_y": 29.9
+      },
+      {
+        "type_plainte": "Inconnu",
+        "signalements": 1671,
+        "taux_y": 7.5
+      },
+      {
+        "type_plainte": "Other",
+        "signalements": 6469,
+        "taux_y": 5.8
+      }
+    ]
+  }
+}

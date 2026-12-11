@@ -1,5 +1,5 @@
 Observatoire de la fraude et du vol d'identité
-Exécution du 2026-12-11 à 00:13, en 20 secondes
+Exécution du 2026-12-11 à 03:00, en 29 secondes
 
   Signalements du Centre antifraude..  350 361
   Atteintes à l'identité.............  145 151 (41,4 %)
@@ -7,5 +7,10 @@ Exécution du 2026-12-11 à 00:13, en 20 secondes
   Valeurs de Statistique Canada......  660
   Fuites de données..................  1 002, dont 475 touchant l'identité
   Pages lues sur le site.............  81 fiches et 57 nouvelles
+  Population (fichier JSON)..........  41 608 982 habitants, au 2025-07-01
+  Transactions dans PostgreSQL.......  3 000, dont 492 fraudes
+  Documents dans MongoDB.............  1 002 fuites
+  Jeu tabulaire X1..XN, y............  350 361 lignes, 19 variables, 280 289 / 70 072 (80/20)
+  Modèle retenu (T4).................  Gradient boosting, AUC 0,933 sur le test
   Messages Kafka traités.............  5 000, 1 995 alertes
   Sources manquantes.................  aucune
