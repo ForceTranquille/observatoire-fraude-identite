@@ -2,7 +2,7 @@
 
 Pipeline de collecte de données sur la fraude et le vol d'identité au Canada : fichiers CSV et JSON, API, scraping, bases PostgreSQL et MongoDB, DataFrames, Kafka sur Docker, Airflow, AWS (S3, Glue, Athena), SQL et GitHub Actions avec CML.
 
-**Tableau de bord de la collecte** : [forcetranquille.github.io/observatoire-fraude-identite](https://forcetranquille.github.io/observatoire-fraude-identite/), mis à jour par GitHub Actions après chaque collecte.
+**Site du projet** : [forcetranquille.github.io/observatoire-fraude-identite](https://forcetranquille.github.io/observatoire-fraude-identite/) : le tableau de bord de la collecte, le rapport, la documentation et les rapports de la dernière exécution, mis à jour par GitHub Actions après chaque collecte.
 
 Travail pratique du cours 420-C71-BB, Collecte de données, Collège de Bois-de-Boulogne (professeur Hafed Benteftifa).
 Auteur : Rabi

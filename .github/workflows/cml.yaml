@@ -75,10 +75,10 @@ jobs:
             echo "La collecte a échoué : aucun rapport produit." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      # Tableau de bord de la collecte (site/index.html), publié par le job « tableau » plus bas.
-      - name: Tableau de bord
+      # Site de la collecte (site/) : tableau de bord, rapports et documentation, publié par le job « tableau ».
+      - name: Tableau de bord, documentation et rapports (site GitHub Pages)
         if: steps.cml_run.outcome == 'success'
-        run: python -m io_d.mod_tableau
+        run: python -m io_d.mod_site
       - name: Préparer la page pour GitHub Pages
         if: steps.cml_run.outcome == 'success'
         uses: actions/upload-pages-artifact@v3

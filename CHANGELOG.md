@@ -9,6 +9,9 @@ grandes étapes du TP dans l'historique.
 
 Sept sources, le pipeline du cours jusqu'au modèle, et un tableau de bord en ligne.
 
+- Site GitHub Pages (`io_d/mod_site.py`) : en plus du tableau de bord, le README, le rapport,
+  le dossier de conception, la documentation, les diagrammes UML et les rapports de la dernière
+  collecte (CML, EDA, modèle) deviennent des pages avec un menu commun.
 - Tableau de bord de la collecte publié sur GitHub Pages par `cml.yaml` (job `tableau`) :
   chiffres clés, signalements par mois, état des 8 sources, valeurs manquantes, jeu 80/20 et
   modèle. Généré par `io_d/mod_tableau.py` à partir de `rapports/bilan_execution.json`, que

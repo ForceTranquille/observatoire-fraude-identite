@@ -12,6 +12,7 @@ psycopg[binary]>=3.1
 pymongo>=4.6
 scikit-learn>=1.9,<1.10  # même version partout : un .joblib ne se relit pas d'une version à l'autre
 joblib>=1.3
+markdown>=3.5        # pages du site GitHub Pages (io_d/mod_site.py)
 pytest>=8
 moto[s3]>=5
 mongomock>=4.1

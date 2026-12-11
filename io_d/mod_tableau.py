@@ -203,8 +203,12 @@ def construire() -> str:
                     + '<p class="note">Kafka, PostgreSQL et MongoDB tournent dans Docker sur GitHub Actions. '
                     'AWS dépend des identifiants du lab.</p></section>')
 
+    from io_d import mod_site
+
     return GABARIT.format(date=html.escape(date_lisible), tuiles=html_tuiles, sections="".join(sections),
-                          depot=DEPOT, periode=html.escape(" au ".join(cafc.get("periode", ["", ""]))))
+                          depot=DEPOT, periode=html.escape(" au ".join(cafc.get("periode", ["", ""]))),
+                          menu=mod_site.menu("index.html"),
+                          styles_menu=mod_site.STYLES)
 
 
 def main() -> None:
@@ -223,6 +227,7 @@ GABARIT = """<!doctype html>
 <title>Tableau de bord de la collecte</title>
 <meta name="description" content="État de la collecte, des sources et du jeu tabulaire de l'observatoire.">
 <style>
+{styles_menu}
 :root {{ --fond:#f6f7f9; --carte:#ffffff; --texte:#1c2330; --doux:#5f6b7a; --ligne:#e3e7ed;
   --accent:#1f6f5c; --accent-clair:#9cc9bb; --alerte:#c98a1c; --piste:#edf0f3; --ok:#2e8b57; --absent:#b8c0ca; }}
 @media (prefers-color-scheme: dark) {{ :root {{ --fond:#11151b; --carte:#1a2029; --texte:#e7ebf0; --doux:#9aa5b3;
@@ -271,6 +276,7 @@ a {{ color:var(--accent); }}
 </style>
 </head>
 <body>
+{menu}
 <main>
 <h1>Tableau de bord de la collecte</h1>
 <p class="sous">Observatoire de la fraude et du vol d'identité · mis à jour le {date} (UTC) par GitHub Actions ·
@@ -279,7 +285,7 @@ signalements du {periode}</p>
 <div class="grille">{sections}</div>
 <footer>Données publiques : Centre antifraude du Canada, Statistique Canada, Have I Been Pwned, transactions
 anonymisées de l'ULB (ODbL). Aucune donnée personnelle. Projet 420-C71-BB, Collège de Bois-de-Boulogne ·
-<a href="{depot}">code source</a></footer>
+<a href="{depot}">code source</a> · <a href="projet.html">documentation complète</a></footer>
 </main>
 </body>
 </html>
