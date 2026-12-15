@@ -1,6 +1,6 @@
 # 🛡️ Observatoire de la fraude et du vol d'identité
 
-**Rapport de collecte** · 11 décembre 2026 à 3 h 09 UTC · GitHub Actions · v1.1.0
+**Rapport de collecte** · 15 décembre 2026 à 7 h 40 UTC · GitHub Actions · v1.1.0
 
 > ✅ **Collecte complète** : 7 sources sur 7.
 
@@ -13,7 +13,7 @@
 | Victimes · tentatives | 227 411 · 114 810 |
 | Pertes déclarées par les victimes | **2 687 420 244 $** |
 | Signalements venant du Québec | 71 813 |
-| Fuites de données exposant l'identité | 475 sur 1 002 |
+| Fuites de données exposant l'identité | 476 sur 1 003 |
 
 ## À retenir
 
@@ -44,7 +44,7 @@ _2025 : année partielle, données jusqu'au 2025-09-29._
 | Nettoyage et DataFrames | ✅ | Tables Parquet dans `donnees/processed/` |
 | SQL local et graphiques | ✅ | `rapports/resultats_sql.md`, `docs/figures/` |
 | PostgreSQL (transactions par carte) | ✅ | 3 000 transactions, 492 fraudes (échantillon de démonstration) |
-| MongoDB (fuites en documents) | ✅ | 1 002 documents, 163 types de données |
+| MongoDB (fuites en documents) | ✅ | 1 003 documents, 163 types de données |
 | EDA, prétraitement, jeu X1..XN et y (80/20) | ✅ | 350 361 lignes, 19 variables, 280 289 / 70 072 · `donnees/fournisseur/` |
 | Modèle f (T4) | ✅ | gradient boosting : AUC 0.9332, F1 0.8399 sur les 20 % de test · `rapports/modele.md` |
 | Kafka | ✅ | 5 000 messages lus, 0 rejeté, 1 995 alertes |
@@ -57,10 +57,10 @@ _2025 : année partielle, données jusqu'au 2025-09-29._
 |---|---|---:|---|---|
 | Centre antifraude du Canada | Fichier CSV | 350 361 signalements | 2021-01-02 au 2025-09-29 | Téléchargé en direct |
 | Statistique Canada (35-10-0177) | API | 660 valeurs | 2011 à 2025 | API interrogée en direct |
-| Catalogue des fuites (Have I Been Pwned) | API | 1 002 fuites | — | API interrogée en direct |
+| Catalogue des fuites (Have I Been Pwned) | API | 1 003 fuites | — | API interrogée en direct |
 | Statistique Canada (17-10-0009-01) | Fichier JSON | 13 provinces et territoires | au 2025-07-01 | Fichier JSON du dépôt |
 | Transactions par carte (ULB, ODbL) | Base PostgreSQL | 3 000 transactions | septembre 2013 | Échantillon de démonstration |
-| Catalogue des fuites | Base MongoDB | 1 002 documents | — | Enregistré puis relu par agrégation |
+| Catalogue des fuites | Base MongoDB | 1 003 documents | — | Enregistré puis relu par agrégation |
 | Site du Centre antifraude | Scraping | 81 fiches, 57 nouvelles | — | Site lu en direct |
 
 **Fichiers** : `donnees/processed/*.parquet` · `rapports/resultats_sql.md` · `rapports/bilan_collecte.json` · `docs/figures/` · `sortie.txt`. L'artefact de l'exécution les contient tous (onglet Actions).
