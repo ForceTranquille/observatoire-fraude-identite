@@ -24,13 +24,13 @@
     ]
   },
   "fuites": {
-    "fuites": 1003,
+    "fuites": 1004,
     "origine": "api",
     "touchant_identite": 476,
-    "comptes_exposes": 13501251493
+    "comptes_exposes": 13502299780
   },
   "scraping": {
-    "fiches": 81,
+    "fiches": 82,
     "nouvelles": 57,
     "origine": "site",
     "fiches_identite": 5
