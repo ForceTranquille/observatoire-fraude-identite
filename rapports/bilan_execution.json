@@ -24,10 +24,10 @@
     ]
   },
   "fuites": {
-    "fuites": 1004,
+    "fuites": 1008,
     "origine": "api",
-    "touchant_identite": 476,
-    "comptes_exposes": 13502299780
+    "touchant_identite": 479,
+    "comptes_exposes": 13507340901
   },
   "scraping": {
     "fiches": 82,
@@ -53,18 +53,18 @@
     "origine": "echantillon"
   },
   "mongo": {
-    "documents": 1004,
-    "ecrits": 1004,
+    "documents": 1008,
+    "ecrits": 1008,
     "types_distincts": 163,
     "origine": "mongodb"
   },
   "kafka": {
     "signalements": 5000,
-    "alertes_identite": 1995,
     "victimes": 3223,
     "avec_perte": 1406,
-    "duree_s": 3.8,
-    "debit_msg_s": 1305.8,
+    "alertes_identite": 1995,
+    "duree_s": 4.4,
+    "debit_msg_s": 1144.0,
     "top_provinces": {
       "Ontario": 1406,
       "Québec": 1184,
@@ -88,7 +88,7 @@
     "entrainement": 280289,
     "test": 70072,
     "source": "fichier",
-    "produit_le": "2026-12-21T19:50:25+00:00"
+    "produit_le": "2026-12-28T20:50:00+00:00"
   },
   "modele": {
     "meilleur": "gradient_boosting",
@@ -98,7 +98,7 @@
     "f1": 0.8399,
     "auc_roc": 0.9332
   },
-  "execute_le": "2026-12-21T19:50:30Z",
-  "duree_s": 28,
+  "execute_le": "2026-12-28T20:50:10Z",
+  "duree_s": 42,
   "erreurs": []
 }

@@ -24,10 +24,10 @@
     ]
   },
   "fuites": {
-    "fuites": 1004,
+    "fuites": 1008,
     "origine": "api",
-    "touchant_identite": 476,
-    "comptes_exposes": 13502299780
+    "touchant_identite": 479,
+    "comptes_exposes": 13507340901
   },
   "scraping": {
     "fiches": 82,
